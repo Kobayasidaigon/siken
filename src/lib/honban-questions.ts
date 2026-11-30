@@ -1,0 +1,111 @@
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
+import { remark } from "remark";
+import remarkGfm from "remark-gfm";
+import html from "remark-html";
+import type { ExamSlug } from "./study-progress";
+
+// =============================================================================
+// 本番レベル問題集(本番レベル編)。2026-11-30 追加。
+//
+// 今の練習問題(src/content/<資格>)は「基礎編」として残し、本試験の形式と難しさに
+// 寄せた問題を、資格ごとに別の置き場所 src/content-honban/<資格>/*.md に持つ。
+// 置き場所を分けるのは、基礎編の問題数・模試の出題・○×の一問一答・学習履歴に
+// 混ざらないようにするため。全資格で同じ読み込みと画面(HonbanIndexPage /
+// HonbanQuestionPage)を使い回す。
+//
+// 問題ファイルの形は基礎編と同じ(frontmatter + 解説の本文)。追加の項目:
+//   basis:    根拠の法令・資料(条番号まで)。法改正チェックで確かめたもの
+//   checked:  確かめた日(YYYY-MM-DD)
+// どの問題も、法改正チェック(一次資料で現行の内容を確かめる)を通してから置く。
+// =============================================================================
+
+export type HonbanCert = {
+  /** URL と置き場所の名前(例 "fukushi2") */
+  id: string;
+  exam: ExamSlug;
+  name: string;
+  /** 資格のテーマ用クラス(例 "theme-fukushi") */
+  themeClass: string;
+  /** 分野の並び順(基礎編と同じ分野名) */
+  fields: string[];
+};
+
+export const HONBAN_CERTS: Record<string, HonbanCert> = {
+  fukushi2: {
+    id: "fukushi2",
+    exam: "fukushi2",
+    name: "福祉住環境コーディネーター2級",
+    themeClass: "theme-fukushi",
+    fields: [
+      "高齢社会と住環境整備",
+      "相談援助と連携",
+      "障害とリハビリテーション",
+      "疾患・障害別の特性",
+      "住環境整備の基本技術",
+      "場所別の住環境整備",
+      "福祉用具",
+      "介護保険と住宅改修",
+      "関連法制度・施策",
+    ],
+  },
+};
+
+export interface HonbanQuestion {
+  slug: string;
+  questionNumber: number;
+  title: string;
+  field: string;
+  /** 適切なもの / 適切でないもの / 組合せ / 個数 / 事例 / 計算 / 穴埋め */
+  format: string;
+  questionText: string;
+  choices: string[];
+  correctAnswer: number;
+  basis: string;
+  checked: string;
+  content: string;
+}
+
+const dirOf = (certId: string) => path.join(process.cwd(), "src/content-honban", certId);
+
+export function getHonbanSlugs(certId: string): string[] {
+  const dir = dirOf(certId);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => f.replace(/\.md$/, ""))
+    .sort();
+}
+
+export async function getHonbanQuestion(certId: string, slug: string): Promise<HonbanQuestion | null> {
+  const filePath = path.join(dirOf(certId), `${slug}.md`);
+  if (!/^[a-z0-9-]+$/.test(slug) || !fs.existsSync(filePath)) return null;
+  const { data, content } = matter(fs.readFileSync(filePath, "utf-8"));
+  const processed = await remark().use(remarkGfm).use(html, { sanitize: false }).process(content);
+  return {
+    slug,
+    questionNumber: data.questionNumber || 0,
+    title: data.title || "",
+    field: data.field || "",
+    format: data.format || "",
+    questionText: data.questionText || "",
+    choices: data.choices || [],
+    correctAnswer: data.correctAnswer || 0,
+    basis: data.basis || "",
+    checked: data.checked ? String(data.checked instanceof Date ? data.checked.toISOString().slice(0, 10) : data.checked) : "",
+    content: processed.toString(),
+  };
+}
+
+const cache = new Map<string, HonbanQuestion[]>();
+export async function getAllHonbanQuestions(certId: string): Promise<HonbanQuestion[]> {
+  const hit = cache.get(certId);
+  if (hit) return hit;
+  const all = (await Promise.all(getHonbanSlugs(certId).map((s) => getHonbanQuestion(certId, s))))
+    .filter((q): q is HonbanQuestion => q !== null)
+    .sort((a, b) => a.questionNumber - b.questionNumber);
+  cache.set(certId, all);
+  return all;
+}

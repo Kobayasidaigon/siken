@@ -49,6 +49,8 @@ export interface MoshiQuestion {
   explanationHtml?: string;
   /** "ox" なら、2つの選択肢(正しい/誤っている)を大きな○×ボタンで出す。2026-11-23 追加 */
   format?: "ox";
+  /** 図面の問題で、問題文の下に出す画像(public/ からのパス)。2026-11-30 追加 */
+  image?: { src: string; alt: string; width: number; height: number };
 }
 
 export interface MoshiSection {
@@ -423,6 +425,15 @@ export default function MoshiExam({
         <section className="card p-5 mb-6" style={{ borderLeft: "4px solid var(--c-accent)" }}>
           <p className="text-xs text-[color:var(--c-text-sub)] mb-2">{q.field}</p>
           <p className="text-sm text-[color:var(--c-text)] leading-relaxed whitespace-pre-wrap">{q.questionText}</p>
+          {q.image && (
+            <img
+              src={q.image.src}
+              alt={q.image.alt}
+              width={q.image.width}
+              height={q.image.height}
+              className="mt-3 w-full max-w-xl h-auto rounded border border-[color:var(--c-border)] bg-white"
+            />
+          )}
         </section>
 
         {q.format === "ox" && q.choices.length === 2 ? (
@@ -775,6 +786,20 @@ export default function MoshiExam({
                   <span className="text-[color:var(--c-text)]">{q.questionText.slice(0, 60)}{q.questionText.length > 60 ? "…" : ""}</span>
                 </summary>
                 <div className="mt-3 pt-3 border-t border-[color:var(--c-border)]">
+                  {/* 見出しは60字で切っているので、長い問題(組合せ・事例・図面)は全文をここに出す。2026-11-30 */}
+                  {(q.questionText.length > 60 || q.image) && (
+                    <p className="text-sm text-[color:var(--c-text)] leading-relaxed whitespace-pre-wrap mb-3">{q.questionText}</p>
+                  )}
+                  {q.image && (
+                    <img
+                      src={q.image.src}
+                      alt={q.image.alt}
+                      width={q.image.width}
+                      height={q.image.height}
+                      loading="lazy"
+                      className="mb-3 w-full max-w-xl h-auto rounded border border-[color:var(--c-border)] bg-white"
+                    />
+                  )}
                   <p className="text-xs text-[color:var(--c-text-sub)] mb-3">
                     あなたの解答: {sel != null ? `${sel}. ${q.choices[sel - 1]}` : "未解答"}
                     {!correct && (

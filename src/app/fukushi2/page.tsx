@@ -77,6 +77,13 @@ export default async function Fukushi2Page() {
           </SiteLink>
           <Moshi2TopLink certId="fukushi2" />
           <SiteLink
+            href="/fukushi2/moshi3/"
+            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
+            style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
+          >
+            本番レベル模試（事例・組合せ・図面つき）→
+          </SiteLink>
+          <SiteLink
             href="/fukushi2/mock/"
             className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
             style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}

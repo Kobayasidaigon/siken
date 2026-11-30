@@ -32,27 +32,36 @@ test("4択で、正解の番号が偏らず、解説は番号で語らない。�
   for (const o of BIJIHOU_MOSHI_3_OX) assert.ok(o.explain.startsWith(o.answer ? "正しい。" : "誤り。"), o.id);
 });
 
-test("形式の内訳: 適切でないもの5・記述の組合せ5・穴埋め5・設例5(最後)", () => {
+test("形式の内訳: 適切でないもの4・個数3・記述の組合せ5・穴埋め3・設例5(最後)", () => {
   const t = BIJIHOU_MOSHI_3.map((q) => q.questionText);
-  assert.equal(t.slice(0, 5).filter((x) => x.includes("最も適切でないもの")).length, 5);
-  assert.equal(t.slice(5, 10).filter((x) => x.includes("適切なものの組合せ")).length, 5);
-  assert.equal(t.slice(10, 15).filter((x) => x.includes("（ア）〜（ウ）に入る語句の組合せ")).length, 5);
+  assert.equal(t.slice(0, 4).filter((x) => x.includes("最も適切でないもの")).length, 4);
+  assert.equal(t.slice(4, 7).filter((x) => x.includes("適切なものはいくつあるか")).length, 3);
+  assert.equal(t.slice(7, 12).filter((x) => x.includes("適切なものの組合せ")).length, 5);
+  assert.equal(t.slice(12, 15).filter((x) => x.includes("（ア）〜（ウ）に入る語句の組合せ")).length, 3);
   assert.equal(t.slice(15).filter((x) => x.startsWith("【設例】")).length, 5);
 });
 
+const verdicts = (q) =>
+  ["ア", "イ", "ウ", "エ"].filter((k) => {
+    const m = new RegExp(`${k}は(正しい|誤り)`).exec(q.explain);
+    assert.ok(m, `${q.id} ${k} の正誤が解説に無い`);
+    return m[1] === "正しい";
+  });
+
+test("個数問題の正解が、解説の正誤の数と合っている", () => {
+  for (const q of BIJIHOU_MOSHI_3.slice(4, 7)) {
+    assert.equal(`${verdicts(q).length}つ`, q.choices[q.correctAnswer - 1], q.id);
+  }
+});
+
 test("記述の組合せ問題の正解が、解説の正誤と合っている", () => {
-  for (const q of BIJIHOU_MOSHI_3.slice(5, 10)) {
-    const right = ["ア", "イ", "ウ", "エ"].filter((k) => {
-      const m = new RegExp(`${k}は(正しい|誤り)`).exec(q.explain);
-      assert.ok(m, `${q.id} ${k} の正誤が解説に無い`);
-      return m[1] === "正しい";
-    });
-    assert.equal(right.join("・"), q.choices[q.correctAnswer - 1], q.id);
+  for (const q of BIJIHOU_MOSHI_3.slice(7, 12)) {
+    assert.equal(verdicts(q).join("・"), q.choices[q.correctAnswer - 1], q.id);
   }
 });
 
 test("穴埋め問題の正解の語句が、解説に出てくる", () => {
-  for (const q of BIJIHOU_MOSHI_3.slice(10, 15)) {
+  for (const q of BIJIHOU_MOSHI_3.slice(12, 15)) {
     for (const m of q.choices[q.correctAnswer - 1].matchAll(/[アイウ]：([^　]+)/g)) {
       assert.ok(q.explain.includes(m[1]), `${q.id} ${m[1]}`);
     }

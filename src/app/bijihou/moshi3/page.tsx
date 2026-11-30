@@ -11,9 +11,9 @@ import MoshiExam, { type MoshiQuestion } from "@/components/MoshiExam";
 
 export const metadata: Metadata = pageMetadata({
   path: "/bijihou/moshi3/",
-  title: "ビジネス実務法務検定3級 本番レベル模試（無料）｜○×30問＋設例・組合せ・穴埋め20問・90分",
+  title: "ビジネス実務法務検定3級 本番レベル模試（無料）｜○×30問＋設例・個数・組合せ20問・90分",
   description:
-    "ビジネス実務法務検定3級の本番レベル模擬試験。○×30問と、設例・記述の組合せ・空欄の語句の組合せ・「適切でないもの」を入れた選択式20問の計50問を、本試験と同じ90分・70点合格の基準で解けます。全問解説・分野別の弱点分析つき。無料・登録不要。",
+    "ビジネス実務法務検定3級の本番レベル模擬試験。○×30問と、設例・記述の組合せ・個数・空欄の語句の組合せ・「適切でないもの」を入れた選択式20問の計50問を、本試験と同じ90分・70点合格の基準で解けます。全問解説・分野別の弱点分析つき。無料・登録不要。",
 });
 
 const escapeHtml = (s: string) =>
@@ -58,13 +58,14 @@ export default function BijihouMoshi3Page() {
 
       <p className="text-sm text-[color:var(--c-text)] leading-relaxed mb-5 max-w-2xl">
         練習問題と第1回・第2回の模試（基礎編）で知識を固めた方のための、<strong>本試験の形式に寄せた</strong>模擬試験です。
-        ○×を30問に増やし、選択式には<strong>会社や人物が登場する設例、記述の組合せ、空欄に入る語句の組合せ、「適切でないもの」を選ぶ問題</strong>を入れています。
+        ○×を30問に増やし、選択式には<strong>会社や人物が登場する設例、記述の組合せ、「適切なものはいくつあるか」、空欄に入る語句の組合せ、「適切でないもの」を選ぶ問題</strong>を入れています。
+        数字・主体・要件の1か所だけを変えた記述や、改正点・例外まで問う内容にしてあります。
         一つひとつの記述の正誤を正確に判断できないと解けない作りです。
       </p>
 
       <div className="card p-5 mb-6 text-sm text-[color:var(--c-text-sub)] space-y-2 max-w-2xl">
         <p><span className="font-bold text-[color:var(--c-ink)]">出題数</span>　50問×2点＝100点満点（○×30問＋選択式20問）</p>
-        <p><span className="font-bold text-[color:var(--c-ink)]">選択式の内訳</span>　適切でないもの5問、記述の組合せ5問、空欄の語句の組合せ5問、設例5問</p>
+        <p><span className="font-bold text-[color:var(--c-ink)]">選択式の内訳</span>　適切でないもの4問、個数3問、記述の組合せ5問、空欄の語句の組合せ3問、設例5問</p>
         <p><span className="font-bold text-[color:var(--c-ink)]">制限時間</span>　{BIJIHOU_MOSHI3_TIME_LIMIT_MIN}分（自動採点）＝本試験と同じ</p>
         <p><span className="font-bold text-[color:var(--c-ink)]">合格基準</span>　70点（50問中{BIJIHOU_MOSHI3_PASS_COUNT}問）以上＝本試験と同じ</p>
         <p><span className="font-bold text-[color:var(--c-ink)]">受験料</span>　無料・登録不要</p>

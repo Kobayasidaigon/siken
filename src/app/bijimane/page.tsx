@@ -70,6 +70,13 @@ export default async function BijimanePage() {
           >
             模擬試験を受ける（90分・70点合格判定）→
           </SiteLink>
+          <SiteLink
+            href="/bijimane/honban/"
+            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-bijimane-soft)]"
+            style={{ borderColor: "var(--c-bijimane)", color: "var(--c-bijimane-ink)" }}
+          >
+            本番レベル問題集（基礎編より難しい問題）→
+          </SiteLink>
           <Moshi2TopLink certId="bijimane" />
           <SiteLink
             href="/bijimane/mock/"

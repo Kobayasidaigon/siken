@@ -50,6 +50,19 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
       "関連法制度・施策",
     ],
   },
+  bijihou: {
+    id: "bijihou",
+    exam: "bijihou",
+    name: "ビジネス実務法務検定3級",
+    themeClass: "theme-kashikin",
+    fields: [
+      "法体系・取引の基礎",
+      "民法（債権・契約）",
+      "民法（物権・担保・相続）",
+      "商法・会社法",
+      "関連法規",
+    ],
+  },
 };
 
 export interface HonbanQuestion {

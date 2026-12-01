@@ -337,6 +337,7 @@ const staticPages = [
   { url: "/bijihou/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "bijihou/mock/page.tsx")) },
   { url: "/bijihou/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "bijihou/moshi2/page.tsx")) },
   { url: "/bijihou/moshi3/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "bijihou/moshi3/page.tsx")) },
+  { url: "/bijihou/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "bijihou/honban/page.tsx")) },
   { url: "/bijihou/field/kiso/", priority: "0.8", freq: "monthly", lastmod: bijihouMax },
   { url: "/bijihou/field/minpou-saiken/", priority: "0.8", freq: "monthly", lastmod: bijihouMax },
   { url: "/bijihou/field/minpou-bukken/", priority: "0.8", freq: "monthly", lastmod: bijihouMax },

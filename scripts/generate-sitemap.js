@@ -347,6 +347,7 @@ const staticPages = [
   { url: "/fukushi2/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "fukushi2/moshi/page.tsx")) },
   { url: "/fukushi2/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "fukushi2/moshi2/page.tsx")) },
   { url: "/fukushi2/moshi3/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "fukushi2/moshi3/page.tsx")) },
+  { url: "/fukushi2/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "fukushi2/honban/page.tsx")) },
   { url: "/fukushi2/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "fukushi2/mock/page.tsx")) },
   { url: "/fukushi2/field/society/", priority: "0.8", freq: "monthly", lastmod: fukushi2Max },
   { url: "/fukushi2/field/consultation/", priority: "0.8", freq: "monthly", lastmod: fukushi2Max },

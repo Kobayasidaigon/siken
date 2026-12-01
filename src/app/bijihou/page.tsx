@@ -62,6 +62,13 @@ export default async function BijihouPage() {
           </SiteLink>
           <Moshi2TopLink certId="bijihou" />
           <SiteLink
+            href="/bijihou/moshi3/"
+            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-kashikin-soft)]"
+            style={{ borderColor: "var(--c-kashikin)", color: "var(--c-kashikin-ink)" }}
+          >
+            本番レベル模試（○×30問・設例・組合せつき）→
+          </SiteLink>
+          <SiteLink
             href="/bijihou/mock/"
             className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-kashikin-soft)]"
             style={{ borderColor: "var(--c-kashikin)", color: "var(--c-kashikin-ink)" }}

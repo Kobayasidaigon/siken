@@ -63,6 +63,24 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
       "関連法規",
     ],
   },
+  eco: {
+    id: "eco",
+    exam: "eco",
+    name: "eco検定",
+    themeClass: "theme-eco",
+    fields: [
+      "持続可能な社会と環境問題の歴史",
+      "地球の基礎知識と生態系",
+      "いま地球で起きていること",
+      "気候変動とエネルギー",
+      "生物多様性と自然共生社会",
+      "循環型社会と廃棄物・3R",
+      "地域の環境問題と化学物質",
+      "国際的な枠組みと条約",
+      "環境政策の原則・法体系・アセスメント",
+      "各主体の役割(企業の環境経営・行政・市民・金融)",
+    ],
+  },
 };
 
 export interface HonbanQuestion {

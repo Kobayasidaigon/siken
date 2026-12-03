@@ -81,6 +81,24 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
       "各主体の役割(企業の環境経営・行政・市民・金融)",
     ],
   },
+  bijimane: {
+    id: "bijimane",
+    exam: "bijimane",
+    name: "ビジネスマネジャー検定",
+    themeClass: "theme-bijimane",
+    fields: [
+      "マネジャーの役割と心構え",
+      "マネジャー自身のマネジメントとコミュニケーション",
+      "部下のマネジメントとリーダーシップ",
+      "人材育成と人事考課",
+      "チームのマネジメントと企業組織論",
+      "業務のマネジメントと問題解決",
+      "経営計画・事業計画と戦略",
+      "マーケティング・イノベーションと財務の基礎",
+      "リスクマネジメントの考え方と職場のリスク",
+      "業務・組織・事故災害のリスクマネジメント",
+    ],
+  },
 };
 
 export interface HonbanQuestion {

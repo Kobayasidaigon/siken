@@ -406,6 +406,7 @@ const staticPages = [
   { url: "/bijihou2/", priority: "0.9", freq: "weekly", lastmod: bijihou2Max },
   { url: "/bijihou2/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "bijihou2/moshi/page.tsx")) },
   { url: "/bijihou2/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "bijihou2/mock/page.tsx")) },
+  { url: "/bijihou2/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "bijihou2/honban/page.tsx")) },
   { url: "/bijihou2/field/torihiki/", priority: "0.8", freq: "monthly", lastmod: bijihou2Max },
   { url: "/bijihou2/field/zaisan/", priority: "0.8", freq: "monthly", lastmod: bijihou2Max },
   { url: "/bijihou2/field/kigyoukan/", priority: "0.8", freq: "monthly", lastmod: bijihou2Max },

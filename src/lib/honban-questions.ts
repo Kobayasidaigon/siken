@@ -99,6 +99,24 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
       "業務・組織・事故災害のリスクマネジメント",
     ],
   },
+  bijihou2: {
+    id: "bijihou2",
+    exam: "bijihou2",
+    name: "ビジネス実務法務検定2級",
+    themeClass: "theme-kashikin",
+    fields: [
+      "企業取引・契約の法務",
+      "企業財産の管理と法務",
+      "企業間取引の法規制",
+      "債権の担保と回収",
+      "株式会社の組織と運営",
+      "消費者取引と広告・表示の法規制",
+      "金融・証券業等に関する法規制",
+      "情報の管理・活用とデジタル社会",
+      "倒産処理と紛争の予防・解決",
+      "企業と従業員・地域社会・国際法務",
+    ],
+  },
 };
 
 export interface HonbanQuestion {

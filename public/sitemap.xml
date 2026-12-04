@@ -487,6 +487,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://shikakumon.com/bijihou2/honban/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://shikakumon.com/bijihou2/field/torihiki/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>

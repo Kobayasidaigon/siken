@@ -571,6 +571,7 @@ const staticPages = [
   { url: "/shakai/field/sw/", priority: "0.8", freq: "monthly", lastmod: shakaiMax },
   { url: "/chintai/", priority: "0.9", freq: "weekly", lastmod: chintaiMax },
   { url: "/chintai/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "chintai/moshi/page.tsx")) },
+  { url: "/chintai/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "chintai/honban/page.tsx")) },
   { url: "/chintai/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "chintai/mock/page.tsx")) },
   { url: "/chintai/field/gyouhou/", priority: "0.8", freq: "monthly", lastmod: chintaiMax },
   { url: "/chintai/field/jutaku/", priority: "0.8", freq: "monthly", lastmod: chintaiMax },

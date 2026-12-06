@@ -138,6 +138,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-pii",
     fields: ["個人情報保護法の基礎", "取得・利用", "安全管理・第三者提供", "本人の権利・漏えい対応", "実務・関連法"],
   },
+  chintai: {
+    id: "chintai",
+    exam: "chintai",
+    name: "賃貸不動産経営管理士",
+    themeClass: "theme-kashikin",
+    fields: ["賃貸住宅管理業法と登録制度", "管理受託契約", "サブリースと特定賃貸借契約", "賃貸借契約と借地借家法", "契約の終了・更新と原状回復", "金銭の管理と会計", "入居者の募集と広告規制", "賃貸管理の意義と管理士の役割", "建物の維持保全と設備"],
+  },
 };
 
 export interface HonbanQuestion {

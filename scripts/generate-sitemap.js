@@ -367,6 +367,7 @@ const staticPages = [
   // マイナンバー実務検定2級(2026-11-14 追加)。分野ページは要点の本文が無いので noindex で、ここには載せない
   { url: "/mynumber2/", priority: "0.9", freq: "weekly", lastmod: mynumber2Max },
   { url: "/mynumber2/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber2/moshi/page.tsx")) },
+  { url: "/mynumber2/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "mynumber2/honban/page.tsx")) },
   { url: "/mynumber2/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber2/mock/page.tsx")) },
   { url: "/mynumber1/", priority: "0.9", freq: "weekly", lastmod: mynumber1Max },
   { url: "/mynumber1/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber1/moshi/page.tsx")) },

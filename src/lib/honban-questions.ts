@@ -124,6 +124,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-pii",
     fields: ["個人情報保護法", "マイナンバー法", "情報セキュリティ"],
   },
+  mynumber2: {
+    id: "mynumber2",
+    exam: "mynumber2",
+    name: "マイナンバー実務検定2級",
+    themeClass: "theme-pii",
+    fields: ["番号法の総則と個人番号", "個人番号カードと本人確認", "特定個人情報の提供と収集・保管", "保護評価・個人情報保護法の特例・監督", "法人番号と罰則", "事業者編ガイドライン"],
+  },
 };
 
 export interface HonbanQuestion {

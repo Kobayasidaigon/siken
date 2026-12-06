@@ -117,6 +117,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
       "企業と従業員・地域社会・国際法務",
     ],
   },
+  pii: {
+    id: "pii",
+    exam: "pii",
+    name: "個人情報保護士",
+    themeClass: "theme-pii",
+    fields: ["個人情報保護法", "マイナンバー法", "情報セキュリティ"],
+  },
 };
 
 export interface HonbanQuestion {

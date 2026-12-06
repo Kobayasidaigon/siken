@@ -264,6 +264,7 @@ const staticPages = [
   { url: "/pii/", priority: "0.9", freq: "weekly", lastmod: piiMax },
   { url: "/pii/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "pii/moshi/page.tsx")) },
   { url: "/pii/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "pii/moshi2/page.tsx")) },
+  { url: "/pii/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "pii/honban/page.tsx")) },
   { url: "/pii/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "pii/mock/page.tsx")) },
   { url: "/pii/field/hogo-law/", priority: "0.8", freq: "monthly", lastmod: piiMax },
   { url: "/pii/field/mynumber/", priority: "0.8", freq: "monthly", lastmod: piiMax },

@@ -287,6 +287,7 @@ const staticPages = [
   // 知的財産管理技能検定3級
   { url: "/chizai/", priority: "0.9", freq: "weekly", lastmod: chizaiMax },
   { url: "/chizai/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "chizai/moshi/page.tsx")) },
+  { url: "/chizai/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "chizai/honban/page.tsx")) },
   { url: "/chizai/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "chizai/moshi2/page.tsx")) },
   { url: "/chizai/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "chizai/mock/page.tsx")) },
   { url: "/chizai/field/patent/", priority: "0.8", freq: "monthly", lastmod: chizaiMax },

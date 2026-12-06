@@ -70,6 +70,13 @@ export default async function ChizaiPage() {
           </SiteLink>
           <Moshi2TopLink certId="chizai" />
           <SiteLink
+            href="/chizai/honban/"
+            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-chizai-soft)]"
+            style={{ borderColor: "var(--c-chizai)", color: "var(--c-chizai-ink)" }}
+          >
+            本番レベル問題集（基礎編より難しい問題）→
+          </SiteLink>
+          <SiteLink
             href="/chizai/mock/"
             className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-chizai-soft)]"
             style={{ borderColor: "var(--c-chizai)", color: "var(--c-chizai-ink)" }}

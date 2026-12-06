@@ -64,6 +64,13 @@ export default async function Bijihou2Page() {
             模擬試験を受ける（90分・70点合格判定）→
           </SiteLink>
           <SiteLink
+            href="/bijihou2/moshi3/"
+            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-kashikin-soft)]"
+            style={{ borderColor: "var(--c-kashikin)", color: "var(--c-kashikin-ink)" }}
+          >
+            本番レベル模試（組合せ・個数・事例つき40問）→
+          </SiteLink>
+          <SiteLink
             href="/bijihou2/honban/"
             className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-kashikin-soft)]"
             style={{ borderColor: "var(--c-kashikin)", color: "var(--c-kashikin-ink)" }}

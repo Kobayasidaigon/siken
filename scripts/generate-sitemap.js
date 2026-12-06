@@ -585,6 +585,7 @@ const staticPages = [
   { url: "/chintai/field/igi/", priority: "0.8", freq: "monthly", lastmod: chintaiMax },
   { url: "/kangyo/", priority: "0.9", freq: "weekly", lastmod: kangyoMax },
   { url: "/kangyo/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "kangyo/moshi/page.tsx")) },
+  { url: "/kangyo/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "kangyo/honban/page.tsx")) },
   { url: "/kangyo/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "kangyo/mock/page.tsx")) },
   { url: "/kangyo/field/kubun1/", priority: "0.8", freq: "monthly", lastmod: kangyoMax },
   { url: "/kangyo/field/kubun2/", priority: "0.8", freq: "monthly", lastmod: kangyoMax },

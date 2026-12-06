@@ -145,6 +145,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-kashikin",
     fields: ["賃貸住宅管理業法と登録制度", "管理受託契約", "サブリースと特定賃貸借契約", "賃貸借契約と借地借家法", "契約の終了・更新と原状回復", "金銭の管理と会計", "入居者の募集と広告規制", "賃貸管理の意義と管理士の役割", "建物の維持保全と設備"],
   },
+  kangyo: {
+    id: "kangyo",
+    exam: "kangyo",
+    name: "管理業務主任者",
+    themeClass: "theme-kashikin",
+    fields: ["区分所有法（専有部分・共用部分・敷地・管理者）", "区分所有法（集会・規約・義務違反・復旧建替え）", "マンション管理適正化法", "民法と関連法令", "管理委託契約と標準管理委託契約書", "建築関連法規とその他"],
+  },
 };
 
 export interface HonbanQuestion {

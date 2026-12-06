@@ -229,6 +229,7 @@ const staticPages = [
   { url: "/kashikin/", priority: "0.9", freq: "weekly", lastmod: kashikinMax },
   { url: "/exam/", priority: "0.7", freq: "monthly", lastmod: kashikinMax },
   { url: "/kashikin/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "kashikin/moshi/page.tsx")) },
+  { url: "/kashikin/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "kashikin/honban/page.tsx")) },
   { url: "/exam/0/", priority: "0.9", freq: "weekly", lastmod: kashikinMax },
   { url: "/kashikin/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "kashikin/mock/page.tsx")) },
   { url: "/field/", priority: "0.8", freq: "weekly", lastmod: kashikinMax },

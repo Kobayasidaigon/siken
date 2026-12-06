@@ -375,6 +375,7 @@ const staticPages = [
   { url: "/mynumber2/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber2/mock/page.tsx")) },
   { url: "/mynumber1/", priority: "0.9", freq: "weekly", lastmod: mynumber1Max },
   { url: "/mynumber1/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber1/moshi/page.tsx")) },
+  { url: "/mynumber1/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "mynumber1/honban/page.tsx")) },
   { url: "/mynumber1/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber1/mock/page.tsx")) },
   // ビジネスマネジャー検定
   { url: "/bijimane/", priority: "0.9", freq: "weekly", lastmod: bijimaneMax },

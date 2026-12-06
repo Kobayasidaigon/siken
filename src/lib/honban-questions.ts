@@ -173,6 +173,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-chizai",
     fields: ["特許法", "実用新案法・種苗法", "意匠法", "商標法", "著作権法", "不正競争防止法", "国際出願・国際登録", "関連法規"],
   },
+  mynumber1: {
+    id: "mynumber1",
+    exam: "mynumber1",
+    name: "マイナンバー実務検定1級",
+    themeClass: "theme-pii",
+    fields: ["行政機関等編ガイドライン", "金融業務ガイドライン"],
+  },
 };
 
 export interface HonbanQuestion {

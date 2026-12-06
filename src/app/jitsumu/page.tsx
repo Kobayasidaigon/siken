@@ -55,6 +55,13 @@ export default async function JitsumuPage() {
             模擬試験を受ける（2級形式80問・90分）→
           </SiteLink>
           <SiteLink
+            href="/jitsumu/honban/"
+            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-pii-soft)]"
+            style={{ borderColor: "var(--c-pii)", color: "var(--c-pii-ink)" }}
+          >
+            本番レベル問題集（基礎編より難しい問題）→
+          </SiteLink>
+          <SiteLink
             href="/jitsumu/moshi-1kyu/"
             className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-pii-soft)]"
             style={{ borderColor: "var(--c-pii)", color: "var(--c-pii-ink)" }}

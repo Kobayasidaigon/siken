@@ -131,6 +131,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-pii",
     fields: ["番号法の総則と個人番号", "個人番号カードと本人確認", "特定個人情報の提供と収集・保管", "保護評価・個人情報保護法の特例・監督", "法人番号と罰則", "事業者編ガイドライン"],
   },
+  jitsumu: {
+    id: "jitsumu",
+    exam: "jitsumu",
+    name: "個人情報保護実務検定",
+    themeClass: "theme-pii",
+    fields: ["個人情報保護法の基礎", "取得・利用", "安全管理・第三者提供", "本人の権利・漏えい対応", "実務・関連法"],
+  },
 };
 
 export interface HonbanQuestion {

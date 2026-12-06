@@ -152,6 +152,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-kashikin",
     fields: ["区分所有法（専有部分・共用部分・敷地・管理者）", "区分所有法（集会・規約・義務違反・復旧建替え）", "マンション管理適正化法", "民法と関連法令", "管理委託契約と標準管理委託契約書", "建築関連法規とその他"],
   },
+  kashikin: {
+    id: "kashikin",
+    exam: "kashikin",
+    name: "貸金業務取扱主任者",
+    themeClass: "theme-kashikin",
+    fields: ["貸金業法", "利息制限法・出資法", "民法・民事訴訟法", "資金需要者等の保護"],
+  },
 };
 
 export interface HonbanQuestion {

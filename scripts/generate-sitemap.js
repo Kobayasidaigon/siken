@@ -302,6 +302,7 @@ const staticPages = [
   // 知的財産管理技能検定2級
   { url: "/chizai2/", priority: "0.9", freq: "weekly", lastmod: chizai2Max },
   { url: "/chizai2/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "chizai2/moshi/page.tsx")) },
+  { url: "/chizai2/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "chizai2/honban/page.tsx")) },
   { url: "/chizai2/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "chizai2/moshi2/page.tsx")) },
   { url: "/chizai2/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "chizai2/mock/page.tsx")) },
   { url: "/chizai2/field/patent/", priority: "0.8", freq: "monthly", lastmod: chizai2Max },

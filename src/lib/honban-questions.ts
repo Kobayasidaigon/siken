@@ -166,6 +166,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-chizai",
     fields: ["特許法", "実用新案法・種苗法", "意匠法", "商標法", "著作権法", "不正競争防止法", "国際出願・国際登録", "関連法規"],
   },
+  chizai2: {
+    id: "chizai2",
+    exam: "chizai2",
+    name: "知的財産管理技能検定2級",
+    themeClass: "theme-chizai",
+    fields: ["特許法", "実用新案法・種苗法", "意匠法", "商標法", "著作権法", "不正競争防止法", "国際出願・国際登録", "関連法規"],
+  },
 };
 
 export interface HonbanQuestion {

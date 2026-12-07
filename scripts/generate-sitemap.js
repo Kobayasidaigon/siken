@@ -552,6 +552,7 @@ const staticPages = [
   // 教員採用試験（教職教養）
   { url: "/kyoin/", priority: "0.9", freq: "weekly", lastmod: kyoinMax },
   { url: "/kyoin/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "kyoin/moshi/page.tsx")) },
+  { url: "/kyoin/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "kyoin/honban/page.tsx")) },
   { url: "/kyoin/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "kyoin/mock/page.tsx")) },
   { url: "/kyoin/field/houki-kihon/", priority: "0.8", freq: "monthly", lastmod: kyoinMax },
   { url: "/kyoin/field/houki-jinji/", priority: "0.8", freq: "monthly", lastmod: kyoinMax },

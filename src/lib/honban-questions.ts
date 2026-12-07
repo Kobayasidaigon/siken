@@ -30,6 +30,8 @@ export type HonbanCert = {
   themeClass: string;
   /** 分野の並び順(基礎編と同じ分野名) */
   fields: string[];
+  /** 選択肢の数。本試験が5択の資格は 5。省略時は 4 */
+  choiceCount?: number;
 };
 
 export const HONBAN_CERTS: Record<string, HonbanCert> = {
@@ -179,6 +181,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     name: "マイナンバー実務検定1級",
     themeClass: "theme-pii",
     fields: ["行政機関等編ガイドライン", "金融業務ガイドライン"],
+  },
+  kyoin: {
+    id: "kyoin",
+    exam: "kyoin",
+    name: "教員採用試験(教職教養)",
+    themeClass: "theme-fukushi",
+    fields: ["教育法規（憲法・教育基本法・学校教育法）", "教育法規（教職員の身分・服務）", "教育法規（学校保健・生徒指導・特別支援）"],
   },
 };
 

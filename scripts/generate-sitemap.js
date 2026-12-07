@@ -547,6 +547,7 @@ const staticPages = [
   // エックス線作業主任者免許試験
   { url: "/xray/", priority: "0.9", freq: "weekly", lastmod: xrayMax },
   { url: "/xray/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "xray/moshi/page.tsx")) },
+  { url: "/xray/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "xray/honban/page.tsx")) },
   { url: "/xray/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "xray/moshi2/page.tsx")) },
   { url: "/xray/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "xray/mock/page.tsx")) },
   ...["kanri", "hourei", "sokutei", "seitai"].map((f) => ({ url: `/xray/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: xrayMax })),

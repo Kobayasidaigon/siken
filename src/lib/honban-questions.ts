@@ -197,6 +197,14 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     fields: ["子ども家庭福祉", "社会的養護", "社会福祉", "保育原理", "教育原理"],
     choiceCount: 5,
   },
+  xray: {
+    id: "xray",
+    exam: "xray",
+    name: "エックス線作業主任者",
+    themeClass: "theme-pii",
+    fields: ["関係法令"],
+    choiceCount: 5,
+  },
 };
 
 export interface HonbanQuestion {

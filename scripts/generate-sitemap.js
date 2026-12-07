@@ -567,6 +567,7 @@ const staticPages = [
   // 社会福祉士（共通科目）
   { url: "/shakai/", priority: "0.9", freq: "weekly", lastmod: shakaiMax },
   { url: "/shakai/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "shakai/moshi/page.tsx")) },
+  { url: "/shakai/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "shakai/honban/page.tsx")) },
   { url: "/shakai/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "shakai/mock/page.tsx")) },
   { url: "/shakai/field/genri/", priority: "0.8", freq: "monthly", lastmod: shakaiMax },
   { url: "/shakai/field/shakaihosho/", priority: "0.8", freq: "monthly", lastmod: shakaiMax },

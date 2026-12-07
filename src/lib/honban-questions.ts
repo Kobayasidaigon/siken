@@ -205,6 +205,14 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     fields: ["関係法令"],
     choiceCount: 5,
   },
+  shakai: {
+    id: "shakai",
+    exam: "shakai",
+    name: "社会福祉士国家試験",
+    choiceCount: 5,
+    themeClass: "theme-eco",
+    fields: ["社会保障", "権利擁護を支える法制度", "地域福祉と包括的支援体制", "障害者福祉", "刑事司法と福祉"],
+  },
 };
 
 export interface HonbanQuestion {

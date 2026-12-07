@@ -59,6 +59,13 @@ export default async function ShakaiPage() {
             模擬試験を受ける（60問・75分・分野別判定）→
           </SiteLink>
           <SiteLink
+            href="/shakai/honban/"
+            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-eco-soft)]"
+            style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}
+          >
+            本番レベル問題集（基礎編より難しい問題）→
+          </SiteLink>
+          <SiteLink
             href="/shakai/mock/"
             className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-eco-soft)]"
             style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}

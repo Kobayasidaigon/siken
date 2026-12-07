@@ -491,6 +491,7 @@ const staticPages = [
   // 保育士試験（筆記）
   { url: "/hoikushi/", priority: "0.9", freq: "weekly", lastmod: hoikushiMax },
   { url: "/hoikushi/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "hoikushi/moshi/page.tsx")) },
+  { url: "/hoikushi/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "hoikushi/honban/page.tsx")) },
   { url: "/hoikushi/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "hoikushi/moshi2/page.tsx")) },
   { url: "/hoikushi/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "hoikushi/mock/page.tsx")) },
   ...["shinri", "genri", "kateifukushi", "shakaifukushi", "kyoiku", "yogo", "hoken", "shokuiku", "jissyu"].map((f) => ({ url: `/hoikushi/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: hoikushiMax })),

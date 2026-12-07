@@ -189,6 +189,14 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-fukushi",
     fields: ["教育法規（憲法・教育基本法・学校教育法）", "教育法規（教職員の身分・服務）", "教育法規（学校保健・生徒指導・特別支援）"],
   },
+  hoikushi: {
+    id: "hoikushi",
+    exam: "hoikushi",
+    name: "保育士試験",
+    themeClass: "theme-pii",
+    fields: ["子ども家庭福祉", "社会的養護", "社会福祉", "保育原理", "教育原理"],
+    choiceCount: 5,
+  },
 };
 
 export interface HonbanQuestion {

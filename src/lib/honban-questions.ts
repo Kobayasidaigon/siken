@@ -244,6 +244,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-pii",
     fields: ["医薬品の定義と分類", "毒薬・劇薬と表示・記載事項", "薬局と店舗販売業", "配置販売業と卸売販売業", "販売時の情報提供と販売従事者", "登録販売者と販売従事登録", "陳列・掲示・特定販売", "広告規制と行政の監督"],
   },
+  itpass: {
+    id: "itpass",
+    exam: "itpass",
+    name: "ITパスポート試験(法務)",
+    themeClass: "theme-pii",
+    fields: ["知的財産権(著作権)", "知的財産権(産業財産権・不正競争)", "セキュリティ関連法規", "個人情報・情報流通関連法規", "労働・取引関連法規", "その他のビジネス関連法規"],
+  },
 };
 
 export interface HonbanQuestion {

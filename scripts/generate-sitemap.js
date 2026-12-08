@@ -428,6 +428,7 @@ const staticPages = [
   { url: "/itpass/", priority: "0.9", freq: "weekly", lastmod: itpassMax },
   { url: "/itpass/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "itpass/moshi/page.tsx")) },
   { url: "/itpass/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "itpass/mock/page.tsx")) },
+  { url: "/itpass/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "itpass/honban/page.tsx")) },
   { url: "/itpass/field/kigyou/", priority: "0.8", freq: "monthly", lastmod: itpassMax },
   { url: "/itpass/field/senryaku/", priority: "0.8", freq: "monthly", lastmod: itpassMax },
   { url: "/itpass/field/system-senryaku/", priority: "0.8", freq: "monthly", lastmod: itpassMax },

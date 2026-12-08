@@ -527,6 +527,7 @@ const staticPages = [
   // 会社法法務士認定試験(2026-10-31 追加)
   { url: "/cac/", priority: "0.9", freq: "weekly", lastmod: cacMax },
   { url: "/cac/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "cac/moshi/page.tsx")) },
+  { url: "/cac/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "cac/honban/page.tsx")) },
   { url: "/cac/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "cac/mock/page.tsx")) },
   ...["setsuritsu", "kabushiki", "soukai", "yakuin", "keisan", "saihen", "mochibun", "kaisan"].map((f) => ({ url: `/cac/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: cacMax })),
   // インバウンド実務主任者認定試験(2026-10-31 追加)

@@ -213,6 +213,14 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-eco",
     fields: ["社会保障", "権利擁護を支える法制度", "地域福祉と包括的支援体制", "障害者福祉", "刑事司法と福祉"],
   },
+  cac: {
+    id: "cac",
+    exam: "cac",
+    name: "会社法法務士認定試験",
+    choiceCount: 5,
+    themeClass: "theme-pii",
+    fields: ["総則・設立", "株式", "新株予約権・社債", "機関", "計算・事業譲渡・解散・清算", "持分会社・訴訟・登記・公告", "組織再編"],
+  },
 };
 
 export interface HonbanQuestion {

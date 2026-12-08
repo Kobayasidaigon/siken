@@ -523,6 +523,7 @@ const staticPages = [
   // 労働法務士認定試験(2026-10-31 追加)
   { url: "/llc/", priority: "0.9", freq: "weekly", lastmod: llcMax },
   { url: "/llc/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "llc/moshi/page.tsx")) },
+  { url: "/llc/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "llc/honban/page.tsx")) },
   { url: "/llc/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "llc/mock/page.tsx")) },
   ...["souron", "keiyaku", "jikan", "anzen", "byodo", "roushi", "hosho", "funso"].map((f) => ({ url: `/llc/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: llcMax })),
   // 会社法法務士認定試験(2026-10-31 追加)

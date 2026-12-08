@@ -228,6 +228,14 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-pii",
     fields: ["総則", "物権", "債権総論", "債権各論", "親族・相続"],
   },
+  llc: {
+    id: "llc",
+    exam: "llc",
+    name: "労働法務士認定試験",
+    choiceCount: 5,
+    themeClass: "theme-pii",
+    fields: ["労働法総論・労働契約", "労働基準法", "安全衛生・災害補償", "差別の禁止・両立支援・ハラスメント", "労使関係法", "雇用保障法", "紛争解決・賃金の確保・外国人"],
+  },
 };
 
 export interface HonbanQuestion {

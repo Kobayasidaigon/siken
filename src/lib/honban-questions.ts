@@ -236,6 +236,14 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-pii",
     fields: ["労働法総論・労働契約", "労働基準法", "安全衛生・災害補償", "差別の禁止・両立支援・ハラスメント", "労使関係法", "雇用保障法", "紛争解決・賃金の確保・外国人"],
   },
+  touhan: {
+    id: "touhan",
+    exam: "touhan",
+    name: "登録販売者試験(薬事関係法規)",
+    choiceCount: 5,
+    themeClass: "theme-pii",
+    fields: ["医薬品の定義と分類", "毒薬・劇薬と表示・記載事項", "薬局と店舗販売業", "配置販売業と卸売販売業", "販売時の情報提供と販売従事者", "登録販売者と販売従事登録", "陳列・掲示・特定販売", "広告規制と行政の監督"],
+  },
 };
 
 export interface HonbanQuestion {

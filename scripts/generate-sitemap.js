@@ -487,6 +487,7 @@ const staticPages = [
   { url: "/touhan/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "touhan/moshi/page.tsx")) },
   { url: "/touhan/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "touhan/moshi2/page.tsx")) },
   { url: "/touhan/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "touhan/mock/page.tsx")) },
+  { url: "/touhan/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "touhan/honban/page.tsx")) },
   ...["ch1", "ch2", "ch3", "ch4", "ch5"].map((f) => ({ url: `/touhan/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: touhanMax })),
   // 保育士試験（筆記）
   { url: "/hoikushi/", priority: "0.9", freq: "weekly", lastmod: hoikushiMax },

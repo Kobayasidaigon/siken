@@ -221,6 +221,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-pii",
     fields: ["総則・設立", "株式", "新株予約権・社債", "機関", "計算・事業譲渡・解散・清算", "持分会社・訴訟・登記・公告", "組織再編"],
   },
+  ccc: {
+    id: "ccc",
+    exam: "ccc",
+    name: "民法法務士認定試験",
+    themeClass: "theme-pii",
+    fields: ["総則", "物権", "債権総論", "債権各論", "親族・相続"],
+  },
 };
 
 export interface HonbanQuestion {

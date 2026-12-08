@@ -517,6 +517,7 @@ const staticPages = [
   // 民法法務士認定試験(2026-10-31 追加)
   { url: "/ccc/", priority: "0.9", freq: "weekly", lastmod: cccMax },
   { url: "/ccc/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "ccc/moshi/page.tsx")) },
+  { url: "/ccc/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "ccc/honban/page.tsx")) },
   { url: "/ccc/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "ccc/mock/page.tsx")) },
   ...["sousoku1", "sousoku2", "bukken", "saiken1", "saiken2", "keiyaku", "houtei", "kazoku"].map((f) => ({ url: `/ccc/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: cccMax })),
   // 労働法務士認定試験(2026-10-31 追加)

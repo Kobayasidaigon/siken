@@ -1,4 +1,5 @@
 import SiteLink from "@/components/SiteLink";
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import { getAllBijimaneSlugs, getBijimaneQuestion, getBijimaneQuestionsByField } from "@/lib/bijimane-questions";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -112,6 +113,9 @@ export default async function BijimaneQuestionPage({ params }: { params: Promise
           <SiteLink href={`/bijimane/q/${nextQ.slug}/`} className="text-sm text-[color:var(--c-text-sub)] no-underline hover:text-[color:var(--c-bijimane)]">問{idx + 2} →</SiteLink>
         ) : <span />}
       </nav>
+
+      {/* 東商の利用者を、内容が近い協会の試験へ(2026-12-09。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="bijimane" placement="question" className="mt-10" />
     </article>
   );
 }

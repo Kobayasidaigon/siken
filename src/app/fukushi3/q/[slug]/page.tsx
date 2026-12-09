@@ -1,4 +1,5 @@
 import SiteLink from "@/components/SiteLink";
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import { getAllFukushi3Slugs, getFukushi3Question, getFukushi3QuestionsByField } from "@/lib/fukushi3-questions";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -141,6 +142,9 @@ export default async function Fukushi3QuestionPage({ params }: { params: Promise
           <span />
         )}
       </nav>
+
+      {/* 東商の利用者を、内容が近い協会の試験へ(2026-12-09。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="fukushi3" placement="question" className="mt-10" />
     </article>
   );
 }

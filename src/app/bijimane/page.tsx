@@ -1,4 +1,5 @@
 import SiteLink from "@/components/SiteLink";
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import { getAllBijimaneQuestions, getBijimaneQuestionsByField } from "@/lib/bijimane-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
 import { getAllColumns } from "@/lib/columns";
@@ -201,6 +202,9 @@ export default async function BijimanePage() {
           <p>出題範囲も一部重なります。ビジマネ公式テキストの第4部「リスクのマネジメント」は、職場・業務・組織・事故や災害にかかわるリスクを扱い、コンプライアンスやハラスメントへの対応はビジ法の企業法務と地続きの論点です。当サイトでは、片方の学習がもう片方の下地になるので、同じ試験期間での併願も現実的な選択肢だと考えています。</p>
         </div>
       </section>
+
+      {/* 東商の利用者を、内容が近い協会の試験へ(2026-12-09。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="bijimane" placement="top" className="mb-12" />
 
       {/* コラム */}
       {bijimaneColumns.length > 0 && (

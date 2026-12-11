@@ -1,4 +1,5 @@
 import SiteLink from "@/components/SiteLink";
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import { getAllBijihou2Slugs, getBijihou2Question, getBijihou2QuestionsByField } from "@/lib/bijihou2-questions";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -107,6 +108,9 @@ export default async function Bijihou2QuestionPage({ params }: { params: Promise
           <SiteLink href={`/bijihou2/q/${nextQ.slug}/`} className="text-sm text-[color:var(--c-text-sub)] no-underline hover:text-[color:var(--c-kashikin)]">問{idx + 2} →</SiteLink>
         ) : <span />}
       </nav>
+
+      {/* 東商の利用者を、内容が近い協会の試験へ(2026-12-09。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="bijihou2" placement="question" className="mt-10" />
     </article>
   );
 }

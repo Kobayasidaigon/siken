@@ -1,4 +1,5 @@
 import SiteLink from "@/components/SiteLink";
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import { getAllBijihouQuestions, getBijihouQuestionsByField } from "@/lib/bijihou-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
 import { getAllColumns } from "@/lib/columns";
@@ -134,15 +135,8 @@ export default async function BijihouPage() {
 
       <BijihouCourseAd headline={BIJIHOU_TOP_AD.headline} body={BIJIHOU_TOP_AD.body} />
 
-      {/* 協会の関連試験(2026-10-31 追加) */}
-      <section className="mb-12">
-        <h2 className="text-base font-bold text-[color:var(--c-ink)] mb-4 font-serif">あわせて学ぶと役に立つ試験</h2>
-        <div className="card p-5 text-sm text-[color:var(--c-text-sub)] leading-relaxed space-y-2">
-          <p>
-            民法と会社法をもう一段深く学ぶなら、全日本情報学習振興協会の<SiteLink href="/ccc/" className="underline hover:no-underline">民法法務士</SiteLink>・<SiteLink href="/cac/" className="underline hover:no-underline">会社法法務士</SiteLink>が次の選択肢になります。
-          </p>
-        </div>
-      </section>
+      {/* 東商の利用者を、内容が近い協会の試験へ(2026-12-09。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="bijihou" placement="top" className="mb-12" />
 
       {/* コラム */}
       {bijihouColumns.length > 0 && (

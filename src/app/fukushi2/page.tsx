@@ -14,6 +14,8 @@ import OfficialSiteLink from "@/components/OfficialSiteLink";
 import ExamIntro from "@/components/ExamIntro";
 import { getExamIntro } from "@/lib/exam-intros";
 import { canShowUcanAd } from "@/lib/ucan-policy";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/fukushi2/",
@@ -56,6 +58,7 @@ export default async function Fukushi2Page() {
         className="-mx-4 px-4 py-10 sm:py-14 border-y mb-10"
         style={{ background: "var(--c-fukushi-soft)", borderColor: "var(--c-border)" }}
       >
+        <JsonLd data={breadcrumbJsonLd([{ name: "ホーム", path: "/" }, { name: "福祉住環境コーディネーター2級", path: "/fukushi2/" }])} />
         <nav className="text-xs text-[color:var(--c-text-sub)] mb-4">
           <SiteLink href="/" className="no-underline hover:underline">ホーム</SiteLink> / <span>福祉住環境コーディネーター2級</span>
         </nav>

@@ -48,6 +48,16 @@ interface AffiliateTarget {
    */
   bookHref?: string;
   bookLabel?: string;
+
+  /**
+   * ★ユーキャンの講座リンク(A8 プログラムID s00000018254001、2026-12-09 提携承認)。2026-12-11 追加。
+   * 既に他社の講座広告がある資格に「横に足す」ための2本目のリンク(どちらが申し込まれるか比べるため)。
+   * 成果は WEB通信講座申込 4,545円のみ。資料請求は対象外なので、資料請求ページには送らない。
+   * 数値を伴う合格率・合格者数を書いた面には出さない(lib/ucan-policy.ts の canShowUcanAd。
+   * 各 *CourseAd の showUcan で切り替える)。A8 の広告掲載URL管理に掲載ページを登録すること。
+   */
+  ucanHref?: string;
+  ucanLabel?: string;
 }
 
 /**
@@ -308,6 +318,8 @@ export const EXAM_AFFILIATE: Record<ExamSlug, AffiliateTarget> = {
     freeHref:
       "https://px.a8.net/svt/ejp?a8mat=4B1TI0+9T22IA+4LOQ+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.joho-gakushu.jp%2Fsmart%2Fregistfree.php",
     freeLabel: "無料登録してSMART講座を試し見る",
+    ucanHref: "https://px.a8.net/svt/ejp?a8mat=4BGINM+461982+3WUK+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.u-can.co.jp%2Fcourse%2Fdata%2Fin_html%2F1258%2F",
+    ucanLabel: "ユーキャンの登録販売者講座を見る",
   },
 
   // 保育士試験（筆記）(hoikushi)。2026-10-19 追加。
@@ -322,6 +334,8 @@ export const EXAM_AFFILIATE: Record<ExamSlug, AffiliateTarget> = {
     freeHref:
       "https://px.a8.net/svt/ejp?a8mat=4B1TI0+9T22IA+4LOQ+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.joho-gakushu.jp%2Fsmart%2Fregistfree.php",
     freeLabel: "無料登録してSMART講座を試し見る",
+    ucanHref: "https://px.a8.net/svt/ejp?a8mat=4BGINM+461982+3WUK+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.u-can.co.jp%2Fcourse%2Fdata%2Fin_html%2F45%2F",
+    ucanLabel: "ユーキャンの保育士講座を見る",
   },
 
   // 生成AIアドバイザー認定試験(gaia)。2026-10-19 追加。
@@ -405,6 +419,8 @@ export const EXAM_AFFILIATE: Record<ExamSlug, AffiliateTarget> = {
     freeHref:
       "https://px.a8.net/svt/ejp?a8mat=4B3N6P+AWY41E+44M0+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.agaroot.jp%2Fmankan%2Fcatalog%2F",
     freeLabel: "アガルートの講座資料を無料で請求する",
+    ucanHref: "https://px.a8.net/svt/ejp?a8mat=4BGINM+461982+3WUK+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.u-can.co.jp%2Fcourse%2Fdata%2Fin_html%2F174%2F",
+    ucanLabel: "ユーキャンのマンション管理士・管理業務主任者講座を見る",
   },
   // 教員採用試験。アガルートの教員採用試験講座(agaroot.jp/kyoin/)。
   //   kashikin / chintai / kangyo と同じ承認済み提携(4B3N6P系)で、同じ広告主。
@@ -446,6 +462,8 @@ export const EXAM_AFFILIATE: Record<ExamSlug, AffiliateTarget> = {
     freeHref:
       "https://px.a8.net/svt/ejp?a8mat=4B3N6P+AWY41E+44M0+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.agaroot.jp%2Fcustomer%2Fcatalog%2F",
     freeLabel: "無料体験・資料請求を申し込む（サンプル講義つき）",
+    ucanHref: "https://px.a8.net/svt/ejp?a8mat=4BGINM+461982+3WUK+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.u-can.co.jp%2Fcourse%2Fdata%2Fin_html%2F183%2F",
+    ucanLabel: "ユーキャンの社会福祉士講座を見る",
   },
   // ユーキャン(A8 プログラムID s00000018254001)。2026-12-09 に提携承認、2026-12-11 に a8mat 付きへ差し替え。
   //   成果は WEB通信講座申込 4,545円(定額)。A8 の商品リンク(リンク先は u-can.co.jp 内に限る)で、

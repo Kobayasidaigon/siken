@@ -783,7 +783,7 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
       )}
 
       {isKangyoArticle && (
-        <KangyoCourseAd headline="区分所有法と標準管理規約を体系的に押さえるなら" />
+        <KangyoCourseAd headline="区分所有法と標準管理規約を体系的に押さえるなら" showUcan={canShowUcanAd(col)} />
       )}
 
       {isBijihou2Article && (
@@ -821,11 +821,11 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
       )}
 
       {isTouhanArticle && (
-        <TouhanCourseAd headline="出題範囲を講座で体系的に押さえるなら" />
+        <TouhanCourseAd headline="出題範囲を講座で体系的に押さえるなら" showUcan={canShowUcanAd(col)} />
       )}
 
       {isHoikushiArticle && (
-        <HoikushiCourseAd headline="出題範囲を講座で体系的に押さえるなら" />
+        <HoikushiCourseAd headline="出題範囲を講座で体系的に押さえるなら" showUcan={canShowUcanAd(col)} />
       )}
 
       {isGaiaArticle && (

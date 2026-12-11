@@ -1,4 +1,5 @@
 import SiteLink from "@/components/SiteLink";
+import { canShowUcanAd } from "@/lib/ucan-policy";
 import { getAllShakaiSlugs, getShakaiQuestion, getShakaiQuestionsByField } from "@/lib/shakai-questions";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -108,7 +109,7 @@ export default async function ShakaiQuestionPage({ params }: { params: Promise<{
         explanationHtml={q.content}
         exam="shakai"
         questionSlug={slug}
-        courseAd={<ShakaiCourseAd />}
+        courseAd={<ShakaiCourseAd showUcan={canShowUcanAd({ content: `${q.questionText}\n${q.content}` })} />}
       />
 
       <nav className="mt-8 flex justify-between items-center pt-4 border-t border-[color:var(--c-border)]">

@@ -50,6 +50,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
       "関連法制度・施策",
     ],
   },
+  isec: {
+    id: "isec",
+    exam: "isec",
+    name: "情報・サイバーセキュリティ管理士",
+    themeClass: "theme-pii",
+    fields: ["情報セキュリティの基礎と管理", "情報セキュリティ関連法規", "脅威と脆弱性", "情報セキュリティ対策", "サイバー攻撃と防御", "インシデント対応とクラウド・IoT"],
+  },
   bijihou: {
     id: "bijihou",
     exam: "bijihou",
@@ -123,6 +130,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     name: "個人情報保護士",
     themeClass: "theme-pii",
     fields: ["個人情報保護法", "マイナンバー法", "情報セキュリティ"],
+  },
+  mynumber: {
+    id: "mynumber",
+    exam: "mynumber",
+    name: "マイナンバー実務検定3級",
+    themeClass: "theme-pii",
+    fields: ["番号法の概要", "個人番号カード・利用", "特定個人情報保護", "事業者の取扱い", "法人番号・罰則・実務"],
   },
   mynumber2: {
     id: "mynumber2",

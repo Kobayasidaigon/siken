@@ -1,4 +1,5 @@
 import SiteLink from "@/components/SiteLink";
+import { canShowUcanAd } from "@/lib/ucan-policy";
 import { getAllKangyoSlugs, getKangyoQuestion, getKangyoQuestionsByField } from "@/lib/kangyo-questions";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -92,7 +93,7 @@ export default async function KangyoQuestionPage({ params }: { params: Promise<{
         <p className="text-sm text-[color:var(--c-text)] leading-relaxed whitespace-pre-wrap">{q.questionText}</p>
       </section>
 
-      <AnswerReveal nextHref={nextQ ? `/kangyo/q/${nextQ.slug}/` : undefined} nextLabel={nextQ ? `次の問題（問${idx + 2}）へ` : undefined} choices={q.choices} correctAnswer={q.correctAnswer} explanationHtml={q.content} exam="kangyo" questionSlug={slug} courseAd={<KangyoCourseAd />} />
+      <AnswerReveal nextHref={nextQ ? `/kangyo/q/${nextQ.slug}/` : undefined} nextLabel={nextQ ? `次の問題（問${idx + 2}）へ` : undefined} choices={q.choices} correctAnswer={q.correctAnswer} explanationHtml={q.content} exam="kangyo" questionSlug={slug} courseAd={<KangyoCourseAd showUcan={canShowUcanAd({ content: `${q.questionText}\n${q.content}` })} />} />
 
       <nav className="mt-8 flex justify-between items-center pt-4 border-t border-[color:var(--c-border)]">
         {prevQ ? (

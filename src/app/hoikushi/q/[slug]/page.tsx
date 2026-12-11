@@ -1,4 +1,5 @@
 import SiteLink from "@/components/SiteLink";
+import { canShowUcanAd } from "@/lib/ucan-policy";
 import { getAllHoikushiSlugs, getHoikushiQuestion, getHoikushiQuestionsByField } from "@/lib/hoikushi-questions";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -108,7 +109,7 @@ export default async function HoikushiQuestionPage({ params }: { params: Promise
         explanationHtml={q.content}
         exam="hoikushi"
         questionSlug={slug}
-        courseAd={<HoikushiCourseAd />}
+        courseAd={<HoikushiCourseAd showUcan={canShowUcanAd({ content: `${q.questionText}\n${q.content}` })} />}
       />
 
       <nav className="mt-8 flex justify-between items-center pt-4 border-t border-[color:var(--c-border)]">

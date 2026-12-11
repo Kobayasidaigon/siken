@@ -8,13 +8,16 @@
 import AffiliateLink from "@/components/AffiliateLink";
 import FreeLeadCTA from "@/components/FreeLeadCTA";
 import { EXAM_AFFILIATE } from "@/lib/affiliate-links";
+import UcanCourseLink from "@/components/UcanCourseLink";
 
 interface Props {
   headline?: string;
   body?: string;
+  /** ユーキャンのリンクを横に出すか。合格率の数値を書いた面では false(lib/ucan-policy.ts の canShowUcanAd) */
+  showUcan?: boolean;
 }
 
-export default function HoikushiCourseAd({ headline, body }: Props = {}) {
+export default function HoikushiCourseAd({ headline, body, showUcan = true }: Props = {}) {
   const finalHeadline = headline ?? "独学に不安があれば";
   const finalBody =
     body ??
@@ -34,6 +37,7 @@ export default function HoikushiCourseAd({ headline, body }: Props = {}) {
         <AffiliateLink href={EXAM_AFFILIATE["hoikushi"].href} course="hoikushi" placement="course_ad">
           {EXAM_AFFILIATE["hoikushi"].label} →
         </AffiliateLink>
+        <UcanCourseLink exam="hoikushi" show={showUcan} />
       </div>
       <img
         width={1}

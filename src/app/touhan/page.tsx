@@ -156,7 +156,8 @@ export default async function TouhanPage() {
           どちらも条件を満たさなければ何も出ない */}
       <ExamVoicesSection exam="touhan" />
 
-      <TouhanCourseAd />
+      {/* ユーキャンは合格率の数値を書いた面に出せない(lib/ucan-policy.ts)。このページは合格率を載せているので出さない */}
+      <TouhanCourseAd showUcan={false} />
 
       {/* コラム */}
       {touhanColumns.length > 0 && (

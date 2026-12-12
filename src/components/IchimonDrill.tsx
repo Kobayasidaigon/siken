@@ -24,7 +24,8 @@ import StudioLink from "@/components/StudioLink";
 import { EXAM_AFFILIATE, RESULT_CTA_HEADLINE } from "@/lib/affiliate-links";
 import { decideCtaPriority } from "@/lib/cta-priority";
 import { isStudioFirst, studioCtaFor } from "@/lib/studio-cta";
-import type { ExamSlug } from "@/lib/study-progress";
+import { EXAM_LIST, type ExamSlug } from "@/lib/study-progress";
+import { ResultNextSteps, StepRow } from "@/components/ResultNextSteps";
 
 type Mode = "ox" | "input";
 type OxView = Omit<OxItem, "explain"> & { explain?: string };
@@ -384,6 +385,34 @@ function IchimonNextSteps({ exam }: { exam: ExamSlug }) {
   const studioFirst = isStudioFirst(exam);
   const studioCta = studioCtaFor(exam, "ichimon_result");
 
+  // 2026-12-12: 結果画面の「次のステップ」枠(ResultNextSteps)に入れ、資格トップの STEP 形式に合わせた。
+  // 講座・Studio の文言・リンク先・計測・並び(申込締切が近いと講座が先)は変えていない。
+  // 一問一答は STEP 1(基礎編)なので、最後に「STEP 2 模試で実力を確かめる」を足した。
+  const topPath = EXAM_LIST.find((e) => e.slug === exam)?.topPath ?? `/${exam}/`;
+  const step2 = (
+    <StepRow key="step2" label="STEP 2" title="基礎編の模試で実力を確かめる">
+      <p className="text-xs text-[color:var(--c-text-sub)] flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        {(["moshi", "mock"] as const).map((to) => (
+          <a
+            key={to}
+            href={`${topPath}${to}/`}
+            onClick={() => {
+              try {
+                sendGAEvent("event", "next_step_click", { exam, placement: "ichimon_result", to });
+              } catch {
+                /* GA未ロードでも移動は妨げない */
+              }
+            }}
+            className="font-bold no-underline hover:underline"
+            style={{ color: "var(--c-accent)" }}
+          >
+            {to === "moshi" ? "模擬試験を受ける →" : "腕試しテスト（ランダム20問）→"}
+          </a>
+        ))}
+      </p>
+    </StepRow>
+  );
+
   const studioLine = (
     <p key="studio" className="text-xs text-[color:var(--c-text-sub)] flex flex-wrap items-baseline gap-x-2 gap-y-1">
       <span>間違えた問題を、忘れたころにもう一度解くなら</span>
@@ -398,8 +427,14 @@ function IchimonNextSteps({ exam }: { exam: ExamSlug }) {
     </p>
   );
 
+  const studioRow = <StepRow key="studio" label="演習を増やす">{studioLine}</StepRow>;
   if (studioFirst || !aff) {
-    return <div className="card p-4 mb-6">{studioLine}</div>;
+    return (
+      <ResultNextSteps>
+        {studioRow}
+        {step2}
+      </ResultNextSteps>
+    );
   }
 
   const courseLine = (
@@ -419,9 +454,11 @@ function IchimonNextSteps({ exam }: { exam: ExamSlug }) {
   );
 
   const applyFirst = decideCtaPriority(exam).primary === "apply";
+  const courseRow = <StepRow key="course" label="弱点を補う">{courseLine}</StepRow>;
   return (
-    <div className="card p-4 mb-6 space-y-3">
-      {applyFirst ? [courseLine, studioLine] : [studioLine, courseLine]}
-    </div>
+    <ResultNextSteps>
+      {applyFirst ? [courseRow, studioRow] : [studioRow, courseRow]}
+      {step2}
+    </ResultNextSteps>
   );
 }

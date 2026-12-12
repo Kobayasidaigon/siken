@@ -28,6 +28,7 @@ import { EXAM_AFFILIATE } from "@/lib/affiliate-links";
 import { decideCtaPriority } from "@/lib/cta-priority";
 import ResultStudioBox from "@/components/ResultStudioBox";
 import HonbanNextLink from "@/components/HonbanNextLink";
+import { ResultNextSteps, StepRow } from "@/components/ResultNextSteps";
 import { EXAM_LIST, recordResult, type ExamSlug } from "@/lib/study-progress";
 import MoshiFormatFeedback from "@/components/MoshiFormatFeedback";
 import MoshiRound2Interest from "@/components/MoshiRound2Interest";
@@ -689,10 +690,13 @@ export default function MoshiExam({
         </div>
       </section>
 
+      {/* 次のステップ(2026-12-12): 弱点の講座(広告)・Studio・本番レベル問題集を1つの枠にまとめ、資格トップの STEP 形式に合わせた。
+          講座リンク・申込リンク・Studio リンクのリンク先・計測・placement は元のまま。弱点の講座は従来どおり先頭 */}
+      <ResultNextSteps>
       {/* 弱点判定＋送客(最高intent面) */}
       {weakest && (
-        <aside className="card p-5 mb-6" style={{ borderLeft: "4px solid var(--c-accent)" }}>
-          <p className="text-sm text-[color:var(--c-text)] leading-relaxed mb-3">
+        <StepRow label="弱点を補う">
+          <p className="text-xs text-[color:var(--c-text)] leading-relaxed mb-2">
             いちばんの弱点は <strong style={{ color: "var(--c-accent-ink)" }}>{weakest[0]}</strong>
             ({weakest[1].correct}/{weakest[1].total}正解)。本試験まで、ここを重点的に固めると得点が伸びます。
           </p>
@@ -729,8 +733,16 @@ export default function MoshiExam({
                 )}
               </div>
             )}
-        </aside>
+        </StepRow>
       )}
+
+      {/* Studio 送客。弱点分野が出ていれば、その分野を Studio の登録・作成画面まで引き継ぐ(components/ResultStudioBox.tsx) */}
+      <ResultStudioBox exam={exam} weakest={weakest} placement="moshi_result" />
+
+      {/* 基礎の模試(第1回・第2回)を終えた人へ、本番レベル問題集の案内(2026-12-12)。
+          本番レベル模試(round 3)の結果では出さない。問題集が無い資格では何も出ない */}
+      {round !== 3 && <HonbanNextLink certId={topPath.replace(/\//g, "")} placement="moshi_result" />}
+      </ResultNextSteps>
 
       {/* 合格圏の人の次の行動は「資格を仕事に活かす」。転職サービスを1行だけ添える
           (リンク未設定の間は何も出ない。lib/career-links.ts) */}
@@ -748,12 +760,6 @@ export default function MoshiExam({
           対象外の資格では何も出ない */}
       <KyokaiNextExams exam={exam} placement="moshi_result" heading="次に受けるなら" className="mb-6" />
 
-      {/* Studio 送客。弱点分野が出ていれば、その分野を Studio の登録・作成画面まで引き継ぐ(components/ResultStudioBox.tsx) */}
-      <ResultStudioBox exam={exam} weakest={weakest} placement="moshi_result" />
-
-      {/* 基礎の模試(第1回・第2回)を終えた人へ、本番レベル問題集の案内(2026-12-12)。
-          本番レベル模試(round 3)の結果では出さない。問題集が無い資格では何も出ない */}
-      {round !== 3 && <HonbanNextLink certId={topPath.replace(/\//g, "")} placement="moshi_result" className="mb-6" />}
 
       {/* 全問詳解 */}
       <section className="mb-6">

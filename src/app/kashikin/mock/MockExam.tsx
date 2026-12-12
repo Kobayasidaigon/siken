@@ -19,6 +19,7 @@ import { decideCtaPriority } from "@/lib/cta-priority";
 import { recordResult, type ExamSlug } from "@/lib/study-progress";
 import ResultStudioBox from "@/components/ResultStudioBox";
 import HonbanNextLink from "@/components/HonbanNextLink";
+import { ResultNextSteps, StepRow } from "@/components/ResultNextSteps";
 import { SHARE_HASHTAGS } from "@/lib/share-hashtags";
 
 export interface MockQuestion {
@@ -315,10 +316,13 @@ export default function MockExam({
         </div>
       </section>
 
+      {/* 次のステップ(2026-12-12): 弱点の講座(広告)・Studio・本番レベル問題集を1つの枠にまとめ、資格トップの STEP 形式に合わせた。
+          講座リンク・申込リンク・Studio リンクのリンク先・計測・placement は元のまま(MoshiExam と同じ) */}
+      <ResultNextSteps>
       {/* 弱点判定＋送客（最高intent面） */}
       {!allPerfect && weakest && (
-        <aside className="card p-5 mb-6" style={{ borderLeft: "4px solid var(--c-accent)" }}>
-          <p className="text-sm text-[color:var(--c-text)] leading-relaxed mb-3">
+        <StepRow label="弱点を補う">
+          <p className="text-xs text-[color:var(--c-text)] leading-relaxed mb-2">
             いちばんの弱点は <strong style={{ color: "var(--c-accent-ink)" }}>{weakest[0]}</strong>
             （{weakest[1].correct}/{weakest[1].total}正解）。ここを重点的に固めると伸びます。
           </p>
@@ -354,14 +358,15 @@ export default function MockExam({
                 )}
               </div>
             )}
-        </aside>
+        </StepRow>
       )}
 
       {/* Studio 送客。弱点分野が出ていれば、その分野を Studio の登録・作成画面まで引き継ぐ(components/ResultStudioBox.tsx) */}
       <ResultStudioBox exam={exam} weakest={allPerfect ? undefined : weakest} placement="mock_result" />
 
       {/* 腕試しを終えた人へ、本番レベル問題集の案内(2026-12-12)。問題集が無い資格では何も出ない */}
-      <HonbanNextLink certId={exam} placement="mock_result" className="mb-6" />
+      <HonbanNextLink certId={exam} placement="mock_result" />
+      </ResultNextSteps>
 
       {/* 間違えた問題の復習リンク */}
       {correctCount < pool.length && (

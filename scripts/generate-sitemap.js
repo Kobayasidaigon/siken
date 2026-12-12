@@ -367,6 +367,7 @@ const staticPages = [
   { url: "/fukushi3/", priority: "0.9", freq: "weekly", lastmod: fukushi3Max },
   { url: "/fukushi3/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "fukushi3/moshi/page.tsx")) },
   { url: "/fukushi3/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "fukushi3/mock/page.tsx")) },
+  { url: "/fukushi3/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "fukushi3/honban/page.tsx")) },
   // マイナンバー実務検定2級(2026-11-14 追加)。分野ページは要点の本文が無いので noindex で、ここには載せない
   { url: "/mynumber2/", priority: "0.9", freq: "weekly", lastmod: mynumber2Max },
   { url: "/mynumber2/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber2/moshi/page.tsx")) },

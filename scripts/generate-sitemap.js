@@ -497,6 +497,7 @@ const staticPages = [
   { url: "/gaia/moshi-2kyu/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "gaia/moshi-2kyu/page.tsx")) },
   { url: "/gaia/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "gaia/moshi2/page.tsx")) },
   { url: "/gaia/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "gaia/mock/page.tsx")) },
+  { url: "/gaia/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "gaia/honban/page.tsx")) },
   ...["ai-basics", "genai-basics", "prompt", "cases", "risk-ethics", "human-role", "enterprise", "trends", "guideline"].map((f) => ({ url: `/gaia/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: gaiaMax })),
   // DX推進アドバイザー認定試験
   { url: "/dxa/", priority: "0.9", freq: "weekly", lastmod: dxaMax },
@@ -509,6 +510,7 @@ const staticPages = [
   { url: "/aia/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "aia/moshi/page.tsx")) },
   { url: "/aia/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "aia/moshi2/page.tsx")) },
   { url: "/aia/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "aia/mock/page.tsx")) },
+  { url: "/aia/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "aia/honban/page.tsx")) },
   ...["basics", "tech", "genai", "project", "cases", "human", "policy"].map((f) => ({ url: `/aia/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: aiaMax })),
   // 民法法務士認定試験(2026-10-31 追加)
   { url: "/ccc/", priority: "0.9", freq: "weekly", lastmod: cccMax },

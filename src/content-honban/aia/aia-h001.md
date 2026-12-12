@@ -26,5 +26,7 @@ checked: "2026-12-12"
 
 なお、AI RMF は特性どうしにトレードオフ(解釈可能性とプライバシー、予測精度と解釈可能性など)があることも指摘している。
 
-根拠: NIST「Artificial Intelligence Risk Management Framework (AI RMF 1.0)」(NIST AI 100-1、2023年) 第3節(AI Resource Center 掲載版で確認)
+なお、NISTは2026年12月9日に、AI RMFの初の改訂となる草案(SI RMF 2.0)を公表し、2027年2月8日まで意見を募集している。確定版は現在もAI RMF 1.0である。
+
+根拠: NIST「Artificial Intelligence Risk Management Framework (AI RMF 1.0)」(NIST AI 100-1、2023年) 第3節(AI Resource Center 掲載版で確認)、NIST「AI Risk Management Framework」ページ・ニュースリリース(2026年12月9日、改訂草案の公表)
 判定: 反映済み

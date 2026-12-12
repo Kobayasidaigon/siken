@@ -317,6 +317,7 @@ const staticPages = [
   { url: "/mynumber/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber/moshi/page.tsx")) },
   { url: "/mynumber/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber/mock/page.tsx")) },
   { url: "/mynumber/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber/moshi2/page.tsx")) },
+  { url: "/mynumber/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "mynumber/honban/page.tsx")) },
   { url: "/mynumber/field/outline/", priority: "0.8", freq: "monthly", lastmod: mynumberMax },
   { url: "/mynumber/field/card/", priority: "0.8", freq: "monthly", lastmod: mynumberMax },
   { url: "/mynumber/field/protection/", priority: "0.8", freq: "monthly", lastmod: mynumberMax },
@@ -366,6 +367,7 @@ const staticPages = [
   { url: "/fukushi3/", priority: "0.9", freq: "weekly", lastmod: fukushi3Max },
   { url: "/fukushi3/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "fukushi3/moshi/page.tsx")) },
   { url: "/fukushi3/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "fukushi3/mock/page.tsx")) },
+  { url: "/fukushi3/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "fukushi3/honban/page.tsx")) },
   // マイナンバー実務検定2級(2026-11-14 追加)。分野ページは要点の本文が無いので noindex で、ここには載せない
   { url: "/mynumber2/", priority: "0.9", freq: "weekly", lastmod: mynumber2Max },
   { url: "/mynumber2/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber2/moshi/page.tsx")) },
@@ -439,6 +441,7 @@ const staticPages = [
   { url: "/isec/", priority: "0.9", freq: "weekly", lastmod: isecMax },
   { url: "/isec/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "isec/moshi/page.tsx")) },
   { url: "/isec/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "isec/mock/page.tsx")) },
+  { url: "/isec/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "isec/honban/page.tsx")) },
   { url: "/isec/field/soron/", priority: "0.8", freq: "monthly", lastmod: isecMax },
   { url: "/isec/field/hoki/", priority: "0.8", freq: "monthly", lastmod: isecMax },
   { url: "/isec/field/kyoui/", priority: "0.8", freq: "monthly", lastmod: isecMax },

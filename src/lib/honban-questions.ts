@@ -50,6 +50,27 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
       "関連法制度・施策",
     ],
   },
+  isec: {
+    id: "isec",
+    exam: "isec",
+    name: "情報・サイバーセキュリティ管理士",
+    themeClass: "theme-pii",
+    fields: ["情報セキュリティの基礎と管理", "情報セキュリティ関連法規", "脅威と脆弱性", "情報セキュリティ対策", "サイバー攻撃と防御", "インシデント対応とクラウド・IoT"],
+  },
+  fukushi3: {
+    id: "fukushi3",
+    exam: "fukushi3",
+    name: "福祉住環境コーディネーター3級",
+    themeClass: "theme-fukushi",
+    fields: [
+      "暮らしやすい生活環境",
+      "健康と障害のとらえ方",
+      "バリアフリーとユニバーサルデザイン",
+      "住まいの整備の基本技術",
+      "生活行為別の住まいの整備",
+      "安心できる住生活とまちづくり",
+    ],
+  },
   bijihou: {
     id: "bijihou",
     exam: "bijihou",
@@ -137,6 +158,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     name: "企業危機・コンプライアンス管理士",
     themeClass: "theme-pii",
     fields: ["企業の社会的責任とESG", "コーポレートガバナンスと内部統制", "リスクと危機", "危機管理体制の構築", "危機管理広報", "企業不祥事と法令違反", "情報漏えい・労務・製品事故", "自然災害と事業継続"],
+  },
+  mynumber: {
+    id: "mynumber",
+    exam: "mynumber",
+    name: "マイナンバー実務検定3級",
+    themeClass: "theme-pii",
+    fields: ["番号法の概要", "個人番号カード・利用", "特定個人情報保護", "事業者の取扱い", "法人番号・罰則・実務"],
   },
   mynumber2: {
     id: "mynumber2",

@@ -16,7 +16,7 @@ import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/ccc/",
-  title: "民法法務士 練習問題【全160問・無料】",
+  title: "民法法務士 練習問題・過去問対策【全160問・無料】",
   description:
     "民法法務士認定試験のオリジナル練習問題と試験日程・申込締切をまとめたページ。民法総則・物権・債権総論・債権各論・親族・相続まで、民法の全体を問う認定試験。",
 });

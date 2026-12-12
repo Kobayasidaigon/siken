@@ -17,7 +17,7 @@ import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/aia/",
-  title: "AI活用アドバイザー認定試験 練習問題【全%N%問・無料】".replace("%N%", String(144)),
+  title: "AI活用アドバイザー認定試験 練習問題・過去問対策【全%N%問・無料】".replace("%N%", String(144)),
   description: "AI活用アドバイザー認定試験のオリジナル練習問題%N%問を無料公開。AIの基礎・技術・生成AI・導入事例・人材動向・制度政策の7課題を、2択・4択の本試験形式で演習できます。本試験と同じ100問・105分の模擬試験つき。".replace("%N%", String(144)),
 });
 

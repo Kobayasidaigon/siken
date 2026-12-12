@@ -16,7 +16,7 @@ import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/dxo/",
-  title: "DXオフィサー 練習問題【全160問・無料】",
+  title: "DXオフィサー 練習問題・過去問対策【全160問・無料】",
   description:
     "DXオフィサー認定試験のオリジナル練習問題と試験日程・申込締切をまとめたページ。DXの現状と業種別の事例、AI・ビッグデータ・IoT・クラウドなどの技術、DX人材と制度まで。",
 });

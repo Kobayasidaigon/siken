@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllShakaiQuestions, getShakaiQuestionsByField } from "@/lib/shakai-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
@@ -175,6 +176,9 @@ export default async function ShakaiPage() {
           </p>
         </div>
       </section>
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="shakai" placement="top" className="mb-12" />
 
       {/* コラム */}
       {shakaiColumns.length > 0 && (

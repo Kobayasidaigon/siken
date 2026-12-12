@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllChintaiQuestions, getChintaiQuestionsByField } from "@/lib/chintai-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
@@ -132,15 +133,8 @@ export default async function ChintaiPage() {
 
       <ChintaiCourseAd />
 
-      {/* 協会の関連試験(2026-10-31 追加) */}
-      <section className="mb-12">
-        <h2 className="text-base font-bold text-[color:var(--c-ink)] mb-4 font-serif">あわせて学ぶと役に立つ試験</h2>
-        <div className="card p-5 text-sm text-[color:var(--c-text-sub)] leading-relaxed space-y-2">
-          <p>
-            賃貸借や契約の土台になる民法を、総則から相続まで通して学ぶなら<SiteLink href="/ccc/" className="underline hover:no-underline">民法法務士</SiteLink>（全日本情報学習振興協会）も選択肢になります。
-          </p>
-        </div>
-      </section>
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="chintai" placement="top" className="mb-12" />
 
       {/* コラム */}
       {chintaiColumns.length > 0 && (

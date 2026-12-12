@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllCcmQuestions, getCcmQuestionsByField } from "@/lib/ccm-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
@@ -201,6 +202,9 @@ export default async function CcmPage() {
           </p>
         </div>
       </section>
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="ccm" placement="top" className="mb-12" />
 
       {/* コラム */}
       {ccmColumns.length > 0 && (

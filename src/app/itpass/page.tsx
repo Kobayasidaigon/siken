@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllItpassQuestions, getItpassQuestionsByField } from "@/lib/itpass-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
@@ -125,6 +126,9 @@ export default async function ItpassPage() {
       <ExamVoicesSection exam="itpass" />
 
       <ItpassCourseAd />
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="itpass" placement="top" className="mb-12" />
 
       {/* コラム */}
       {itpassColumns.length > 0 && (

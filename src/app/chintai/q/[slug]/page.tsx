@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllChintaiSlugs, getChintaiQuestion, getChintaiQuestionsByField } from "@/lib/chintai-questions";
 import { notFound } from "next/navigation";
@@ -107,6 +108,9 @@ export default async function ChintaiQuestionPage({ params }: { params: Promise<
           <SiteLink href={`/chintai/q/${nextQ.slug}/`} className="text-sm text-[color:var(--c-text-sub)] no-underline hover:text-[color:var(--c-kashikin)]">問{idx + 2} →</SiteLink>
         ) : <span />}
       </nav>
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="chintai" placement="question" className="mt-10" />
     </article>
   );
 }

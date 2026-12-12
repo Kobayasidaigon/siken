@@ -145,6 +145,20 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-pii",
     fields: ["個人情報保護法", "マイナンバー法", "情報セキュリティ"],
   },
+  gaia: {
+    id: "gaia",
+    exam: "gaia",
+    name: "生成AIアドバイザー",
+    themeClass: "theme-pii",
+    fields: ["AIの基礎理解", "生成AIの基礎理解", "プロンプトエンジニアリング", "活用ケーススタディ", "リスクと限界・倫理・著作権・情報管理", "AIと人間の役割分担", "AI導入における企業課題", "最新動向・将来展望", "AI事業者ガイドライン・制度"],
+  },
+  aia: {
+    id: "aia",
+    exam: "aia",
+    name: "AI活用アドバイザー",
+    themeClass: "theme-pii",
+    fields: ["AIの基礎知識・用語", "AIの技術", "生成AIの基礎知識", "AIプロジェクトの流れ", "企業・団体のAI導入事例", "人材・AIの導入動向", "AIの制度・政策動向"],
+  },
   dxp: {
     id: "dxp",
     exam: "dxp",

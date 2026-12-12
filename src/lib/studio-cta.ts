@@ -148,6 +148,24 @@ const GENERIC: Omit<CertCta, "lp"> = {
 };
 
 /**
+ * 資格は分かっているが資格別 LP が無いときの文言 (2026-12-11 追加)。
+ *
+ * 以前はここでも GENERIC (「自分の教材から問題を作りたい人へ」「シカクモン Studio を見る」) を出していた。
+ * 行き先の Studio トップは ?exam= の資格名を入力済みにして、登録なしで1問作らせる (Studio 側 app/page.tsx の Sample)。
+ * リンクの文言をその体験に合わせ、何が起きるかを書く。
+ * 書いてよいこと (Studio のコードで確認済み 2026-12-11): 登録なしで資格名から1問作って試せる・登録は無料・
+ * 登録すると分野や手元の教材から問題集を作れる・間違えた問題は忘却曲線で再出題。回数や問題数は書かない。
+ */
+function examGeneric(exam: ExamSlug): Omit<CertCta, "lp"> {
+  const name = EXAM_FULL_NAMES[exam];
+  return {
+    heading: `${name}の演習を、自分用の問題集で増やす`,
+    body: `姉妹サービス「シカクモン Studio」では、AI が${name}の問題をその場で1問作り、登録なしで試せます。無料登録すると分野や手元の教材から問題集を作れ、間違えた問題は忘却曲線に沿って後日また出題されます。`,
+    linkLabel: "1問作って試してみる(登録不要)",
+  };
+}
+
+/**
  * コラムのスラッグから資格を判定する。
  * 既存ページと同じ `<資格>-` 接頭辞の流儀 (chizai2- は chizai と別物なので、
  * 最初のハイフンまでを資格 ID として厳密に取る)。
@@ -183,7 +201,7 @@ export function studioCtaFor(
   });
   if (exam) params.set("exam", EXAM_FULL_NAMES[exam]);
   const href = `${STUDIO_ORIGIN}${path}?${params.toString()}`;
-  const { heading, body, linkLabel } = cta ?? GENERIC;
+  const { heading, body, linkLabel } = cta ?? (exam ? examGeneric(exam) : GENERIC);
   return { href, heading, body, linkLabel };
 }
 

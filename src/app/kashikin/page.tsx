@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllQuestions } from "@/lib/questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
@@ -131,15 +132,8 @@ export default async function KashikinPage() {
         body="貸金業務取扱主任者試験は、貸金業法などの法令、民法などの取引に関する法令と実務、資金需要者等の保護、財務・会計の4科目から出題されます。通信講座のアガルートアカデミーは貸金業務取扱主任者講座を提供しており、講義で範囲と法改正への対応を体系的に押さえられます。"
       />
 
-      {/* 協会の関連試験(2026-10-31 追加) */}
-      <section className="mb-12">
-        <h2 className="text-base font-bold text-[color:var(--c-ink)] mb-4 font-serif">あわせて学ぶと役に立つ試験</h2>
-        <div className="card p-5 text-sm text-[color:var(--c-text-sub)] leading-relaxed space-y-2">
-          <p>
-            貸付契約や保証の土台になる民法を、総則から相続まで通して学ぶなら<SiteLink href="/ccc/" className="underline hover:no-underline">民法法務士</SiteLink>（全日本情報学習振興協会）も選択肢になります。
-          </p>
-        </div>
-      </section>
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="kashikin" placement="top" className="mb-12" />
 
       {/* コラム（貸金関連のみ） */}
       {(() => {

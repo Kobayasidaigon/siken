@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllItpassSlugs, getItpassQuestion, getItpassQuestionsByField } from "@/lib/itpass-questions";
 import { notFound } from "next/navigation";
@@ -107,6 +108,9 @@ export default async function ItpassQuestionPage({ params }: { params: Promise<{
           <SiteLink href={`/itpass/q/${nextQ.slug}/`} className="text-sm text-[color:var(--c-text-sub)] no-underline hover:text-[color:var(--c-pii)]">問{idx + 2} →</SiteLink>
         ) : <span />}
       </nav>
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="itpass" placement="question" className="mt-10" />
     </article>
   );
 }

@@ -18,6 +18,13 @@ import { sendGAEvent } from "@next/third-parties/google";
 import SiteLink from "@/components/SiteLink";
 import { isCorrectInput } from "@/lib/answer-normalize";
 import type { InputItem, OxItem } from "@/lib/question-format";
+import AffiliateLink from "@/components/AffiliateLink";
+import FreeLeadCTA from "@/components/FreeLeadCTA";
+import StudioLink from "@/components/StudioLink";
+import { EXAM_AFFILIATE, RESULT_CTA_HEADLINE } from "@/lib/affiliate-links";
+import { decideCtaPriority } from "@/lib/cta-priority";
+import { isStudioFirst, studioCtaFor } from "@/lib/studio-cta";
+import type { ExamSlug } from "@/lib/study-progress";
 
 type Mode = "ox" | "input";
 type OxView = Omit<OxItem, "explain"> & { explain?: string };
@@ -190,6 +197,8 @@ export default function IchimonDrill({ exam, examLabel, questionPathPrefix, ox, 
             </button>
           </div>
         </section>
+        {/* 解き終えたあとの次の一手(2026-12-11 追加)。以前は結果画面に講座も Studio も無かった */}
+        <IchimonNextSteps exam={exam as ExamSlug} />
         <ol className="space-y-2">
           {pool.map((q, i) => {
             const r = results[i];
@@ -360,6 +369,59 @@ export default function IchimonDrill({ exam, examLabel, questionPathPrefix, ox, 
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * 一問一答の結果画面の案内(2026-12-11 追加)。問題ページの答え合わせ直後(app/q/[slug]/AnswerReveal.tsx)と同じ考え方:
+ *   - アフィリ提携が無い資格(STUDIO_FIRST_EXAMS)は Studio だけ
+ *   - それ以外は講座(広告)と Studio を両方出し、申込締切が迫っている時期だけ講座を上にする(lib/cta-priority.ts)
+ * 計測: affiliate_click / cta_impression と studio_click / studio_cta_impression の placement=ichimon_result(新しい値)。
+ */
+function IchimonNextSteps({ exam }: { exam: ExamSlug }) {
+  const aff = EXAM_AFFILIATE[exam];
+  const studioFirst = isStudioFirst(exam);
+  const studioCta = studioCtaFor(exam, "ichimon_result");
+
+  const studioLine = (
+    <p key="studio" className="text-xs text-[color:var(--c-text-sub)] flex flex-wrap items-baseline gap-x-2 gap-y-1">
+      <span>間違えた問題を、忘れたころにもう一度解くなら</span>
+      <StudioLink
+        href={studioCta.href}
+        placement="ichimon_result"
+        exam={exam}
+        className="text-indigo-700 hover:underline font-bold"
+      >
+        シカクモン Studio で1問試してみる(登録不要) →
+      </StudioLink>
+    </p>
+  );
+
+  if (studioFirst || !aff) {
+    return <div className="card p-4 mb-6">{studioLine}</div>;
+  }
+
+  const courseLine = (
+    <p key="course" className="text-xs text-[color:var(--c-text-sub)] flex flex-wrap items-baseline gap-x-2 gap-y-1">
+      <span className="tracking-wider border border-[color:var(--c-border)] px-1.5 py-0.5 rounded text-[10px]">広告</span>
+      <span>{RESULT_CTA_HEADLINE[exam]}</span>
+      <FreeLeadCTA exam={exam} placement="ichimon_result" />
+      <AffiliateLink
+        href={aff.href}
+        course={aff.course}
+        placement="ichimon_result"
+        className="text-blue-700 hover:underline font-medium"
+      >
+        {aff.label} →
+      </AffiliateLink>
+    </p>
+  );
+
+  const applyFirst = decideCtaPriority(exam).primary === "apply";
+  return (
+    <div className="card p-4 mb-6 space-y-3">
+      {applyFirst ? [courseLine, studioLine] : [studioLine, courseLine]}
     </div>
   );
 }

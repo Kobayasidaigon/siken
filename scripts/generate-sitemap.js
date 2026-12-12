@@ -13,7 +13,24 @@ const IS_CI = !!(process.env.VERCEL || process.env.CI);
 // mtime 依存のままでは再生成できなかった)。git が使えない場合だけ mtime に落とす。
 // 未コミットの新規ファイルは git に無いので mtime(=作成日)になる。これは正しい。
 const REPO_ROOT = path.join(__dirname, "..");
-const gitDates = IS_CI ? null : (() => {
+
+// 手元の clone が shallow(git clone --depth 1 など)だと、git log に最新コミットしか無く、
+// 全ファイルの更新日がそのコミットの日になる。2026-11-30 にこの状態で再生成され、
+// sitemap の 359件中 345件の lastmod が 2026-11-29 にそろってしまった(コラムの更新日とも食い違い)。
+// shallow のときは git の日付を使わず、コミット済みの sitemap の lastmod を引き継ぐ(下の previousLastmod)。
+const IS_SHALLOW = (() => {
+  try {
+    return execSync("git rev-parse --is-shallow-repository", {
+      cwd: REPO_ROOT,
+      encoding: "utf-8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim() === "true";
+  } catch {
+    return false;
+  }
+})();
+
+const gitDates = IS_CI || IS_SHALLOW ? null : (() => {
   try {
     const out = execSync("git log --name-only --format=%ad --date=short", {
       cwd: REPO_ROOT,
@@ -116,6 +133,25 @@ function collect(dir) {
     }));
 }
 
+// コラムの lastmod は、記事に表示している日付・構造化データの dateModified と同じ
+// frontmatter の updatedAt(無ければ publishedAt)にする。ファイルの最終コミット日だと、
+// 書式だけの一括修正でも日付が進み、ページの表示と sitemap が食い違う。
+function collectColumns(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => {
+      const p = path.join(dir, f);
+      const { data } = matter(fs.readFileSync(p, "utf-8"));
+      const d = String(data.updatedAt || data.publishedAt || "");
+      return {
+        slug: f.replace(/\.md$/, ""),
+        lastmod: /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : fileDate(p),
+      };
+    });
+}
+
 function maxDate(entries, fallback) {
   if (entries.length === 0) return fallback;
   return entries.map((e) => e.lastmod).sort().at(-1);
@@ -157,7 +193,7 @@ const wlc = collect(wlcDir);
 const fukushi3 = collect(fukushi3Dir);
 const mynumber2 = collect(mynumber2Dir);
 const mynumber1 = collect(mynumber1Dir);
-const columns = collect(columnsDir);
+const columns = collectColumns(columnsDir);
 
 const todayFallback = toDate(Date.now());
 const kashikinMax = maxDate(questions, todayFallback);
@@ -317,6 +353,7 @@ const staticPages = [
   { url: "/mynumber/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber/moshi/page.tsx")) },
   { url: "/mynumber/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber/mock/page.tsx")) },
   { url: "/mynumber/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber/moshi2/page.tsx")) },
+  { url: "/mynumber/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "mynumber/honban/page.tsx")) },
   { url: "/mynumber/field/outline/", priority: "0.8", freq: "monthly", lastmod: mynumberMax },
   { url: "/mynumber/field/card/", priority: "0.8", freq: "monthly", lastmod: mynumberMax },
   { url: "/mynumber/field/protection/", priority: "0.8", freq: "monthly", lastmod: mynumberMax },
@@ -366,6 +403,7 @@ const staticPages = [
   { url: "/fukushi3/", priority: "0.9", freq: "weekly", lastmod: fukushi3Max },
   { url: "/fukushi3/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "fukushi3/moshi/page.tsx")) },
   { url: "/fukushi3/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "fukushi3/mock/page.tsx")) },
+  { url: "/fukushi3/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "fukushi3/honban/page.tsx")) },
   // マイナンバー実務検定2級(2026-11-14 追加)。分野ページは要点の本文が無いので noindex で、ここには載せない
   { url: "/mynumber2/", priority: "0.9", freq: "weekly", lastmod: mynumber2Max },
   { url: "/mynumber2/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber2/moshi/page.tsx")) },
@@ -439,6 +477,7 @@ const staticPages = [
   { url: "/isec/", priority: "0.9", freq: "weekly", lastmod: isecMax },
   { url: "/isec/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "isec/moshi/page.tsx")) },
   { url: "/isec/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "isec/mock/page.tsx")) },
+  { url: "/isec/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "isec/honban/page.tsx")) },
   { url: "/isec/field/soron/", priority: "0.8", freq: "monthly", lastmod: isecMax },
   { url: "/isec/field/hoki/", priority: "0.8", freq: "monthly", lastmod: isecMax },
   { url: "/isec/field/kyoui/", priority: "0.8", freq: "monthly", lastmod: isecMax },
@@ -461,6 +500,7 @@ const staticPages = [
   { url: "/dxp/", priority: "0.9", freq: "weekly", lastmod: dxpMax },
   { url: "/dxp/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "dxp/moshi/page.tsx")) },
   { url: "/dxp/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "dxp/mock/page.tsx")) },
+  { url: "/dxp/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "dxp/honban/page.tsx")) },
   { url: "/dxp/field/soron/", priority: "0.8", freq: "monthly", lastmod: dxpMax },
   { url: "/dxp/field/gyoshu/", priority: "0.8", freq: "monthly", lastmod: dxpMax },
   { url: "/dxp/field/kigyo/", priority: "0.8", freq: "monthly", lastmod: dxpMax },
@@ -473,11 +513,13 @@ const staticPages = [
   { url: "/had/", priority: "0.9", freq: "weekly", lastmod: hadMax },
   { url: "/had/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "had/moshi/page.tsx")) },
   { url: "/had/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "had/mock/page.tsx")) },
+  { url: "/had/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "had/honban/page.tsx")) },
   ...["power", "sexual", "liability", "discipline", "measures", "response", "prevention", "consultation"].map((f) => ({ url: `/had/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: hadMax })),
   // 企業危機・コンプライアンス管理士
   { url: "/ccm/", priority: "0.9", freq: "weekly", lastmod: ccmMax },
   { url: "/ccm/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "ccm/moshi/page.tsx")) },
   { url: "/ccm/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "ccm/mock/page.tsx")) },
+  { url: "/ccm/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "ccm/honban/page.tsx")) },
   ...["csr", "governance", "risk", "system", "pr", "misconduct", "incidents", "disaster"].map((f) => ({ url: `/ccm/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: ccmMax })),
   // 登録販売者試験
   { url: "/touhan/", priority: "0.9", freq: "weekly", lastmod: touhanMax },
@@ -497,6 +539,7 @@ const staticPages = [
   { url: "/gaia/moshi-2kyu/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "gaia/moshi-2kyu/page.tsx")) },
   { url: "/gaia/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "gaia/moshi2/page.tsx")) },
   { url: "/gaia/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "gaia/mock/page.tsx")) },
+  { url: "/gaia/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "gaia/honban/page.tsx")) },
   ...["ai-basics", "genai-basics", "prompt", "cases", "risk-ethics", "human-role", "enterprise", "trends", "guideline"].map((f) => ({ url: `/gaia/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: gaiaMax })),
   // DX推進アドバイザー認定試験
   { url: "/dxa/", priority: "0.9", freq: "weekly", lastmod: dxaMax },
@@ -509,6 +552,7 @@ const staticPages = [
   { url: "/aia/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "aia/moshi/page.tsx")) },
   { url: "/aia/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "aia/moshi2/page.tsx")) },
   { url: "/aia/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "aia/mock/page.tsx")) },
+  { url: "/aia/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "aia/honban/page.tsx")) },
   ...["basics", "tech", "genai", "project", "cases", "human", "policy"].map((f) => ({ url: `/aia/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: aiaMax })),
   // 民法法務士認定試験(2026-10-31 追加)
   { url: "/ccc/", priority: "0.9", freq: "weekly", lastmod: cccMax },
@@ -534,6 +578,7 @@ const staticPages = [
   { url: "/dxo/", priority: "0.9", freq: "weekly", lastmod: dxoMax },
   { url: "/dxo/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "dxo/moshi/page.tsx")) },
   { url: "/dxo/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "dxo/mock/page.tsx")) },
+  { url: "/dxo/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "dxo/honban/page.tsx")) },
   ...["souron", "gyoushu", "ai", "data", "cloud", "marketing", "security", "tenkai"].map((f) => ({ url: `/dxo/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: dxoMax })),
   // ワークライフ・コーディネーター認定試験(2026-10-31 追加)
   { url: "/wlc/", priority: "0.9", freq: "weekly", lastmod: wlcMax },
@@ -728,6 +773,20 @@ const allPages = [
     const extra = fieldGuidePath(p.url) ?? examIntroPath(p.url);
     return extra && fs.existsSync(extra) ? { ...p, lastmod: [p.lastmod, fileDate(extra)].sort().at(-1) } : p;
   });
+
+// shallow clone で生成するときは、すでに載っている URL の lastmod をコミット済みの sitemap から引き継ぐ
+// (コラムは frontmatter から正しく求まるので除く)。新しく足した URL だけ mtime(=作成日)になる。
+if (IS_SHALLOW && !IS_CI && fs.existsSync(outputPath)) {
+  const previousLastmod = new Map(
+    [...fs.readFileSync(outputPath, "utf-8").matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]])
+  );
+  for (const p of allPages) {
+    if (p.url.startsWith("/column/") && p.url !== "/column/") continue;
+    const prev = previousLastmod.get(`${BASE_URL}${p.url}`);
+    if (prev) p.lastmod = prev;
+  }
+  console.warn("shallow clone のため、既存 URL の lastmod はコミット済みの sitemap から引き継ぎました");
+}
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

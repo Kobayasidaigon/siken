@@ -66,6 +66,13 @@ export default async function IsecPage() {
             模擬試験を受ける（90問・60分・課題別の正答率つき）→
           </SiteLink>
           <SiteLink
+            href="/isec/honban/"
+            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-pii-soft)]"
+            style={{ borderColor: "var(--c-pii)", color: "var(--c-pii-ink)" }}
+          >
+            本番レベル問題集（基礎編より難しい問題）→
+          </SiteLink>
+          <SiteLink
             href="/isec/mock/"
             className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-pii-soft)]"
             style={{ borderColor: "var(--c-pii)", color: "var(--c-pii-ink)" }}

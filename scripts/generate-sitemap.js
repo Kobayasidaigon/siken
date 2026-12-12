@@ -473,11 +473,13 @@ const staticPages = [
   { url: "/had/", priority: "0.9", freq: "weekly", lastmod: hadMax },
   { url: "/had/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "had/moshi/page.tsx")) },
   { url: "/had/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "had/mock/page.tsx")) },
+  { url: "/had/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "had/honban/page.tsx")) },
   ...["power", "sexual", "liability", "discipline", "measures", "response", "prevention", "consultation"].map((f) => ({ url: `/had/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: hadMax })),
   // 企業危機・コンプライアンス管理士
   { url: "/ccm/", priority: "0.9", freq: "weekly", lastmod: ccmMax },
   { url: "/ccm/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "ccm/moshi/page.tsx")) },
   { url: "/ccm/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "ccm/mock/page.tsx")) },
+  { url: "/ccm/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "ccm/honban/page.tsx")) },
   ...["csr", "governance", "risk", "system", "pr", "misconduct", "incidents", "disaster"].map((f) => ({ url: `/ccm/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: ccmMax })),
   // 登録販売者試験
   { url: "/touhan/", priority: "0.9", freq: "weekly", lastmod: touhanMax },

@@ -1,4 +1,5 @@
 import SiteLink from "@/components/SiteLink";
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import { getAllEcoSlugs, getEcoQuestion, getEcoQuestionsByField } from "@/lib/eco-questions";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -112,6 +113,9 @@ export default async function EcoQuestionPage({ params }: { params: Promise<{ sl
           <SiteLink href={`/eco/q/${nextQ.slug}/`} className="text-sm text-[color:var(--c-text-sub)] no-underline hover:text-[color:var(--c-eco)]">問{idx + 2} →</SiteLink>
         ) : <span />}
       </nav>
+
+      {/* 東商の利用者を、内容が近い協会の試験へ(2026-12-09。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="eco" placement="question" className="mt-10" />
     </article>
   );
 }

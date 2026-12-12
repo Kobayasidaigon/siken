@@ -23,6 +23,7 @@ import { sendGAEvent } from "@next/third-parties/google";
 import AffiliateLink from "@/components/AffiliateLink";
 import FreeLeadCTA from "@/components/FreeLeadCTA";
 import CareerCTA from "@/components/CareerCTA";
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import { EXAM_AFFILIATE } from "@/lib/affiliate-links";
 import { decideCtaPriority } from "@/lib/cta-priority";
 import { studioMoshiHref } from "@/lib/studio-cta";
@@ -742,6 +743,10 @@ export default function MoshiExam({
           className="mb-6 px-1 text-xs text-[color:var(--c-text-sub)]"
         />
       )}
+
+      {/* 東商の資格の模試を終えた人へ、内容が近い協会の試験(2026-12-09。lib/kyokai-next.ts)。
+          対象外の資格では何も出ない */}
+      <KyokaiNextExams exam={exam} placement="moshi_result" heading="次に受けるなら" className="mb-6" />
 
       {/* Studio 送客。弱点分野が出ていれば、その分野を引き継いで送る
           (着地先で何も入力せずに弱点の問題を作れる状態にする) */}

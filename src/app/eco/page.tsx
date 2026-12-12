@@ -1,4 +1,5 @@
 import SiteLink from "@/components/SiteLink";
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import { getAllEcoQuestions, getEcoQuestionsByField } from "@/lib/eco-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
 import { getAllColumns } from "@/lib/columns";
@@ -208,6 +209,9 @@ export default async function EcoPage() {
           <p>同じ東商検定でも、<SiteLink href="/bijihou/" className="underline hover:no-underline">ビジネス実務法務検定3級</SiteLink>と<SiteLink href="/bijimane/" className="underline hover:no-underline">ビジネスマネジャー検定</SiteLink>は、同じシーズンでも申込期間・試験期間ともeco検定より早い枠です{seasonLabel(BIJIHOU_EXAMS) ? `（${seasonLabel(BIJIHOU_EXAMS)}）` : ""}。締切が別なので、まとめて受けるつもりなら申込期間を取り違えないよう注意してください。</p>
         </div>
       </section>
+
+      {/* 東商の利用者を、内容が近い協会の試験へ(2026-12-09。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="eco" placement="top" className="mb-12" />
 
       {/* コラム */}
       {ecoColumns.length > 0 && (

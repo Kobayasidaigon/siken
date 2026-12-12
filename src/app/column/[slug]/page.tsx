@@ -227,7 +227,7 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
   const isSoumuArticle = slug === "soumu-jinji-shikaku";
 
   // 本番レベル問題集(基礎編より難しい100問)への入口。検索に出すページからのリンクが資格トップの1か所だけだったため、
-  // 同じ資格のコラム末尾「練習問題に挑戦する」にも1本足す(2026-12-11 SEO 点検、12-12 に問題集が増えた8資格も追加)。問題集がある資格だけ。
+  // 同じ資格のコラム末尾「練習問題に挑戦する」にも1本足す(2026-12-11 SEO 点検、12-12 に問題集が増えた17資格も追加)。問題集がある資格だけ。
   const honbanHref = isBijihou2Article ? "/bijihou2/honban/"
     : isBijihouArticle ? "/bijihou/honban/"
     : isBijimaneArticle ? "/bijimane/honban/"
@@ -246,6 +246,15 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
     : isDxoArticle ? "/dxo/honban/"
     : isGaiaArticle ? "/gaia/honban/"
     : isAiaArticle ? "/aia/honban/"
+    : isCccArticle ? "/ccc/honban/"
+    : isCacArticle ? "/cac/honban/"
+    : isLlcArticle ? "/llc/honban/"
+    : isChizai2Article ? "/chizai2/honban/"
+    : slug.startsWith("chizai-") ? "/chizai/honban/"
+    : isItpassArticle ? "/itpass/honban/"
+    : isHoikushiArticle ? "/hoikushi/honban/"
+    : isTouhanArticle ? "/touhan/honban/"
+    : isXrayArticle ? "/xray/honban/"
     : null;
 
   // 資格の価値・使い道を扱う記事(〜は意味ない・〜とは・就職/転職・メリット・活用)には、

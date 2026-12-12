@@ -18,6 +18,7 @@ import { EXAM_AFFILIATE } from "@/lib/affiliate-links";
 import { decideCtaPriority } from "@/lib/cta-priority";
 import { recordResult, type ExamSlug } from "@/lib/study-progress";
 import ResultStudioBox from "@/components/ResultStudioBox";
+import HonbanNextLink from "@/components/HonbanNextLink";
 import { SHARE_HASHTAGS } from "@/lib/share-hashtags";
 
 export interface MockQuestion {
@@ -358,6 +359,9 @@ export default function MockExam({
 
       {/* Studio 送客。弱点分野が出ていれば、その分野を Studio の登録・作成画面まで引き継ぐ(components/ResultStudioBox.tsx) */}
       <ResultStudioBox exam={exam} weakest={allPerfect ? undefined : weakest} placement="mock_result" />
+
+      {/* 腕試しを終えた人へ、本番レベル問題集の案内(2026-12-12)。問題集が無い資格では何も出ない */}
+      <HonbanNextLink certId={exam} placement="mock_result" className="mb-6" />
 
       {/* 間違えた問題の復習リンク */}
       {correctCount < pool.length && (

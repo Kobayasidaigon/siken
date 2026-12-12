@@ -27,6 +27,7 @@ import KyokaiNextExams from "@/components/KyokaiNextExams";
 import { EXAM_AFFILIATE } from "@/lib/affiliate-links";
 import { decideCtaPriority } from "@/lib/cta-priority";
 import ResultStudioBox from "@/components/ResultStudioBox";
+import HonbanNextLink from "@/components/HonbanNextLink";
 import { EXAM_LIST, recordResult, type ExamSlug } from "@/lib/study-progress";
 import MoshiFormatFeedback from "@/components/MoshiFormatFeedback";
 import MoshiRound2Interest from "@/components/MoshiRound2Interest";
@@ -749,6 +750,10 @@ export default function MoshiExam({
 
       {/* Studio 送客。弱点分野が出ていれば、その分野を Studio の登録・作成画面まで引き継ぐ(components/ResultStudioBox.tsx) */}
       <ResultStudioBox exam={exam} weakest={weakest} placement="moshi_result" />
+
+      {/* 基礎の模試(第1回・第2回)を終えた人へ、本番レベル問題集の案内(2026-12-12)。
+          本番レベル模試(round 3)の結果では出さない。問題集が無い資格では何も出ない */}
+      {round !== 3 && <HonbanNextLink certId={topPath.replace(/\//g, "")} placement="moshi_result" className="mb-6" />}
 
       {/* 全問詳解 */}
       <section className="mb-6">

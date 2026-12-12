@@ -228,7 +228,7 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
   // 横断記事(資格接頭辞なし)。column/page.tsx の "ousan" グループと同じ明示列挙
   const isSoumuArticle = slug === "soumu-jinji-shikaku";
 
-  // 本番レベル問題集(基礎編より難しい100問)への入口。検索に出すページからのリンクが資格トップの1か所だけだったため、
+  // 本番レベル問題集(基礎編より難しい問題。数は資格で違う)への入口。検索に出すページからのリンクが資格トップの1か所だけだったため、
   // 同じ資格のコラム末尾「練習問題に挑戦する」にも1本足す(2026-12-11 SEO 点検、12-12 に問題集が増えた17資格も追加)。問題集がある資格だけ。
   const honbanHref = isBijihou2Article ? "/bijihou2/honban/"
     : isBijihouArticle ? "/bijihou/honban/"

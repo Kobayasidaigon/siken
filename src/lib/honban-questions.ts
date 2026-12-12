@@ -56,6 +56,7 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     name: "情報・サイバーセキュリティ管理士",
     themeClass: "theme-pii",
     fields: ["情報セキュリティの基礎と管理", "情報セキュリティ関連法規", "脅威と脆弱性", "情報セキュリティ対策", "サイバー攻撃と防御", "インシデント対応とクラウド・IoT"],
+  },
   fukushi3: {
     id: "fukushi3",
     exam: "fukushi3",

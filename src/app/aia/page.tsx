@@ -61,6 +61,13 @@ export default async function AiaPage() {
           >
             模擬試験を受ける（100問・105分）→
           </SiteLink>
+          <SiteLink
+            href="/aia/honban/"
+            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-pii-soft)]"
+            style={{ borderColor: "var(--c-pii)", color: "var(--c-pii-ink)" }}
+          >
+            本番レベル問題集（基礎編より難しい問題）→
+          </SiteLink>
           <Moshi2TopLink certId="aia" />
           <SiteLink
             href="/aia/mock/"

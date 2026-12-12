@@ -8,6 +8,8 @@ import { pageMetadata } from "@/lib/page-metadata";
 import ExamVoicesSection from "@/components/ExamVoicesSection";
 import { KYOIN_FIELDS } from "@/lib/kyoin-fields";
 import OfficialSiteLink from "@/components/OfficialSiteLink";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/kyoin/",
@@ -30,6 +32,7 @@ export default async function KyoinPage() {
         className="-mx-4 px-4 py-10 sm:py-14 border-y mb-10"
         style={{ background: "var(--c-fukushi-soft)", borderColor: "var(--c-border)" }}
       >
+        <JsonLd data={breadcrumbJsonLd([{ name: "ホーム", path: "/" }, { name: "教員採用試験", path: "/kyoin/" }])} />
         <nav className="text-xs text-[color:var(--c-text-sub)] mb-4">
           <SiteLink href="/" className="no-underline hover:underline">
             ホーム

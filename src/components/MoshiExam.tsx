@@ -26,7 +26,7 @@ import CareerCTA from "@/components/CareerCTA";
 import KyokaiNextExams from "@/components/KyokaiNextExams";
 import { EXAM_AFFILIATE } from "@/lib/affiliate-links";
 import { decideCtaPriority } from "@/lib/cta-priority";
-import { studioMoshiHref } from "@/lib/studio-cta";
+import ResultStudioBox from "@/components/ResultStudioBox";
 import { EXAM_LIST, recordResult, type ExamSlug } from "@/lib/study-progress";
 import MoshiFormatFeedback from "@/components/MoshiFormatFeedback";
 import MoshiRound2Interest from "@/components/MoshiRound2Interest";
@@ -34,7 +34,6 @@ import Moshi2Offer from "@/components/Moshi2Offer";
 import MoshiReminderForm from "@/components/MoshiReminderForm";
 import { nextExamYmd } from "@/lib/exam-dates";
 import { moshi2ProductOf } from "@/lib/moshi2-products";
-import StudioLink from "@/components/StudioLink";
 import { SHARE_HASHTAGS } from "@/lib/share-hashtags";
 
 export interface MoshiQuestion {
@@ -748,26 +747,8 @@ export default function MoshiExam({
           対象外の資格では何も出ない */}
       <KyokaiNextExams exam={exam} placement="moshi_result" heading="次に受けるなら" className="mb-6" />
 
-      {/* Studio 送客。弱点分野が出ていれば、その分野を引き継いで送る
-          (着地先で何も入力せずに弱点の問題を作れる状態にする) */}
-      <aside className="mb-6 p-4 rounded-lg border border-indigo-200 bg-indigo-50">
-        <p className="text-xs font-bold mb-1 text-indigo-900">
-          {weakest ? `${weakest[0]}を、いま10問だけ解く` : "間違えた問題だけ、自動で復習"}
-        </p>
-        <p className="text-xs leading-relaxed mb-2 text-indigo-900/80">
-          {weakest
-            ? `${weakest[0]}が ${weakest[1].correct}/${weakest[1].total} でした。姉妹サービス「シカクモン Studio」なら、この分野の問題をAIがその場で作ります。間違えた問題は忘却曲線で自動的に再出題されます。`
-            : "今回の取りこぼしを忘れる前に。資格名や手元の教材から作った問題を忘却曲線で自動復習できる姉妹サービス「シカクモン Studio」。"}
-        </p>
-        <StudioLink
-          href={studioMoshiHref(exam, weakest?.[0], "moshi_result")}
-          placement="moshi_result"
-          exam={exam}
-          className="text-xs font-bold inline-flex items-center gap-1 no-underline text-indigo-600 hover:underline"
-        >
-          {weakest ? `${weakest[0]}の問題を作る →` : "シカクモン Studio を無料で試す →"}
-        </StudioLink>
-      </aside>
+      {/* Studio 送客。弱点分野が出ていれば、その分野を Studio の登録・作成画面まで引き継ぐ(components/ResultStudioBox.tsx) */}
+      <ResultStudioBox exam={exam} weakest={weakest} placement="moshi_result" />
 
       {/* 全問詳解 */}
       <section className="mb-6">

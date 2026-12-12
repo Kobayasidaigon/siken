@@ -6,6 +6,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import StudioLink from "@/components/StudioLink";
 import MobileNav from "@/components/MobileNav";
+import FooterExams from "@/components/FooterExams";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { SISTER_SITES } from "@/lib/sister-sites";
 import { hasVoices } from "@/lib/voices";
@@ -110,49 +111,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* Footer */}
         <footer className="bg-[color:var(--c-bg-alt)] border-t border-[color:var(--c-border)] mt-8">
-          <div className="max-w-4xl mx-auto px-4 py-10">
+          {/* 下の余白: スマホは画面下の固定メニュー(MobileNav, 高さ56px)に最下行が隠れないよう広げる */}
+          <div className="max-w-4xl mx-auto px-4 pt-10 pb-24 sm:pb-10">
+            {/* 資格は分野別(PCは4列、スマホは開け閉め)。以前は36資格を1列に並べていた(2026-12-12) */}
+            <FooterExams />
+            {/* スマホは「読みもの・関連サービス | サイト情報」の2列、その下に姉妹サイトを全幅で出す */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm mb-8">
-              <div>
-                <h4 className="text-[color:var(--c-ink)] font-bold mb-3 text-xs font-serif">資格試験</h4>
-                <ul className="space-y-2">
-                  <li><SiteLink href="/kashikin/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-kashikin)] no-underline">貸金業務取扱主任者</SiteLink></li>
-                  <li><SiteLink href="/chintai/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-kashikin)] no-underline">賃貸不動産経営管理士</SiteLink></li>
-                  <li><SiteLink href="/kangyo/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-kashikin)] no-underline">管理業務主任者</SiteLink></li>
-                  <li><SiteLink href="/pii/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">個人情報保護士</SiteLink></li>
-                  <li><SiteLink href="/chizai/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-chizai)] no-underline">知財管理技能検定3級</SiteLink></li>
-                  <li><SiteLink href="/chizai2/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-chizai)] no-underline">知財管理技能検定2級</SiteLink></li>
-                  <li><SiteLink href="/mynumber/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">マイナンバー実務検定3級</SiteLink></li>
-                  <li><SiteLink href="/mynumber2/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">マイナンバー実務検定2級</SiteLink></li>
-                  <li><SiteLink href="/mynumber1/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">マイナンバー実務検定1級</SiteLink></li>
-                  <li><SiteLink href="/jitsumu/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">個人情報保護実務検定</SiteLink></li>
-                  <li><SiteLink href="/itpass/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">ITパスポート試験</SiteLink></li>
-                  <li><SiteLink href="/isec/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">情報・サイバーセキュリティ管理士</SiteLink></li>
-                  <li><SiteLink href="/isf/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">情報・サイバーセキュリティ初級</SiteLink></li>
-                  <li><SiteLink href="/dxp/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">DXパスポート試験</SiteLink></li>
-                  <li><SiteLink href="/had/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">ハラスメントアドバイザー</SiteLink></li>
-                  <li><SiteLink href="/ccm/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">企業危機・コンプライアンス管理士</SiteLink></li>
-                  <li><SiteLink href="/touhan/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">登録販売者</SiteLink></li>
-                  <li><SiteLink href="/hoikushi/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">保育士試験（筆記）</SiteLink></li>
-                  <li><SiteLink href="/gaia/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">生成AIアドバイザー</SiteLink></li>
-                  <li><SiteLink href="/dxa/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">DX推進アドバイザー</SiteLink></li>
-                  <li><SiteLink href="/aia/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">AI活用アドバイザー</SiteLink></li>
-                  <li><SiteLink href="/ccc/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">民法法務士</SiteLink></li>
-                  <li><SiteLink href="/llc/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">労働法務士</SiteLink></li>
-                  <li><SiteLink href="/cac/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">会社法法務士</SiteLink></li>
-                  <li><SiteLink href="/ibd/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">インバウンド実務主任者</SiteLink></li>
-                  <li><SiteLink href="/dxo/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">DXオフィサー</SiteLink></li>
-                  <li><SiteLink href="/wlc/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">ワークライフ・コーディネーター</SiteLink></li>
-                  <li><SiteLink href="/xray/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-pii)] no-underline">エックス線作業主任者</SiteLink></li>
-                  <li><SiteLink href="/kyoin/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-fukushi)] no-underline">教員採用試験（教職教養）</SiteLink></li>
-                  <li><SiteLink href="/shakai/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-eco)] no-underline">社会福祉士（共通科目）</SiteLink></li>
-                  <li><SiteLink href="/bijihou/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-kashikin)] no-underline">ビジネス実務法務検定3級</SiteLink></li>
-                  <li><SiteLink href="/bijihou2/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-kashikin)] no-underline">ビジネス実務法務検定2級</SiteLink></li>
-                  <li><SiteLink href="/fukushi2/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-fukushi)] no-underline">福祉住環境コーディネーター2級</SiteLink></li>
-                  <li><SiteLink href="/fukushi3/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-fukushi)] no-underline">福祉住環境コーディネーター3級</SiteLink></li>
-                  <li><SiteLink href="/bijimane/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-bijimane)] no-underline">ビジネスマネジャー検定</SiteLink></li>
-                  <li><SiteLink href="/eco/" className="text-[color:var(--c-text-sub)] hover:text-[color:var(--c-eco)] no-underline">eco検定（環境社会検定試験）</SiteLink></li>
-                </ul>
-              </div>
               <div>
                 <h4 className="text-[color:var(--c-ink)] font-bold mb-3 text-xs font-serif">読みもの</h4>
                 <ul className="space-y-2">
@@ -183,7 +147,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     </p>
                   </li>
                 </ul>
-                <h4 className="text-[color:var(--c-ink)] font-bold mt-6 mb-3 text-xs font-serif">姉妹サイト</h4>
+              </div>
+              <div className="col-span-2 sm:col-span-1 order-last sm:order-none">
+                <h4 className="text-[color:var(--c-ink)] font-bold mb-3 text-xs font-serif">姉妹サイト</h4>
                 {/* 紹介文は lib/sister-sites.ts(トップ本文と共有) */}
                 <ul className="space-y-2">
                   {SISTER_SITES.map((site) => (

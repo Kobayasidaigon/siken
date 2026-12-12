@@ -461,6 +461,7 @@ const staticPages = [
   { url: "/dxp/", priority: "0.9", freq: "weekly", lastmod: dxpMax },
   { url: "/dxp/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "dxp/moshi/page.tsx")) },
   { url: "/dxp/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "dxp/mock/page.tsx")) },
+  { url: "/dxp/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "dxp/honban/page.tsx")) },
   { url: "/dxp/field/soron/", priority: "0.8", freq: "monthly", lastmod: dxpMax },
   { url: "/dxp/field/gyoshu/", priority: "0.8", freq: "monthly", lastmod: dxpMax },
   { url: "/dxp/field/kigyo/", priority: "0.8", freq: "monthly", lastmod: dxpMax },
@@ -534,6 +535,7 @@ const staticPages = [
   { url: "/dxo/", priority: "0.9", freq: "weekly", lastmod: dxoMax },
   { url: "/dxo/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "dxo/moshi/page.tsx")) },
   { url: "/dxo/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "dxo/mock/page.tsx")) },
+  { url: "/dxo/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "dxo/honban/page.tsx")) },
   ...["souron", "gyoushu", "ai", "data", "cloud", "marketing", "security", "tenkai"].map((f) => ({ url: `/dxo/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: dxoMax })),
   // ワークライフ・コーディネーター認定試験(2026-10-31 追加)
   { url: "/wlc/", priority: "0.9", freq: "weekly", lastmod: wlcMax },

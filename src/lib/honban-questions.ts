@@ -124,6 +124,20 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-pii",
     fields: ["個人情報保護法", "マイナンバー法", "情報セキュリティ"],
   },
+  dxp: {
+    id: "dxp",
+    exam: "dxp",
+    name: "DXパスポート",
+    themeClass: "theme-pii",
+    fields: ["DX総論", "DX企業とビジネスモデル", "業種別DXビジネスの現状", "AI", "ビッグデータ", "IoT", "クラウド", "情報セキュリティ"],
+  },
+  dxo: {
+    id: "dxo",
+    exam: "dxo",
+    name: "DXオフィサー",
+    themeClass: "theme-pii",
+    fields: ["DX総論", "業種別DX・DX企業の現状", "DX人材・方法論・制度", "AI", "ビッグデータ・IoT", "クラウド・その他のIT技術", "デジタルマーケティング", "情報セキュリティ"],
+  },
   mynumber2: {
     id: "mynumber2",
     exam: "mynumber2",

@@ -13,7 +13,24 @@ const IS_CI = !!(process.env.VERCEL || process.env.CI);
 // mtime 依存のままでは再生成できなかった)。git が使えない場合だけ mtime に落とす。
 // 未コミットの新規ファイルは git に無いので mtime(=作成日)になる。これは正しい。
 const REPO_ROOT = path.join(__dirname, "..");
-const gitDates = IS_CI ? null : (() => {
+
+// 手元の clone が shallow(git clone --depth 1 など)だと、git log に最新コミットしか無く、
+// 全ファイルの更新日がそのコミットの日になる。2026-11-30 にこの状態で再生成され、
+// sitemap の 359件中 345件の lastmod が 2026-11-29 にそろってしまった(コラムの更新日とも食い違い)。
+// shallow のときは git の日付を使わず、コミット済みの sitemap の lastmod を引き継ぐ(下の previousLastmod)。
+const IS_SHALLOW = (() => {
+  try {
+    return execSync("git rev-parse --is-shallow-repository", {
+      cwd: REPO_ROOT,
+      encoding: "utf-8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim() === "true";
+  } catch {
+    return false;
+  }
+})();
+
+const gitDates = IS_CI || IS_SHALLOW ? null : (() => {
   try {
     const out = execSync("git log --name-only --format=%ad --date=short", {
       cwd: REPO_ROOT,
@@ -116,6 +133,25 @@ function collect(dir) {
     }));
 }
 
+// コラムの lastmod は、記事に表示している日付・構造化データの dateModified と同じ
+// frontmatter の updatedAt(無ければ publishedAt)にする。ファイルの最終コミット日だと、
+// 書式だけの一括修正でも日付が進み、ページの表示と sitemap が食い違う。
+function collectColumns(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => {
+      const p = path.join(dir, f);
+      const { data } = matter(fs.readFileSync(p, "utf-8"));
+      const d = String(data.updatedAt || data.publishedAt || "");
+      return {
+        slug: f.replace(/\.md$/, ""),
+        lastmod: /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : fileDate(p),
+      };
+    });
+}
+
 function maxDate(entries, fallback) {
   if (entries.length === 0) return fallback;
   return entries.map((e) => e.lastmod).sort().at(-1);
@@ -157,7 +193,7 @@ const wlc = collect(wlcDir);
 const fukushi3 = collect(fukushi3Dir);
 const mynumber2 = collect(mynumber2Dir);
 const mynumber1 = collect(mynumber1Dir);
-const columns = collect(columnsDir);
+const columns = collectColumns(columnsDir);
 
 const todayFallback = toDate(Date.now());
 const kashikinMax = maxDate(questions, todayFallback);
@@ -737,6 +773,20 @@ const allPages = [
     const extra = fieldGuidePath(p.url) ?? examIntroPath(p.url);
     return extra && fs.existsSync(extra) ? { ...p, lastmod: [p.lastmod, fileDate(extra)].sort().at(-1) } : p;
   });
+
+// shallow clone で生成するときは、すでに載っている URL の lastmod をコミット済みの sitemap から引き継ぐ
+// (コラムは frontmatter から正しく求まるので除く)。新しく足した URL だけ mtime(=作成日)になる。
+if (IS_SHALLOW && !IS_CI && fs.existsSync(outputPath)) {
+  const previousLastmod = new Map(
+    [...fs.readFileSync(outputPath, "utf-8").matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]])
+  );
+  for (const p of allPages) {
+    if (p.url.startsWith("/column/") && p.url !== "/column/") continue;
+    const prev = previousLastmod.get(`${BASE_URL}${p.url}`);
+    if (prev) p.lastmod = prev;
+  }
+  console.warn("shallow clone のため、既存 URL の lastmod はコミット済みの sitemap から引き継ぎました");
+}
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

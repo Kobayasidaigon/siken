@@ -17,7 +17,7 @@ import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/gaia/",
-  title: "生成AIアドバイザー認定試験 練習問題【全%N%問・無料】".replace("%N%", String(172)),
+  title: "生成AIアドバイザー認定試験 練習問題・過去問対策【全%N%問・無料】".replace("%N%", String(172)),
   description: "生成AIアドバイザー認定試験（1級・2級）のオリジナル練習問題%N%問を無料公開。AIの基礎からプロンプト、リスクと著作権、AI導入の企業課題、AI事業者ガイドラインまでの8課題を演習できます。1級100問・2級50問の模擬試験つき。".replace("%N%", String(172)),
 });
 

@@ -17,7 +17,7 @@ import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/dxa/",
-  title: "DX推進アドバイザー認定試験 練習問題【全%N%問・無料】".replace("%N%", String(136)),
+  title: "DX推進アドバイザー認定試験 練習問題・過去問対策【全%N%問・無料】".replace("%N%", String(136)),
   description: "DX推進アドバイザー認定試験のオリジナル練習問題%N%問を無料公開。DXの現状・DXの技術・DXの展開の3課題を、2択・4択の本試験形式で演習できます。本試験と同じ100問・105分の模擬試験つき。".replace("%N%", String(136)),
 });
 

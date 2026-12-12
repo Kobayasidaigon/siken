@@ -7,6 +7,8 @@ import ItpassCourseAd from "@/components/ItpassCourseAd";
 import { pageMetadata } from "@/lib/page-metadata";
 import ExamVoicesSection from "@/components/ExamVoicesSection";
 import OfficialSiteLink from "@/components/OfficialSiteLink";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/itpass/",
@@ -41,6 +43,7 @@ export default async function ItpassPage() {
   return (
     <div className="theme-pii pb-16">
       <section className="-mx-4 px-4 py-10 sm:py-14 border-y mb-10" style={{ background: "var(--c-pii-soft)", borderColor: "var(--c-border)" }}>
+        <JsonLd data={breadcrumbJsonLd([{ name: "ホーム", path: "/" }, { name: "ITパスポート", path: "/itpass/" }])} />
         <nav className="text-xs text-[color:var(--c-text-sub)] mb-4">
           <SiteLink href="/" className="no-underline hover:underline">ホーム</SiteLink> / <span>ITパスポート</span>
         </nav>
@@ -59,6 +62,13 @@ export default async function ItpassPage() {
             style={{ borderColor: "var(--c-pii)", color: "var(--c-pii-ink)" }}
           >
             模擬試験を受ける（100問・120分・分野別判定）→
+          </SiteLink>
+          <SiteLink
+            href="/itpass/honban/"
+            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-pii-soft)]"
+            style={{ borderColor: "var(--c-pii)", color: "var(--c-pii-ink)" }}
+          >
+            本番レベル問題集（法務・基礎編より難しい問題）→
           </SiteLink>
           <SiteLink
             href="/itpass/mock/"

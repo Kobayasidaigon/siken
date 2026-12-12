@@ -261,6 +261,12 @@ const EXAM_FULL_NAMES: Record<ExamSlug, string> = {
  * 模試完了者は全 CTA 設置箇所で最も転換率が高い層 (90日で完了87人 → Studio 19)
  * なので、ここの精度を上げる価値が最も大きい。
  *
+ * 行き先は資格別 LP の有無にかかわらず Studio のトップ (2026-12-11)。
+ * 以前は LP がある資格を /lp/<slug> へ送っていたが、LP (Studio 側 components/CertificationLP.tsx) は
+ * ?theme= を読まないので弱点分野がそこで捨てられ、上の「着地先で弱点分野の問題を作れる」が
+ * LP のある12資格では成り立っていなかった。トップは ?exam= で1問のお試し生成を入力済みにし、
+ * ?theme= を登録リンク経由で作成画面まで運ぶ (Studio 側 app/page.tsx の Sample)。
+ *
  * @param exam      資格
  * @param weakField 最も正答率が低かった分野。無ければ省略
  * @param content   utm_content (既存値を維持: moshi_result / mock_result)。
@@ -271,8 +277,6 @@ export function studioMoshiHref(
   weakField: string | null | undefined,
   content: string
 ): string {
-  const lp = CERT_CTA[exam]?.lp;
-  const path = lp ? `/lp/${lp}` : "/";
   const params = new URLSearchParams({
     utm_source: "shikakumon",
     utm_medium: "referral",
@@ -282,7 +286,7 @@ export function studioMoshiHref(
   // 分野名はそのまま検索語として使われるので、長すぎるものは切る
   const field = (weakField ?? "").trim();
   if (field) params.set("theme", field.slice(0, 40));
-  return `${STUDIO_ORIGIN}${path}?${params.toString()}`;
+  return `${STUDIO_ORIGIN}/?${params.toString()}`;
 }
 
 /**

@@ -10,6 +10,8 @@ import ExamCountdown from "@/components/ExamCountdown";
 import Moshi2TopLink from "@/components/Moshi2TopLink";
 import ExamVoicesSection from "@/components/ExamVoicesSection";
 import OfficialSiteLink from "@/components/OfficialSiteLink";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/chizai/",
@@ -48,6 +50,7 @@ export default async function ChizaiPage() {
         className="-mx-4 px-4 py-10 sm:py-14 border-y mb-10"
         style={{ background: "var(--c-chizai-soft)", borderColor: "var(--c-border)" }}
       >
+        <JsonLd data={breadcrumbJsonLd([{ name: "ホーム", path: "/" }, { name: "知的財産管理技能検定3級", path: "/chizai/" }])} />
         <nav className="text-xs text-[color:var(--c-text-sub)] mb-4">
           <SiteLink href="/" className="no-underline hover:underline">ホーム</SiteLink> / <span>知的財産管理技能検定3級</span>
         </nav>
@@ -69,6 +72,13 @@ export default async function ChizaiPage() {
             模擬試験を受ける（30問・45分・合否判定）→
           </SiteLink>
           <Moshi2TopLink certId="chizai" />
+          <SiteLink
+            href="/chizai/honban/"
+            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-chizai-soft)]"
+            style={{ borderColor: "var(--c-chizai)", color: "var(--c-chizai-ink)" }}
+          >
+            本番レベル問題集（基礎編より難しい問題）→
+          </SiteLink>
           <SiteLink
             href="/chizai/mock/"
             className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-chizai-soft)]"

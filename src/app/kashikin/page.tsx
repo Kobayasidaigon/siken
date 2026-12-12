@@ -9,6 +9,8 @@ import { KASHIKIN_EXAMS } from "@/lib/exam-dates";
 import ExamCountdown from "@/components/ExamCountdown";
 import ExamVoicesSection from "@/components/ExamVoicesSection";
 import OfficialSiteLink from "@/components/OfficialSiteLink";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/kashikin/",
@@ -35,6 +37,7 @@ export default async function KashikinPage() {
         className="-mx-4 px-4 py-10 sm:py-14 border-y mb-10"
         style={{ background: "var(--c-kashikin-soft)", borderColor: "var(--c-border)" }}
       >
+        <JsonLd data={breadcrumbJsonLd([{ name: "ホーム", path: "/" }, { name: "貸金業務取扱主任者", path: "/kashikin/" }])} />
         <nav className="text-xs text-[color:var(--c-text-sub)] mb-4">
           <SiteLink href="/" className="no-underline hover:underline">ホーム</SiteLink> / <span>貸金業務取扱主任者</span>
         </nav>

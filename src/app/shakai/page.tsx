@@ -8,6 +8,8 @@ import { pageMetadata } from "@/lib/page-metadata";
 import ExamVoicesSection from "@/components/ExamVoicesSection";
 import { SHAKAI_FIELDS } from "@/lib/shakai-fields";
 import OfficialSiteLink from "@/components/OfficialSiteLink";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/shakai/",
@@ -30,6 +32,7 @@ export default async function ShakaiPage() {
         className="-mx-4 px-4 py-10 sm:py-14 border-y mb-10"
         style={{ background: "var(--c-eco-soft)", borderColor: "var(--c-border)" }}
       >
+        <JsonLd data={breadcrumbJsonLd([{ name: "ホーム", path: "/" }, { name: "社会福祉士", path: "/shakai/" }])} />
         <nav className="text-xs text-[color:var(--c-text-sub)] mb-4">
           <SiteLink href="/" className="no-underline hover:underline">
             ホーム
@@ -57,6 +60,13 @@ export default async function ShakaiPage() {
             style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}
           >
             模擬試験を受ける（60問・75分・分野別判定）→
+          </SiteLink>
+          <SiteLink
+            href="/shakai/honban/"
+            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-eco-soft)]"
+            style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}
+          >
+            本番レベル問題集（基礎編より難しい問題）→
           </SiteLink>
           <SiteLink
             href="/shakai/mock/"

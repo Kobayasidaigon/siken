@@ -8,6 +8,8 @@ import { pageMetadata } from "@/lib/page-metadata";
 import ExamVoicesSection from "@/components/ExamVoicesSection";
 import { KYOIN_FIELDS } from "@/lib/kyoin-fields";
 import OfficialSiteLink from "@/components/OfficialSiteLink";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/kyoin/",
@@ -30,6 +32,7 @@ export default async function KyoinPage() {
         className="-mx-4 px-4 py-10 sm:py-14 border-y mb-10"
         style={{ background: "var(--c-fukushi-soft)", borderColor: "var(--c-border)" }}
       >
+        <JsonLd data={breadcrumbJsonLd([{ name: "ホーム", path: "/" }, { name: "教員採用試験", path: "/kyoin/" }])} />
         <nav className="text-xs text-[color:var(--c-text-sub)] mb-4">
           <SiteLink href="/" className="no-underline hover:underline">
             ホーム
@@ -57,6 +60,13 @@ export default async function KyoinPage() {
             style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
           >
             模擬試験を受ける（60問・60分・分野別判定）→
+          </SiteLink>
+          <SiteLink
+            href="/kyoin/honban/"
+            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
+            style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
+          >
+            本番レベル問題集（基礎編より難しい問題）→
           </SiteLink>
           <SiteLink
             href="/kyoin/mock/"

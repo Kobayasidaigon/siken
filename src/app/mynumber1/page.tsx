@@ -12,6 +12,8 @@ import { getMynumber2QuestionsByField } from "@/lib/mynumber2-questions";
 import ExamCountdown from "@/components/ExamCountdown";
 import { MYNUMBER_EXAMS } from "@/lib/exam-dates";
 import OfficialSiteLink from "@/components/OfficialSiteLink";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 /** 1〜3級に共通するコラム（3級のコラムとして公開済み）。1級のトップからも案内する */
 const SHARED_COLUMN_SLUGS = ["mynumber-nittei"];
@@ -49,6 +51,7 @@ export default async function Mynumber1Page() {
         className="-mx-4 px-4 py-10 sm:py-14 border-y mb-10"
         style={{ background: "var(--c-pii-soft)", borderColor: "var(--c-border)" }}
       >
+        <JsonLd data={breadcrumbJsonLd([{ name: "ホーム", path: "/" }, { name: "マイナンバー実務検定", path: "/mynumber/" }, { name: "1級", path: "/mynumber1/" }])} />
         <nav className="text-xs text-[color:var(--c-text-sub)] mb-4">
           <SiteLink href="/" className="no-underline hover:underline">
             ホーム
@@ -78,6 +81,13 @@ export default async function Mynumber1Page() {
                 style={{ borderColor: "var(--c-pii)", color: "var(--c-pii-ink)" }}
               >
                 模擬試験を受ける（80問・135分・合否判定）→
+              </SiteLink>
+              <SiteLink
+                href="/mynumber1/honban/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-pii-soft)]"
+                style={{ borderColor: "var(--c-pii)", color: "var(--c-pii-ink)" }}
+              >
+                本番レベル問題集（基礎編より難しい問題）→
               </SiteLink>
               <SiteLink
                 href="/mynumber1/mock/"

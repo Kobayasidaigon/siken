@@ -30,6 +30,8 @@ export type HonbanCert = {
   themeClass: string;
   /** 分野の並び順(基礎編と同じ分野名) */
   fields: string[];
+  /** 選択肢の数。本試験が5択の資格は 5。省略時は 4 */
+  choiceCount?: number;
 };
 
 export const HONBAN_CERTS: Record<string, HonbanCert> = {
@@ -48,6 +50,27 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
       "福祉用具",
       "介護保険と住宅改修",
       "関連法制度・施策",
+    ],
+  },
+  isec: {
+    id: "isec",
+    exam: "isec",
+    name: "情報・サイバーセキュリティ管理士",
+    themeClass: "theme-pii",
+    fields: ["情報セキュリティの基礎と管理", "情報セキュリティ関連法規", "脅威と脆弱性", "情報セキュリティ対策", "サイバー攻撃と防御", "インシデント対応とクラウド・IoT"],
+  },
+  fukushi3: {
+    id: "fukushi3",
+    exam: "fukushi3",
+    name: "福祉住環境コーディネーター3級",
+    themeClass: "theme-fukushi",
+    fields: [
+      "暮らしやすい生活環境",
+      "健康と障害のとらえ方",
+      "バリアフリーとユニバーサルデザイン",
+      "住まいの整備の基本技術",
+      "生活行為別の住まいの整備",
+      "安心できる住生活とまちづくり",
     ],
   },
   bijihou: {
@@ -124,6 +147,55 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-pii",
     fields: ["個人情報保護法", "マイナンバー法", "情報セキュリティ"],
   },
+  gaia: {
+    id: "gaia",
+    exam: "gaia",
+    name: "生成AIアドバイザー",
+    themeClass: "theme-pii",
+    fields: ["AIの基礎理解", "生成AIの基礎理解", "プロンプトエンジニアリング", "活用ケーススタディ", "リスクと限界・倫理・著作権・情報管理", "AIと人間の役割分担", "AI導入における企業課題", "最新動向・将来展望", "AI事業者ガイドライン・制度"],
+  },
+  aia: {
+    id: "aia",
+    exam: "aia",
+    name: "AI活用アドバイザー",
+    themeClass: "theme-pii",
+    fields: ["AIの基礎知識・用語", "AIの技術", "生成AIの基礎知識", "AIプロジェクトの流れ", "企業・団体のAI導入事例", "人材・AIの導入動向", "AIの制度・政策動向"],
+  },
+  dxp: {
+    id: "dxp",
+    exam: "dxp",
+    name: "DXパスポート",
+    themeClass: "theme-pii",
+    fields: ["DX総論", "DX企業とビジネスモデル", "業種別DXビジネスの現状", "AI", "ビッグデータ", "IoT", "クラウド", "情報セキュリティ"],
+  },
+  dxo: {
+    id: "dxo",
+    exam: "dxo",
+    name: "DXオフィサー",
+    themeClass: "theme-pii",
+    fields: ["DX総論", "業種別DX・DX企業の現状", "DX人材・方法論・制度", "AI", "ビッグデータ・IoT", "クラウド・その他のIT技術", "デジタルマーケティング", "情報セキュリティ"],
+  },
+  had: {
+    id: "had",
+    exam: "had",
+    name: "ハラスメントアドバイザー",
+    themeClass: "theme-pii",
+    fields: ["パワーハラスメントの理解", "セクハラ・マタハラなどの理解", "ハラスメントの法的責任", "懲戒処分と紛争の解決", "事業主の措置義務と方針の明確化", "事後の迅速かつ適切な対応", "予防と再発防止", "相談業務"],
+  },
+  ccm: {
+    id: "ccm",
+    exam: "ccm",
+    name: "企業危機・コンプライアンス管理士",
+    themeClass: "theme-pii",
+    fields: ["企業の社会的責任とESG", "コーポレートガバナンスと内部統制", "リスクと危機", "危機管理体制の構築", "危機管理広報", "企業不祥事と法令違反", "情報漏えい・労務・製品事故", "自然災害と事業継続"],
+  },
+  mynumber: {
+    id: "mynumber",
+    exam: "mynumber",
+    name: "マイナンバー実務検定3級",
+    themeClass: "theme-pii",
+    fields: ["番号法の概要", "個人番号カード・利用", "特定個人情報保護", "事業者の取扱い", "法人番号・罰則・実務"],
+  },
   mynumber2: {
     id: "mynumber2",
     exam: "mynumber2",
@@ -158,6 +230,96 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     name: "貸金業務取扱主任者",
     themeClass: "theme-kashikin",
     fields: ["貸金業法", "利息制限法・出資法", "民法・民事訴訟法", "資金需要者等の保護"],
+  },
+  chizai: {
+    id: "chizai",
+    exam: "chizai",
+    name: "知的財産管理技能検定3級",
+    themeClass: "theme-chizai",
+    fields: ["特許法", "実用新案法・種苗法", "意匠法", "商標法", "著作権法", "不正競争防止法", "国際出願・国際登録", "関連法規"],
+  },
+  chizai2: {
+    id: "chizai2",
+    exam: "chizai2",
+    name: "知的財産管理技能検定2級",
+    themeClass: "theme-chizai",
+    fields: ["特許法", "実用新案法・種苗法", "意匠法", "商標法", "著作権法", "不正競争防止法", "国際出願・国際登録", "関連法規"],
+  },
+  mynumber1: {
+    id: "mynumber1",
+    exam: "mynumber1",
+    name: "マイナンバー実務検定1級",
+    themeClass: "theme-pii",
+    fields: ["行政機関等編ガイドライン", "金融業務ガイドライン"],
+  },
+  kyoin: {
+    id: "kyoin",
+    exam: "kyoin",
+    name: "教員採用試験(教職教養)",
+    themeClass: "theme-fukushi",
+    fields: ["教育法規（憲法・教育基本法・学校教育法）", "教育法規（教職員の身分・服務）", "教育法規（学校保健・生徒指導・特別支援）"],
+  },
+  hoikushi: {
+    id: "hoikushi",
+    exam: "hoikushi",
+    name: "保育士試験",
+    themeClass: "theme-pii",
+    fields: ["子ども家庭福祉", "社会的養護", "社会福祉", "保育原理", "教育原理"],
+    choiceCount: 5,
+  },
+  xray: {
+    id: "xray",
+    exam: "xray",
+    name: "エックス線作業主任者",
+    themeClass: "theme-pii",
+    fields: ["関係法令"],
+    choiceCount: 5,
+  },
+  shakai: {
+    id: "shakai",
+    exam: "shakai",
+    name: "社会福祉士国家試験",
+    choiceCount: 5,
+    themeClass: "theme-eco",
+    fields: ["社会保障", "権利擁護を支える法制度", "地域福祉と包括的支援体制", "障害者福祉", "刑事司法と福祉"],
+  },
+  cac: {
+    id: "cac",
+    exam: "cac",
+    name: "会社法法務士認定試験",
+    choiceCount: 5,
+    themeClass: "theme-pii",
+    fields: ["総則・設立", "株式", "新株予約権・社債", "機関", "計算・事業譲渡・解散・清算", "持分会社・訴訟・登記・公告", "組織再編"],
+  },
+  ccc: {
+    id: "ccc",
+    exam: "ccc",
+    name: "民法法務士認定試験",
+    themeClass: "theme-pii",
+    fields: ["総則", "物権", "債権総論", "債権各論", "親族・相続"],
+  },
+  llc: {
+    id: "llc",
+    exam: "llc",
+    name: "労働法務士認定試験",
+    choiceCount: 5,
+    themeClass: "theme-pii",
+    fields: ["労働法総論・労働契約", "労働基準法", "安全衛生・災害補償", "差別の禁止・両立支援・ハラスメント", "労使関係法", "雇用保障法", "紛争解決・賃金の確保・外国人"],
+  },
+  touhan: {
+    id: "touhan",
+    exam: "touhan",
+    name: "登録販売者試験(薬事関係法規)",
+    choiceCount: 5,
+    themeClass: "theme-pii",
+    fields: ["医薬品の定義と分類", "毒薬・劇薬と表示・記載事項", "薬局と店舗販売業", "配置販売業と卸売販売業", "販売時の情報提供と販売従事者", "登録販売者と販売従事登録", "陳列・掲示・特定販売", "広告規制と行政の監督"],
+  },
+  itpass: {
+    id: "itpass",
+    exam: "itpass",
+    name: "ITパスポート試験(法務)",
+    themeClass: "theme-pii",
+    fields: ["知的財産権(著作権)", "知的財産権(産業財産権・不正競争)", "セキュリティ関連法規", "個人情報・情報流通関連法規", "労働・取引関連法規", "その他のビジネス関連法規"],
   },
 };
 

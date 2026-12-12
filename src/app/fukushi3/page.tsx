@@ -11,6 +11,8 @@ import { FUKUSHI3_FIELDS } from "@/lib/fukushi3-fields";
 import ExamCountdown from "@/components/ExamCountdown";
 import { FUKUSHI2_EXAMS } from "@/lib/exam-dates";
 import OfficialSiteLink from "@/components/OfficialSiteLink";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 /** 2級・3級の両方に関わるコラム（2級のコラムとして公開済み）。3級のトップからも案内する */
 const SHARED_COLUMN_SLUGS = ["fukushi2-3kyu-hikaku", "fukushi2-nittei"];
@@ -45,6 +47,7 @@ export default async function Fukushi3Page() {
         className="-mx-4 px-4 py-10 sm:py-14 border-y mb-10"
         style={{ background: "var(--c-fukushi-soft)", borderColor: "var(--c-border)" }}
       >
+        <JsonLd data={breadcrumbJsonLd([{ name: "ホーム", path: "/" }, { name: "福祉住環境コーディネーター3級", path: "/fukushi3/" }])} />
         <nav className="text-xs text-[color:var(--c-text-sub)] mb-4">
           <SiteLink href="/" className="no-underline hover:underline">
             ホーム
@@ -74,6 +77,13 @@ export default async function Fukushi3Page() {
                 style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
               >
                 模擬試験を受ける（90分・70点合格判定）→
+              </SiteLink>
+              <SiteLink
+                href="/fukushi3/honban/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
+                style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
+              >
+                本番レベル問題集（基礎編より難しい問題）→
               </SiteLink>
               <SiteLink
                 href="/fukushi3/mock/"

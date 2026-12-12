@@ -2,7 +2,7 @@ import SiteLink from "@/components/SiteLink";
 import { getAllColumnSlugs, getColumn } from "@/lib/columns";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { certFromColumnSlug, studioCtaFor } from "@/lib/studio-cta";
+import { studioCtaFor } from "@/lib/studio-cta";
 import PiiCourseAd from "@/components/PiiCourseAd";
 import ColumnScrollPing from "@/components/ColumnScrollPing";
 import { getPiiAdContent } from "@/lib/pii-ad-content";
@@ -175,7 +175,9 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
   // 福祉住環境コーディネーター2級コラム（fukushi2-*）にユーキャン講座広告を表示
   // 資格別 LP がある資格は、その LP へ資格ごとの文言で送る (無ければ従来の汎用)
   const inlineQuestion = await getInlineQuestion(slug);
-  const baseStudioCta = studioCtaFor(certFromColumnSlug(slug), "column_footer");
+  // 2026-12-11: 資格の判定を examFromColumnSlug に揃えた。以前の certFromColumnSlug は資格別 LP のある資格しか返さず、
+  //   LP の無い資格(協会の試験・賃管・管業など)と貸金の旧スラッグのコラムでは資格名が Studio に渡らず、汎用の文言だった。
+  const baseStudioCta = studioCtaFor(examFromColumnSlug(slug), "column_footer");
   // 本文中の1問のカードを置いたページは、Studio 導線の「〜を1問解いてみる」がカードと名前がかぶるので差し替える
   const studioCta = inlineQuestion
     ? { ...baseStudioCta, linkLabel: inlineQuestion.studioLinkLabel }
@@ -1118,9 +1120,8 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
         <p className="text-xs leading-relaxed mb-2" style={{ color: "var(--c-chizai-ink)" }}>
           {studioCta.body}
         </p>
-        {/* 遷移先の出し分け(資格別LPの有無)は certFromColumnSlug、計測の資格分解は
-            examFromColumnSlug。前者は LP のある2資格しか返さないので、計測にそのまま
-            使うと残りのコラムが資格不明で記録される。役割が違うので使い分ける。 */}
+        {/* 遷移先・文言・計測の資格は、どれも examFromColumnSlug で決める(2026-12-11 に揃えた)。
+            資格別 LP の有無は studioCtaFor の中で出し分ける。 */}
         <StudioLink
           href={studioCta.href}
           placement="column_footer"

@@ -70,44 +70,71 @@ export default async function Fukushi2Page() {
           高齢者・障害者の暮らしを住まいから支える東京商工会議所の検定。
           疾患の特性から手すりの寸法、介護保険の住宅改修まで、実務の判断力を問う{allQuestions.length}問です。
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <SiteLink href="/fukushi2/q/fukushi2-001/" className="btn-accent">問題を解き始める →</SiteLink>
-          <SiteLink
-            href="/fukushi2/moshi/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
-            style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
-          >
-            模擬試験を受ける（90分・70点合格判定）→
-          </SiteLink>
-          <Moshi2TopLink certId="fukushi2" />
-          <SiteLink
-            href="/fukushi2/moshi3/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
-            style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
-          >
-            本番レベル模試（事例・組合せ・図面つき）→
-          </SiteLink>
-          <SiteLink
-            href="/fukushi2/honban/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
-            style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
-          >
-            本番レベル問題集（基礎編より難しい問題）→
-          </SiteLink>
-          <SiteLink
-            href="/fukushi2/mock/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
-            style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
-          >
-            腕試しテスト（ランダム20問・採点）→
-          </SiteLink>
-          <SiteLink
-            href="/fukushi2/ichimon/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
-            style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
-          >
-            一問一答（○×・記入式）→
-          </SiteLink>
+        {/* 勉強の順番が初めての人にも分かるよう、ボタンを3つの段に分けた(2026-12-12)。
+            それまでは7つのボタンが同じ見た目で並び、「基礎編→本番レベル」の順番が読み取れなかった。
+            リンク先と文言は変えていない(並びと段の見出しだけ) */}
+        <div className="mt-6 space-y-5">
+          <div>
+            <p className="text-xs font-bold mb-2" style={{ color: "var(--c-fukushi-ink)" }}>
+              <span className="inline-block px-2 py-0.5 rounded-full mr-2 text-white" style={{ background: "var(--c-fukushi)" }}>STEP 1</span>
+              基礎編で知識を固める<span className="font-normal text-[color:var(--c-text-sub)]">　{allQuestions.length}問・分野別</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <SiteLink href="/fukushi2/q/fukushi2-001/" className="btn-accent">問題を解き始める →</SiteLink>
+              <SiteLink
+                href="/fukushi2/ichimon/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
+                style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
+              >
+                一問一答（○×・記入式）→
+              </SiteLink>
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-bold mb-2" style={{ color: "var(--c-fukushi-ink)" }}>
+              <span className="inline-block px-2 py-0.5 rounded-full mr-2 text-white" style={{ background: "var(--c-fukushi)" }}>STEP 2</span>
+              基礎編の模試で実力を確かめる<span className="font-normal text-[color:var(--c-text-sub)]">　採点つき</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <SiteLink
+                href="/fukushi2/moshi/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
+                style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
+              >
+                模擬試験を受ける（90分・70点合格判定）→
+              </SiteLink>
+              <Moshi2TopLink certId="fukushi2" />
+              <SiteLink
+                href="/fukushi2/mock/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
+                style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
+              >
+                腕試しテスト（ランダム20問・採点）→
+              </SiteLink>
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-bold mb-2" style={{ color: "var(--c-fukushi-ink)" }}>
+              <span className="inline-block px-2 py-0.5 rounded-full mr-2 text-white" style={{ background: "var(--c-fukushi)" }}>STEP 3</span>
+              本番レベルで仕上げる<span className="font-normal text-[color:var(--c-text-sub)]">　基礎編より難しい問題</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <SiteLink
+                href="/fukushi2/honban/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
+                style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
+              >
+                本番レベル問題集（基礎編より難しい問題）→
+              </SiteLink>
+              <SiteLink
+                href="/fukushi2/moshi3/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-fukushi-soft)]"
+                style={{ borderColor: "var(--c-fukushi)", color: "var(--c-fukushi-ink)" }}
+              >
+                本番レベル模試（事例・組合せ・図面つき）→
+              </SiteLink>
+            </div>
+          </div>
         </div>
       </section>
 

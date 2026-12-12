@@ -48,36 +48,62 @@ export default async function KashikinPage() {
         <p className="text-sm sm:text-base leading-relaxed max-w-lg" style={{ color: "var(--c-kashikin-ink)" }}>
           {totalQuestions}問、4分野。本試験の日まで逆算して解く、オリジナル練習問題集です。
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <SiteLink href="/exam/0/" className="btn-accent">問題を解き始める →</SiteLink>
-          <SiteLink
-            href="/kashikin/moshi/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-kashikin-soft)]"
-            style={{ borderColor: "var(--c-kashikin)", color: "var(--c-kashikin-ink)" }}
-          >
-            模擬試験を受ける（50問・120分）→
-          </SiteLink>
-          <SiteLink
-            href="/kashikin/honban/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-kashikin-soft)]"
-            style={{ borderColor: "var(--c-kashikin)", color: "var(--c-kashikin-ink)" }}
-          >
-            本番レベル問題集（基礎編より難しい問題）→
-          </SiteLink>
-          <SiteLink
-            href="/kashikin/mock/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-kashikin-soft)]"
-            style={{ borderColor: "var(--c-kashikin)", color: "var(--c-kashikin-ink)" }}
-          >
-            腕試しテスト（ランダム20問・採点）→
-          </SiteLink>
-          <SiteLink
-            href="/kashikin/ichimon/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-kashikin-soft)]"
-            style={{ borderColor: "var(--c-kashikin)", color: "var(--c-kashikin-ink)" }}
-          >
-            一問一答（○×）→
-          </SiteLink>
+        {/* 勉強の順番が初めての人にも分かるよう、ボタンを基礎編→模試→本番レベルの段に分けた(2026-12-12)。
+            リンク先と文言は変えていない(並びと段の見出しだけ) */}
+        <div className="mt-6 space-y-5">
+          <div>
+            <p className="text-xs font-bold mb-2" style={{ color: "var(--c-kashikin-ink)" }}>
+              <span className="inline-block px-2 py-0.5 rounded-full mr-2 text-white" style={{ background: "var(--c-kashikin)" }}>STEP 1</span>
+              基礎編で知識を固める<span className="font-normal text-[color:var(--c-text-sub)]">　分野別の練習問題</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <SiteLink href="/exam/0/" className="btn-accent">問題を解き始める →</SiteLink>
+              <SiteLink
+                href="/kashikin/ichimon/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-kashikin-soft)]"
+                style={{ borderColor: "var(--c-kashikin)", color: "var(--c-kashikin-ink)" }}
+              >
+                一問一答（○×）→
+              </SiteLink>
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-bold mb-2" style={{ color: "var(--c-kashikin-ink)" }}>
+              <span className="inline-block px-2 py-0.5 rounded-full mr-2 text-white" style={{ background: "var(--c-kashikin)" }}>STEP 2</span>
+              基礎編の模試で実力を確かめる<span className="font-normal text-[color:var(--c-text-sub)]">　採点つき</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <SiteLink
+                href="/kashikin/moshi/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-kashikin-soft)]"
+                style={{ borderColor: "var(--c-kashikin)", color: "var(--c-kashikin-ink)" }}
+              >
+                模擬試験を受ける（50問・120分）→
+              </SiteLink>
+              <SiteLink
+                href="/kashikin/mock/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-kashikin-soft)]"
+                style={{ borderColor: "var(--c-kashikin)", color: "var(--c-kashikin-ink)" }}
+              >
+                腕試しテスト（ランダム20問・採点）→
+              </SiteLink>
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-bold mb-2" style={{ color: "var(--c-kashikin-ink)" }}>
+              <span className="inline-block px-2 py-0.5 rounded-full mr-2 text-white" style={{ background: "var(--c-kashikin)" }}>STEP 3</span>
+              本番レベルで仕上げる<span className="font-normal text-[color:var(--c-text-sub)]">　基礎編より難しい問題</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <SiteLink
+                href="/kashikin/honban/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-kashikin-soft)]"
+                style={{ borderColor: "var(--c-kashikin)", color: "var(--c-kashikin-ink)" }}
+              >
+                本番レベル問題集（基礎編より難しい問題）→
+              </SiteLink>
+            </div>
+          </div>
         </div>
       </section>
 

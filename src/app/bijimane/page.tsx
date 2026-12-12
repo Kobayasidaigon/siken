@@ -65,44 +65,70 @@ export default async function BijimanePage() {
           管理職の土台づくりを問う東京商工会議所の検定。
           部下の動機づけから事業計画、ハラスメント対応まで、現場の判断力を問う{allQuestions.length}問です。
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <SiteLink href="/bijimane/q/bijimane-001/" className="btn-accent">問題を解き始める →</SiteLink>
-          <SiteLink
-            href="/bijimane/moshi/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-bijimane-soft)]"
-            style={{ borderColor: "var(--c-bijimane)", color: "var(--c-bijimane-ink)" }}
-          >
-            模擬試験を受ける（90分・70点合格判定）→
-          </SiteLink>
-          <SiteLink
-            href="/bijimane/honban/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-bijimane-soft)]"
-            style={{ borderColor: "var(--c-bijimane)", color: "var(--c-bijimane-ink)" }}
-          >
-            本番レベル問題集（基礎編より難しい問題）→
-          </SiteLink>
-          <SiteLink
-            href="/bijimane/moshi3/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-bijimane-soft)]"
-            style={{ borderColor: "var(--c-bijimane)", color: "var(--c-bijimane-ink)" }}
-          >
-            本番レベル模試（組合せ・個数・計算つき40問）→
-          </SiteLink>
-          <Moshi2TopLink certId="bijimane" />
-          <SiteLink
-            href="/bijimane/mock/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-bijimane-soft)]"
-            style={{ borderColor: "var(--c-bijimane)", color: "var(--c-bijimane-ink)" }}
-          >
-            腕試しテスト（ランダム20問・採点）→
-          </SiteLink>
-          <SiteLink
-            href="/bijimane/ichimon/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-bijimane-soft)]"
-            style={{ borderColor: "var(--c-bijimane)", color: "var(--c-bijimane-ink)" }}
-          >
-            一問一答（○×）→
-          </SiteLink>
+        {/* 勉強の順番が初めての人にも分かるよう、ボタンを基礎編→模試→本番レベルの段に分けた(2026-12-12)。
+            リンク先と文言は変えていない(並びと段の見出しだけ) */}
+        <div className="mt-6 space-y-5">
+          <div>
+            <p className="text-xs font-bold mb-2" style={{ color: "var(--c-bijimane-ink)" }}>
+              <span className="inline-block px-2 py-0.5 rounded-full mr-2 text-white" style={{ background: "var(--c-bijimane)" }}>STEP 1</span>
+              基礎編で知識を固める<span className="font-normal text-[color:var(--c-text-sub)]">　分野別の練習問題</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <SiteLink href="/bijimane/q/bijimane-001/" className="btn-accent">問題を解き始める →</SiteLink>
+              <SiteLink
+                href="/bijimane/ichimon/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-bijimane-soft)]"
+                style={{ borderColor: "var(--c-bijimane)", color: "var(--c-bijimane-ink)" }}
+              >
+                一問一答（○×）→
+              </SiteLink>
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-bold mb-2" style={{ color: "var(--c-bijimane-ink)" }}>
+              <span className="inline-block px-2 py-0.5 rounded-full mr-2 text-white" style={{ background: "var(--c-bijimane)" }}>STEP 2</span>
+              基礎編の模試で実力を確かめる<span className="font-normal text-[color:var(--c-text-sub)]">　採点つき</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <SiteLink
+                href="/bijimane/moshi/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-bijimane-soft)]"
+                style={{ borderColor: "var(--c-bijimane)", color: "var(--c-bijimane-ink)" }}
+              >
+                模擬試験を受ける（90分・70点合格判定）→
+              </SiteLink>
+              <Moshi2TopLink certId="bijimane" />
+              <SiteLink
+                href="/bijimane/mock/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-bijimane-soft)]"
+                style={{ borderColor: "var(--c-bijimane)", color: "var(--c-bijimane-ink)" }}
+              >
+                腕試しテスト（ランダム20問・採点）→
+              </SiteLink>
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-bold mb-2" style={{ color: "var(--c-bijimane-ink)" }}>
+              <span className="inline-block px-2 py-0.5 rounded-full mr-2 text-white" style={{ background: "var(--c-bijimane)" }}>STEP 3</span>
+              本番レベルで仕上げる<span className="font-normal text-[color:var(--c-text-sub)]">　基礎編より難しい問題</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <SiteLink
+                href="/bijimane/honban/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-bijimane-soft)]"
+                style={{ borderColor: "var(--c-bijimane)", color: "var(--c-bijimane-ink)" }}
+              >
+                本番レベル問題集（基礎編より難しい問題）→
+              </SiteLink>
+              <SiteLink
+                href="/bijimane/moshi3/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-bijimane-soft)]"
+                style={{ borderColor: "var(--c-bijimane)", color: "var(--c-bijimane-ink)" }}
+              >
+                本番レベル模試（組合せ・個数・計算つき40問）→
+              </SiteLink>
+            </div>
+          </div>
         </div>
       </section>
 

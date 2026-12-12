@@ -13,6 +13,8 @@ import Moshi2TopLink from "@/components/Moshi2TopLink";
 import ExamVoicesSection from "@/components/ExamVoicesSection";
 import OfficialSiteLink from "@/components/OfficialSiteLink";
 import ExamIntro from "@/components/ExamIntro";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/bijihou/",
@@ -42,6 +44,7 @@ export default async function BijihouPage() {
   return (
     <div className="theme-kashikin pb-16">
       <section className="-mx-4 px-4 py-10 sm:py-14 border-y mb-10" style={{ background: "var(--c-kashikin-soft)", borderColor: "var(--c-border)" }}>
+        <JsonLd data={breadcrumbJsonLd([{ name: "ホーム", path: "/" }, { name: "ビジネス実務法務検定3級", path: "/bijihou/" }])} />
         <nav className="text-xs text-[color:var(--c-text-sub)] mb-4">
           <SiteLink href="/" className="no-underline hover:underline">ホーム</SiteLink> / <span>ビジネス実務法務検定3級</span>
         </nav>

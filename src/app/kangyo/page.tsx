@@ -10,6 +10,8 @@ import ExamCountdown from "@/components/ExamCountdown";
 import ShikenmaeEntry from "@/components/ShikenmaeEntry";
 import ExamVoicesSection from "@/components/ExamVoicesSection";
 import OfficialSiteLink from "@/components/OfficialSiteLink";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/kangyo/",
@@ -44,6 +46,7 @@ export default async function KangyoPage() {
   return (
     <div className="theme-kashikin pb-16">
       <section className="-mx-4 px-4 py-10 sm:py-14 border-y mb-10" style={{ background: "var(--c-kashikin-soft)", borderColor: "var(--c-border)" }}>
+        <JsonLd data={breadcrumbJsonLd([{ name: "ホーム", path: "/" }, { name: "管理業務主任者", path: "/kangyo/" }])} />
         <nav className="text-xs text-[color:var(--c-text-sub)] mb-4">
           <SiteLink href="/" className="no-underline hover:underline">ホーム</SiteLink> / <span>管理業務主任者</span>
         </nav>

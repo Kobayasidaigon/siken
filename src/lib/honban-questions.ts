@@ -145,6 +145,20 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-pii",
     fields: ["個人情報保護法", "マイナンバー法", "情報セキュリティ"],
   },
+  had: {
+    id: "had",
+    exam: "had",
+    name: "ハラスメントアドバイザー",
+    themeClass: "theme-pii",
+    fields: ["パワーハラスメントの理解", "セクハラ・マタハラなどの理解", "ハラスメントの法的責任", "懲戒処分と紛争の解決", "事業主の措置義務と方針の明確化", "事後の迅速かつ適切な対応", "予防と再発防止", "相談業務"],
+  },
+  ccm: {
+    id: "ccm",
+    exam: "ccm",
+    name: "企業危機・コンプライアンス管理士",
+    themeClass: "theme-pii",
+    fields: ["企業の社会的責任とESG", "コーポレートガバナンスと内部統制", "リスクと危機", "危機管理体制の構築", "危機管理広報", "企業不祥事と法令違反", "情報漏えい・労務・製品事故", "自然災害と事業継続"],
+  },
   mynumber: {
     id: "mynumber",
     exam: "mynumber",

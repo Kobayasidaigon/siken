@@ -93,7 +93,7 @@ export default async function Fukushi2Page() {
           <div>
             <p className="text-xs font-bold mb-2" style={{ color: "var(--c-fukushi-ink)" }}>
               <span className="inline-block px-2 py-0.5 rounded-full mr-2 text-white" style={{ background: "var(--c-fukushi)" }}>STEP 2</span>
-              基礎編の模試で実力を確かめる<span className="font-normal text-[color:var(--c-text-sub)]">　時間を計って採点</span>
+              基礎編の模試で実力を確かめる<span className="font-normal text-[color:var(--c-text-sub)]">　採点つき</span>
             </p>
             <div className="flex flex-wrap gap-3">
               <SiteLink

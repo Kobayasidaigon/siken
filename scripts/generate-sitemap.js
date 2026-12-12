@@ -323,6 +323,7 @@ const staticPages = [
   // 知的財産管理技能検定3級
   { url: "/chizai/", priority: "0.9", freq: "weekly", lastmod: chizaiMax },
   { url: "/chizai/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "chizai/moshi/page.tsx")) },
+  { url: "/chizai/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "chizai/honban/page.tsx")) },
   { url: "/chizai/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "chizai/moshi2/page.tsx")) },
   { url: "/chizai/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "chizai/mock/page.tsx")) },
   { url: "/chizai/field/patent/", priority: "0.8", freq: "monthly", lastmod: chizaiMax },
@@ -337,6 +338,7 @@ const staticPages = [
   // 知的財産管理技能検定2級
   { url: "/chizai2/", priority: "0.9", freq: "weekly", lastmod: chizai2Max },
   { url: "/chizai2/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "chizai2/moshi/page.tsx")) },
+  { url: "/chizai2/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "chizai2/honban/page.tsx")) },
   { url: "/chizai2/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "chizai2/moshi2/page.tsx")) },
   { url: "/chizai2/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "chizai2/mock/page.tsx")) },
   { url: "/chizai2/field/patent/", priority: "0.8", freq: "monthly", lastmod: chizai2Max },
@@ -411,6 +413,7 @@ const staticPages = [
   { url: "/mynumber2/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber2/mock/page.tsx")) },
   { url: "/mynumber1/", priority: "0.9", freq: "weekly", lastmod: mynumber1Max },
   { url: "/mynumber1/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber1/moshi/page.tsx")) },
+  { url: "/mynumber1/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "mynumber1/honban/page.tsx")) },
   { url: "/mynumber1/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "mynumber1/mock/page.tsx")) },
   // ビジネスマネジャー検定
   { url: "/bijimane/", priority: "0.9", freq: "weekly", lastmod: bijimaneMax },
@@ -463,6 +466,7 @@ const staticPages = [
   { url: "/itpass/", priority: "0.9", freq: "weekly", lastmod: itpassMax },
   { url: "/itpass/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "itpass/moshi/page.tsx")) },
   { url: "/itpass/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "itpass/mock/page.tsx")) },
+  { url: "/itpass/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "itpass/honban/page.tsx")) },
   { url: "/itpass/field/kigyou/", priority: "0.8", freq: "monthly", lastmod: itpassMax },
   { url: "/itpass/field/senryaku/", priority: "0.8", freq: "monthly", lastmod: itpassMax },
   { url: "/itpass/field/system-senryaku/", priority: "0.8", freq: "monthly", lastmod: itpassMax },
@@ -526,10 +530,12 @@ const staticPages = [
   { url: "/touhan/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "touhan/moshi/page.tsx")) },
   { url: "/touhan/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "touhan/moshi2/page.tsx")) },
   { url: "/touhan/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "touhan/mock/page.tsx")) },
+  { url: "/touhan/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "touhan/honban/page.tsx")) },
   ...["ch1", "ch2", "ch3", "ch4", "ch5"].map((f) => ({ url: `/touhan/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: touhanMax })),
   // 保育士試験（筆記）
   { url: "/hoikushi/", priority: "0.9", freq: "weekly", lastmod: hoikushiMax },
   { url: "/hoikushi/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "hoikushi/moshi/page.tsx")) },
+  { url: "/hoikushi/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "hoikushi/honban/page.tsx")) },
   { url: "/hoikushi/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "hoikushi/moshi2/page.tsx")) },
   { url: "/hoikushi/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "hoikushi/mock/page.tsx")) },
   ...["shinri", "genri", "kateifukushi", "shakaifukushi", "kyoiku", "yogo", "hoken", "shokuiku", "jissyu"].map((f) => ({ url: `/hoikushi/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: hoikushiMax })),
@@ -557,16 +563,19 @@ const staticPages = [
   // 民法法務士認定試験(2026-10-31 追加)
   { url: "/ccc/", priority: "0.9", freq: "weekly", lastmod: cccMax },
   { url: "/ccc/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "ccc/moshi/page.tsx")) },
+  { url: "/ccc/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "ccc/honban/page.tsx")) },
   { url: "/ccc/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "ccc/mock/page.tsx")) },
   ...["sousoku1", "sousoku2", "bukken", "saiken1", "saiken2", "keiyaku", "houtei", "kazoku"].map((f) => ({ url: `/ccc/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: cccMax })),
   // 労働法務士認定試験(2026-10-31 追加)
   { url: "/llc/", priority: "0.9", freq: "weekly", lastmod: llcMax },
   { url: "/llc/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "llc/moshi/page.tsx")) },
+  { url: "/llc/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "llc/honban/page.tsx")) },
   { url: "/llc/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "llc/mock/page.tsx")) },
   ...["souron", "keiyaku", "jikan", "anzen", "byodo", "roushi", "hosho", "funso"].map((f) => ({ url: `/llc/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: llcMax })),
   // 会社法法務士認定試験(2026-10-31 追加)
   { url: "/cac/", priority: "0.9", freq: "weekly", lastmod: cacMax },
   { url: "/cac/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "cac/moshi/page.tsx")) },
+  { url: "/cac/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "cac/honban/page.tsx")) },
   { url: "/cac/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "cac/mock/page.tsx")) },
   ...["setsuritsu", "kabushiki", "soukai", "yakuin", "keisan", "saihen", "mochibun", "kaisan"].map((f) => ({ url: `/cac/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: cacMax })),
   // インバウンド実務主任者認定試験(2026-10-31 追加)
@@ -588,12 +597,14 @@ const staticPages = [
   // エックス線作業主任者免許試験
   { url: "/xray/", priority: "0.9", freq: "weekly", lastmod: xrayMax },
   { url: "/xray/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "xray/moshi/page.tsx")) },
+  { url: "/xray/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "xray/honban/page.tsx")) },
   { url: "/xray/moshi2/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "xray/moshi2/page.tsx")) },
   { url: "/xray/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "xray/mock/page.tsx")) },
   ...["kanri", "hourei", "sokutei", "seitai"].map((f) => ({ url: `/xray/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: xrayMax })),
   // 教員採用試験（教職教養）
   { url: "/kyoin/", priority: "0.9", freq: "weekly", lastmod: kyoinMax },
   { url: "/kyoin/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "kyoin/moshi/page.tsx")) },
+  { url: "/kyoin/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "kyoin/honban/page.tsx")) },
   { url: "/kyoin/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "kyoin/mock/page.tsx")) },
   { url: "/kyoin/field/houki-kihon/", priority: "0.8", freq: "monthly", lastmod: kyoinMax },
   { url: "/kyoin/field/houki-jinji/", priority: "0.8", freq: "monthly", lastmod: kyoinMax },
@@ -606,6 +617,7 @@ const staticPages = [
   // 社会福祉士（共通科目）
   { url: "/shakai/", priority: "0.9", freq: "weekly", lastmod: shakaiMax },
   { url: "/shakai/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "shakai/moshi/page.tsx")) },
+  { url: "/shakai/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "shakai/honban/page.tsx")) },
   { url: "/shakai/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "shakai/mock/page.tsx")) },
   { url: "/shakai/field/genri/", priority: "0.8", freq: "monthly", lastmod: shakaiMax },
   { url: "/shakai/field/shakaihosho/", priority: "0.8", freq: "monthly", lastmod: shakaiMax },

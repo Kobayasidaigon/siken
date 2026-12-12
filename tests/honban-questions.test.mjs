@@ -1,5 +1,5 @@
 // 本番レベル問題集(src/content-honban/<資格>/*.md)の約束を確かめる。2026-11-30 追加。
-// どの問題も 4択・根拠(basis)・確認日(checked)つきで、解説は選択肢の番号に頼らない。
+// どの問題も 4択(本試験が5択の資格は5択)・根拠(basis)・確認日(checked)つきで、解説は選択肢の番号に頼らない。
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -21,12 +21,13 @@ for (const cert of Object.values(HONBAN_CERTS)) {
     });
   });
 
-  test(`${cert.id}: 4択・分野・形式・根拠・確認日がそろっている`, () => {
+  const nc = cert.choiceCount ?? 4;
+  test(`${cert.id}: ${nc}択・分野・形式・根拠・確認日がそろっている`, () => {
     for (const q of qs) {
       const d = q.data;
-      assert.equal(d.choices.length, 4, q.f);
-      assert.equal(new Set(d.choices).size, 4, q.f);
-      assert.ok(d.correctAnswer >= 1 && d.correctAnswer <= 4, q.f);
+      assert.equal(d.choices.length, nc, q.f);
+      assert.equal(new Set(d.choices).size, nc, q.f);
+      assert.ok(d.correctAnswer >= 1 && d.correctAnswer <= nc, q.f);
       assert.ok(cert.fields.includes(d.field), `${q.f}: ${d.field}`);
       assert.ok(FORMATS.has(d.format), `${q.f}: ${d.format}`);
       assert.ok(typeof d.basis === "string" && d.basis.length >= 8, `${q.f}: basis`);
@@ -39,7 +40,7 @@ for (const cert of Object.values(HONBAN_CERTS)) {
 
   test(`${cert.id}: 正解の番号が偏らない`, () => {
     if (qs.length < 20) return;
-    const pos = [0, 0, 0, 0];
+    const pos = Array(nc).fill(0);
     for (const q of qs) pos[q.data.correctAnswer - 1]++;
     assert.ok(Math.max(...pos) <= qs.length * 0.35, `正解番号の分布 ${pos}`);
   });

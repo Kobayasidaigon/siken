@@ -63,6 +63,13 @@ export default async function CacPage() {
                 問題を解き始める →
               </SiteLink>
               <SiteLink
+                href="/cac/honban/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-pii-soft)]"
+                style={{ borderColor: "var(--c-pii)", color: "var(--c-pii-ink)" }}
+              >
+                本番レベル問題集（基礎編より難しい問題）→
+              </SiteLink>
+              <SiteLink
                 href="/cac/moshi/"
                 className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-pii-soft)]"
                 style={{ borderColor: "var(--c-pii)", color: "var(--c-pii-ink)" }}

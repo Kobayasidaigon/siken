@@ -226,6 +226,20 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
   // 横断記事(資格接頭辞なし)。column/page.tsx の "ousan" グループと同じ明示列挙
   const isSoumuArticle = slug === "soumu-jinji-shikaku";
 
+  // 本番レベル問題集(基礎編より難しい100問)への入口。検索に出すページからのリンクが資格トップの1か所だけだったため、
+  // 同じ資格のコラム末尾「練習問題に挑戦する」にも1本足す(2026-12-11 SEO 点検)。問題集がある資格だけ。
+  const honbanHref = isBijihou2Article ? "/bijihou2/honban/"
+    : isBijihouArticle ? "/bijihou/honban/"
+    : isBijimaneArticle ? "/bijimane/honban/"
+    : isEcoArticle ? "/eco/honban/"
+    : isFukushi2Article ? "/fukushi2/honban/"
+    : isPiiArticle ? "/pii/honban/"
+    : isJitsumuArticle ? "/jitsumu/honban/"
+    : isChintaiArticle ? "/chintai/honban/"
+    : isKangyoArticle ? "/kangyo/honban/"
+    : isKashikinGeneralArticle ? "/kashikin/honban/"
+    : null;
+
   // 資格の価値・使い道を扱う記事(〜は意味ない・〜とは・就職/転職・メリット・活用)には、
   // 講座広告のあとに転職サービスの導線を置く。リンク未設定の間は何も出ない(lib/career-links.ts)。
   const isCareerArticle = isSoumuArticle || /-(iminai|toha|shukatsu|meritto|katsuyou)$/.test(slug);
@@ -901,7 +915,7 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
         <div className="flex flex-wrap gap-3">
           {isPiiArticle ? (
             <>
-              <SiteLink href="/pii/q/pii-001/" className="text-sm text-blue-700 no-underline hover:underline">個情保 全300問を見る →</SiteLink>
+              <SiteLink href="/pii/q/pii-001/" className="text-sm text-blue-700 no-underline hover:underline">個情保 全337問を見る →</SiteLink>
               <SiteLink href="/pii/mock/" className="text-sm text-slate-500 no-underline hover:underline">腕試しテスト（ランダム20問）→</SiteLink>
               <SiteLink href="/pii/" className="text-sm text-slate-500 no-underline hover:underline">分野別に選ぶ →</SiteLink>
             </>
@@ -928,7 +942,7 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
             </>
           ) : isEcoArticle ? (
             <>
-              <SiteLink href="/eco/" className="text-sm text-blue-700 no-underline hover:underline">eco検定 全200問を見る →</SiteLink>
+              <SiteLink href="/eco/" className="text-sm text-blue-700 no-underline hover:underline">eco検定 全276問を見る →</SiteLink>
               <SiteLink href="/eco/mock/" className="text-sm text-slate-500 no-underline hover:underline">腕試しテスト（ランダム20問）→</SiteLink>
               <SiteLink href="/eco/field/climate/" className="text-sm text-slate-500 no-underline hover:underline">気候変動とエネルギーの問題から始める →</SiteLink>
             </>
@@ -1083,6 +1097,9 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
               <SiteLink href="/kashikin/mock/" className="text-sm text-slate-500 no-underline hover:underline">腕試しテスト（ランダム20問）→</SiteLink>
               <SiteLink href="/field/" className="text-sm text-slate-500 no-underline hover:underline">分野別に選ぶ →</SiteLink>
             </>
+          )}
+          {honbanHref && (
+            <SiteLink href={honbanHref} className="text-sm text-slate-500 no-underline hover:underline">本番レベル問題集（基礎編より難しい100問）→</SiteLink>
           )}
         </div>
       </div>

@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllChizaiQuestions, getChizaiQuestionsByField } from "@/lib/chizai-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
@@ -182,6 +183,9 @@ export default async function ChizaiPage() {
         headline="出題範囲を一通り押さえるなら"
         body="知的財産管理技能検定3級の出題範囲は、知的財産の保護・活用と関係法規にわたります。月額制のオンライン講座オンスク.JPは知財検定3級講座を提供しており、スキマ時間で範囲を順に押さえられます。"
       />
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="chizai" placement="top" className="mb-12" />
 
       {/* コラム */}
       {chizaiColumns.length > 0 && (

@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllJitsumuSlugs, getJitsumuQuestion, getJitsumuQuestionsByField } from "@/lib/jitsumu-questions";
 import { notFound } from "next/navigation";
@@ -94,6 +95,9 @@ export default async function JitsumuQuestionPage({ params }: { params: Promise<
         {fieldSlug && (<SiteLink href={`/jitsumu/field/${fieldSlug}/`} className="text-sm text-[color:var(--c-text-sub)] no-underline hover:text-[color:var(--c-pii)]">{q.field}の一覧</SiteLink>)}
         {nextQ ? (<SiteLink href={`/jitsumu/q/${nextQ.slug}/`} className="text-sm text-[color:var(--c-text-sub)] no-underline hover:text-[color:var(--c-pii)]">問{idx + 2} →</SiteLink>) : <span />}
       </nav>
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="jitsumu" placement="question" className="mt-10" />
     </article>
   );
 }

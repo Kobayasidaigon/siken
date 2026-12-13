@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllJitsumuQuestions, getJitsumuQuestionsByField } from "@/lib/jitsumu-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
@@ -141,6 +142,9 @@ export default async function JitsumuPage() {
       <ExamVoicesSection exam="jitsumu" />
 
       <JitsumuCourseAd headline={JITSUMU_TOP_AD.headline} body={JITSUMU_TOP_AD.body} setPrice />
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="jitsumu" placement="top" className="mb-12" />
 
       {/* コラム */}
       {jitsumuColumns.length > 0 && (

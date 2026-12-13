@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllChizai2Slugs, getChizai2Question, getChizai2QuestionsByField } from "@/lib/chizai2-questions";
 import { notFound } from "next/navigation";
@@ -114,6 +115,9 @@ export default async function Chizai2QuestionPage({ params }: { params: Promise<
           <SiteLink href={`/chizai2/q/${nextQ.slug}/`} className="text-sm text-[color:var(--c-text-sub)] no-underline hover:text-[color:var(--c-chizai)]">問{idx + 2} →</SiteLink>
         ) : <span />}
       </nav>
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="chizai2" placement="question" className="mt-10" />
     </article>
   );
 }

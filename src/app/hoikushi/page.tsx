@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllHoikushiQuestions, getHoikushiQuestionsByField } from "@/lib/hoikushi-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
@@ -193,6 +194,9 @@ export default async function HoikushiPage() {
       <ExamVoicesSection exam="hoikushi" />
 
       <HoikushiCourseAd />
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="hoikushi" placement="top" className="mb-12" />
 
       {/* コラム */}
       {hoikushiColumns.length > 0 && (

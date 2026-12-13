@@ -582,6 +582,7 @@ const staticPages = [
   { url: "/ibd/", priority: "0.9", freq: "weekly", lastmod: ibdMax },
   { url: "/ibd/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "ibd/moshi/page.tsx")) },
   { url: "/ibd/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "ibd/mock/page.tsx")) },
+  { url: "/ibd/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "ibd/honban/page.tsx")) },
   ...["kankou", "doukou", "shouhi", "newtourism", "rikai", "taiou", "shukyaku", "kokunai"].map((f) => ({ url: `/ibd/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: ibdMax })),
   // DXオフィサー認定試験(2026-10-31 追加)
   { url: "/dxo/", priority: "0.9", freq: "weekly", lastmod: dxoMax },

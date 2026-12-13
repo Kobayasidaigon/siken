@@ -35,6 +35,7 @@ export const HONBAN_IDS: readonly string[] = [
   "touhan",
   "itpass",
   "wlc",
+  "ibd",
 ];
 
 /** 本番レベル問題集があれば、その一覧ページのパス。無ければ null */

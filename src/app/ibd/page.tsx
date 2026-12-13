@@ -16,7 +16,7 @@ import { breadcrumbJsonLd } from "@/lib/quiz-jsonld";
 
 export const metadata: Metadata = pageMetadata({
   path: "/ibd/",
-  title: "インバウンド実務主任者 練習問題【全160問・無料】",
+  title: "インバウンド実務主任者 練習問題・過去問対策【全160問・無料】",
   description:
     "インバウンド実務主任者認定試験のオリジナル練習問題と試験日程・申込締切をまとめたページ。観光とインバウンドの基礎から、訪日外国人の理解と対応、集客、まちづくりまで。",
 });

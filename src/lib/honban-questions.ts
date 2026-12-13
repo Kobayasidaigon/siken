@@ -328,6 +328,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-pii",
     fields: ["労働時間・休日・年次有給休暇", "労働契約の成立・変更・終了", "非正規雇用と同一労働同一賃金", "育児・介護との両立", "多様な人材の活躍", "健康確保と安全衛生"],
   },
+  ibd: {
+    id: "ibd",
+    exam: "ibd",
+    name: "インバウンド実務主任者",
+    themeClass: "theme-pii",
+    fields: ["旅行業法", "旅館業法と住宅宿泊事業法", "通訳案内士法と国際観光ホテル整備法", "観光政策の基本法", "免税販売・国際観光旅客税・IR", "出入国管理と外国人スタッフの雇用"],
+  },
 };
 
 export interface HonbanQuestion {

@@ -14,9 +14,12 @@
  * 登録は無料・登録すると資格と分野を指定して問題集を作れる・間違えた問題は忘却曲線で再出題。
  * 「10問」のような数は書かない(無料プランの上限は Studio 側で変わりうる)。
  *
+ * 2026-12-12: 結果画面の「次のステップ」枠(ResultNextSteps)の中の1行にした。文言・リンク先は変えていない。
+ *
  * 計測: studio_click / studio_cta_impression の placement は従来どおり moshi_result / mock_result。
  */
 import StudioLink from "@/components/StudioLink";
+import { StepRow } from "@/components/ResultNextSteps";
 import { studioMoshiHref } from "@/lib/studio-cta";
 import type { ExamSlug } from "@/lib/study-progress";
 
@@ -33,11 +36,8 @@ export default function ResultStudioBox({
 }) {
   const field = weakest?.[0];
   return (
-    <aside className="mb-6 p-4 rounded-lg border border-indigo-200 bg-indigo-50">
-      <p className="text-xs font-bold mb-1 text-indigo-900">
-        {field ? `${field}の問題を、自分用にまとめて作る` : "本番までの演習量を増やすなら"}
-      </p>
-      <p className="text-xs leading-relaxed mb-2 text-indigo-900/80">
+    <StepRow label="演習を増やす" title={field ? `${field}の問題を、自分用にまとめて作る` : "本番までの演習量を増やすなら"}>
+      <p className="text-xs leading-relaxed mb-2 text-[color:var(--c-text-sub)]">
         {weakest ? `${field}は ${weakest[1].correct}/${weakest[1].total} でした。` : ""}
         姉妹サービス「シカクモン Studio」では、AI がこの資格の問題をその場で1問作って試せます(登録不要)。
         {field
@@ -52,6 +52,6 @@ export default function ResultStudioBox({
       >
         シカクモン Studio で1問試してみる(登録不要) →
       </StudioLink>
-    </aside>
+    </StepRow>
   );
 }

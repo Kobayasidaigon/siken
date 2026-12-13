@@ -65,44 +65,70 @@ export default async function EcoPage() {
           環境の知識を「広く・体系的に」問う東京商工会議所の検定。
           公害の歴史から気候変動、生物多様性、リサイクル、環境法まで、範囲の全体を{allQuestions.length}問で通します。
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <SiteLink href="/eco/q/eco-001/" className="btn-accent">問題を解き始める →</SiteLink>
-          <SiteLink
-            href="/eco/moshi/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-eco-soft)]"
-            style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}
-          >
-            模擬試験を受ける（90分・70点合格判定）→
-          </SiteLink>
-          <SiteLink
-            href="/eco/moshi3/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-eco-soft)]"
-            style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}
-          >
-            模擬試験 第3回（○×・語群の穴埋めつき）→
-          </SiteLink>
-          <SiteLink
-            href="/eco/honban/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-eco-soft)]"
-            style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}
-          >
-            本番レベル問題集（基礎編より難しい問題）→
-          </SiteLink>
-          <Moshi2TopLink certId="eco" />
-          <SiteLink
-            href="/eco/mock/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-eco-soft)]"
-            style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}
-          >
-            腕試しテスト（ランダム20問・採点）→
-          </SiteLink>
-          <SiteLink
-            href="/eco/ichimon/"
-            className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-eco-soft)]"
-            style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}
-          >
-            一問一答（○×・記入式）→
-          </SiteLink>
+        {/* 勉強の順番が初めての人にも分かるよう、ボタンを基礎編→模試→本番レベルの段に分けた(2026-12-12)。
+            リンク先と文言は変えていない(並びと段の見出しだけ) */}
+        <div className="mt-6 space-y-5">
+          <div>
+            <p className="text-xs font-bold mb-2" style={{ color: "var(--c-eco-ink)" }}>
+              <span className="inline-block px-2 py-0.5 rounded-full mr-2 text-white" style={{ background: "var(--c-eco)" }}>STEP 1</span>
+              基礎編で知識を固める<span className="font-normal text-[color:var(--c-text-sub)]">　分野別の練習問題</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <SiteLink href="/eco/q/eco-001/" className="btn-accent">問題を解き始める →</SiteLink>
+              <SiteLink
+                href="/eco/ichimon/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-eco-soft)]"
+                style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}
+              >
+                一問一答（○×・記入式）→
+              </SiteLink>
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-bold mb-2" style={{ color: "var(--c-eco-ink)" }}>
+              <span className="inline-block px-2 py-0.5 rounded-full mr-2 text-white" style={{ background: "var(--c-eco)" }}>STEP 2</span>
+              基礎編の模試で実力を確かめる<span className="font-normal text-[color:var(--c-text-sub)]">　採点つき</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <SiteLink
+                href="/eco/moshi/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-eco-soft)]"
+                style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}
+              >
+                模擬試験を受ける（90分・70点合格判定）→
+              </SiteLink>
+              <Moshi2TopLink certId="eco" />
+              <SiteLink
+                href="/eco/mock/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-eco-soft)]"
+                style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}
+              >
+                腕試しテスト（ランダム20問・採点）→
+              </SiteLink>
+            </div>
+          </div>
+          <div>
+            <p className="text-xs font-bold mb-2" style={{ color: "var(--c-eco-ink)" }}>
+              <span className="inline-block px-2 py-0.5 rounded-full mr-2 text-white" style={{ background: "var(--c-eco)" }}>STEP 3</span>
+              本番レベルで仕上げる<span className="font-normal text-[color:var(--c-text-sub)]">　基礎編より難しい問題</span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <SiteLink
+                href="/eco/moshi3/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-eco-soft)]"
+                style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}
+              >
+                模擬試験 第3回（○×・語群の穴埋めつき）→
+              </SiteLink>
+              <SiteLink
+                href="/eco/honban/"
+                className="inline-flex items-center px-4 py-2 rounded-lg border text-sm font-medium no-underline transition-colors hover:bg-[color:var(--c-eco-soft)]"
+                style={{ borderColor: "var(--c-eco)", color: "var(--c-eco-ink)" }}
+              >
+                本番レベル問題集（基礎編より難しい問題）→
+              </SiteLink>
+            </div>
+          </div>
         </div>
       </section>
 

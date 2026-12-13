@@ -593,6 +593,7 @@ const staticPages = [
   { url: "/wlc/", priority: "0.9", freq: "weekly", lastmod: wlcMax },
   { url: "/wlc/moshi/", priority: "0.7", freq: "monthly", lastmod: fileDate(path.join(appDir, "wlc/moshi/page.tsx")) },
   { url: "/wlc/mock/", priority: "0.6", freq: "monthly", lastmod: fileDate(path.join(appDir, "wlc/mock/page.tsx")) },
+  { url: "/wlc/honban/", priority: "0.7", freq: "weekly", lastmod: fileDate(path.join(appDir, "wlc/honban/page.tsx")) },
   ...["kiso", "theme1", "theme2", "chiryo", "ikuji", "roudouhou", "koyou", "shakaihosho"].map((f) => ({ url: `/wlc/field/${f}/`, priority: "0.8", freq: "monthly", lastmod: wlcMax })),
   // エックス線作業主任者免許試験
   { url: "/xray/", priority: "0.9", freq: "weekly", lastmod: xrayMax },

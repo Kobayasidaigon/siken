@@ -321,6 +321,13 @@ export const HONBAN_CERTS: Record<string, HonbanCert> = {
     themeClass: "theme-pii",
     fields: ["知的財産権(著作権)", "知的財産権(産業財産権・不正競争)", "セキュリティ関連法規", "個人情報・情報流通関連法規", "労働・取引関連法規", "その他のビジネス関連法規"],
   },
+  wlc: {
+    id: "wlc",
+    exam: "wlc",
+    name: "ワークライフ・コーディネーター",
+    themeClass: "theme-pii",
+    fields: ["労働時間・休日・年次有給休暇", "労働契約の成立・変更・終了", "非正規雇用と同一労働同一賃金", "育児・介護との両立", "多様な人材の活躍", "健康確保と安全衛生"],
+  },
 };
 
 export interface HonbanQuestion {

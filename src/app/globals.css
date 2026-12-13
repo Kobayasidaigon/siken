@@ -263,3 +263,9 @@ h1, h2, h3, h4, h5, h6 {
     margin: 14mm 12mm;
   }
 }
+
+/* フッターの資格の開け閉め(src/components/FooterExams.tsx)。スマホだけ＋/−を出す */
+.footer-group > summary { list-style: none; }
+.footer-group > summary::-webkit-details-marker { display: none; }
+.footer-group-icon::after { content: "＋"; }
+.footer-group[open] .footer-group-icon::after { content: "−"; }

@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllGaiaSlugs, getGaiaQuestion, getGaiaQuestionsByField } from "@/lib/gaia-questions";
 import { notFound } from "next/navigation";
@@ -141,6 +142,9 @@ export default async function GaiaQuestionPage({ params }: { params: Promise<{ s
           <span />
         )}
       </nav>
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="gaia" placement="question" className="mt-10" />
     </article>
   );
 }

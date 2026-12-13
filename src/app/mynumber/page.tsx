@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllMynumberQuestions, getMynumberQuestionsByField } from "@/lib/mynumber-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
@@ -140,6 +141,9 @@ export default async function MynumberPage() {
       <ExamVoicesSection exam="mynumber" />
 
       <MynumberCourseAd headline={MYNUMBER_TOP_AD.headline} body={MYNUMBER_TOP_AD.body} setPrice />
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="mynumber" placement="top" className="mb-12" />
 
       {/* コラム */}
       {mynumberColumns.length > 0 && (

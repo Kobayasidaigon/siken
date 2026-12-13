@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllChizai2Questions, getChizai2QuestionsByField } from "@/lib/chizai2-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
@@ -156,6 +157,9 @@ export default async function Chizai2Page() {
         headline="2級レンジの論点を体系的に押さえるなら"
         body="知的財産管理技能検定2級は、学科・実技とも満点の80%以上が合格基準です。資格スクールLEC東京リーガルマインドは2級の対策講座を提供しており、講義で論点を体系的に押さえられます。"
       />
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="chizai2" placement="top" className="mb-12" />
 
       {/* コラム */}
       {chizai2Columns.length > 0 && (

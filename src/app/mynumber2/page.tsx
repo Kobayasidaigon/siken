@@ -1,3 +1,4 @@
+import KyokaiNextExams from "@/components/KyokaiNextExams";
 import SiteLink from "@/components/SiteLink";
 import { getAllMynumber2Questions, getMynumber2QuestionsByField } from "@/lib/mynumber2-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
@@ -220,6 +221,9 @@ export default async function Mynumber2Page() {
           </p>
         </div>
       </section>
+
+      {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
+      <KyokaiNextExams exam="mynumber2" placement="top" className="mb-12" />
 
       {/* コラム: 1〜3級に共通するもの(3級のコラムとして公開済み) */}
       {sharedColumns.length > 0 && (

@@ -204,7 +204,7 @@ export default async function Mynumber2Page() {
         <h2 className="text-base font-bold text-[color:var(--c-ink)] mb-4 font-serif">試験の概要</h2>
         <div className="card p-5 text-sm text-[color:var(--c-text-sub)] space-y-2">
           <p>
-            <span className="font-bold text-[color:var(--c-ink)]">試験日</span>　1級・2級・3級を同じ日に実施（3級と同じ回）
+            <span className="font-bold text-[color:var(--c-ink)]">試験日</span>　1級・2級・3級を同じ日に実施（2027年3月14日の第49回は3級だけ中止で、1級・2級は実施）
             <SiteLink href="/column/mynumber-nittei/" className="underline hover:no-underline">
               詳しい日程・申込期間
             </SiteLink>
@@ -216,7 +216,7 @@ export default async function Mynumber2Page() {
             <span className="font-bold text-[color:var(--c-ink)]">合格基準</span>　70%以上の得点（問題の難易度により調整される場合があります）
           </p>
           <p>
-            <span className="font-bold text-[color:var(--c-ink)]">受験料</span>　8,800円（学割7,040円・税込）。2027年3月開催分から12,100円に改定予定。CBTは会場費1,500円、オンラインIBTはカメラ送料3,000円が別にかかります
+            <span className="font-bold text-[color:var(--c-ink)]">受験料</span>　12,100円（22歳以下割引9,680円・税込。2027年3月の回から。12月の回までは8,800円）。CBTは会場費1,500円、オンラインIBTはカメラ送料3,000円が別にかかります
           </p>
           <p>
             <span className="font-bold text-[color:var(--c-ink)]">実施機関</span>　一般財団法人 全日本情報学習振興協会

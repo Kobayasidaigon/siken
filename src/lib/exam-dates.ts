@@ -93,16 +93,34 @@ export const PII_EXAMS: UpcomingExam[] = [
   { date: "2026-09-27", label: "第84回", applyStart: "2026-05-25", applyEnd: "2026-08-06" },
   { date: "2026-12-13", label: "第85回", applyStart: "2026-08-31", applyEnd: "2026-11-12" },
   { date: "2027-03-14", label: "第86回", applyStart: "2026-11-20", applyEnd: "2027-01-28" },
+  // 2026-12-16: 第87回(締切 5/13)を日程一覧で確認。申込開始日は未掲載のため日付だけ入れる。
+  { date: "2027-06-27", label: "第87回" },
 ];
 
 // 出典: 同上 (2026-08-06確認、申込開始日は mynumber-nittei.md から 2026-09-05 補完)
 // ※2026-10-31 修正(同上): 第48回の締切は 10/29 → 11/12(木)に延長、第49回の申込開始は 11/20。
 //   協会のマイナンバー実務検定のページは 10/31 時点でまだ「10/29締切」だが、トップと日程一覧は 11/12。
-//   受験料は 2027年6月の回から改定(金額は未確認)。
+// ※2026-12-16 修正(協会の日程一覧 schedule/2026.php と /nns/ を開いて確認):
+//   - 受験料の改定は「令和9年3月開催試験分より」(6月ではない)。1級 14,300円・2級 12,100円。
+//   - 「2027年3月に開催される試験(第49回)では、3級は中止」。1・2級は実施。
+//     そこで 1・2級の日程(MYNUMBER_EXAMS)と 3級の日程(MYNUMBER3_EXAMS)を分けた。
+//   - 第50回は 2027-07-18(締切 6/10)。申込開始日は未掲載のため日付だけ入れる。
+/** マイナンバー実務検定 1級・2級の日程(/mynumber2/・/mynumber1/)。 */
 export const MYNUMBER_EXAMS: UpcomingExam[] = [
   { date: "2026-09-27", label: "第47回", applyStart: "2026-05-25", applyEnd: "2026-08-06" },
   { date: "2026-12-13", label: "第48回", applyStart: "2026-08-31", applyEnd: "2026-11-12" },
   { date: "2027-03-14", label: "第49回", applyStart: "2026-11-20", applyEnd: "2027-01-28" },
+  { date: "2027-07-18", label: "第50回" },
+];
+
+/**
+ * マイナンバー実務検定 3級の日程(/mynumber/)。2026-12-16 に 1・2級と分けた。
+ * 第49回(2027-03-14)は3級だけ中止(協会 /nns/ の案内)。第50回以降に3級を行うかは協会が書いていないので、
+ * 載せない(リストが尽きるとカウントダウンと申込リンクは出なくなる)。再開が発表されたら回を足す。
+ */
+export const MYNUMBER3_EXAMS: UpcomingExam[] = [
+  { date: "2026-09-27", label: "第47回", applyStart: "2026-05-25", applyEnd: "2026-08-06" },
+  { date: "2026-12-13", label: "第48回", applyStart: "2026-08-31", applyEnd: "2026-11-12" },
 ];
 
 // 出典: 同上 (2026-08-06確認、申込開始日は jitsumu-nittei.md から 2026-09-05 補完)
@@ -319,14 +337,14 @@ export const EXAMS_BY_SLUG: Readonly<Record<string, UpcomingExam[]>> = {
   fukushi2: FUKUSHI2_EXAMS,
   // 3級は2級と同じ回・同じ試験期間(FUKUSHI2_EXAMS のラベルも「2・3級」)
   fukushi3: FUKUSHI2_EXAMS,
-  // 1〜3級は同じ日に実施(協会ページ 2026-11-14 確認)
+  // 1〜3級は同じ日に実施(協会ページ 2026-11-14 確認)。ただし第49回(2027-03)は3級だけ中止(2026-12-16)
   mynumber2: MYNUMBER_EXAMS,
   mynumber1: MYNUMBER_EXAMS,
   bijihou: BIJIHOU_EXAMS,
   bijimane: BIJIMANE_EXAMS,
   eco: ECO_EXAMS,
   pii: PII_EXAMS,
-  mynumber: MYNUMBER_EXAMS,
+  mynumber: MYNUMBER3_EXAMS,
   jitsumu: JITSUMU_EXAMS,
   isec: ISEC_EXAMS,
   isf: ISF_EXAMS,

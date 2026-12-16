@@ -118,7 +118,10 @@ test("本文の分野ページへのリンク先がある", () => {
   for (const f of files) {
     for (const m of split(f).body.matchAll(/\]\(\/([a-z0-9]+)\/field\/([a-z0-9-]+)\/\)/g)) {
       const page = fs.readFileSync(path.join("src/app", m[1], "page.tsx"), "utf-8");
-      if (!page.includes(`slug: "${m[2]}"`)) bad.push(`${f}: /${m[1]}/field/${m[2]}/`);
+      // 分野の一覧を lib/<資格>-fields.ts に持つ資格(xray など)もある(2026-12-16)
+      const fieldsTs = path.join("src/lib", `${m[1]}-fields.ts`);
+      const lib = fs.existsSync(fieldsTs) ? fs.readFileSync(fieldsTs, "utf-8") : "";
+      if (!page.includes(`slug: "${m[2]}"`) && !lib.includes(`slug: "${m[2]}"`)) bad.push(`${f}: /${m[1]}/field/${m[2]}/`);
     }
   }
   assert.deepEqual(bad, []);

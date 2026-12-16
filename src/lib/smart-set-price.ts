@@ -7,7 +7,7 @@
  * 個人情報保護士の同時申込と金額が一致する(未確定・金額からの推定)。
  * 資格トップの講座広告の下に、この割引と金額を出す(SmartSetNote)。
  *
- * 金額を変えたら SMART_SET_CHECKED も変える(画面に「◯年◯月時点」と出る)。
+ * 金額を変えたら、その資格の checked(無ければ SMART_SET_CHECKED)も変える(画面に「◯年◯月時点」と出る)。
  * 出典は各 source の協会ページ。
  * ※2026-10-06 は本環境から協会サイトへ到達できず、金額はユーザーが公式ページで確認した値。
  * ※2026-10-24: isf / dxp を追加。金額は 10/7 と 10/24 の2回の照合(Cowork)で一致した値。
@@ -28,16 +28,21 @@ interface SmartSetPrice {
   courseOnly: Price[];
   withExam: Price[];
   source: string;
+  /** この資格だけ確かめ直した時点(無ければ SMART_SET_CHECKED)。2026-12-16 追加 */
+  checked?: string;
 }
 
 export const SMART_SET_DISCOUNT_YEN = 3300;
 export const SMART_SET_CHECKED = "2026年10月";
 
 export const SMART_SET_PRICE: Record<SmartSetExam, SmartSetPrice> = {
+  // 2026-12-16: 受験料が 2027年3月の第86回から 14,300円になり、講座ページの同時申込も 34,100円
+  //   (23,100 + 14,300 − 3,300)。講座ページと協会の /piip/ を開いて確認。
   pii: {
     courseOnly: [{ yen: 23100 }],
-    withExam: [{ yen: 30800 }],
+    withExam: [{ yen: 34100 }],
     source: "https://www.joho-gakushu.jp/smartinfo/k_piip/",
+    checked: "2026年12月",
   },
   jitsumu: {
     courseOnly: [
@@ -50,14 +55,16 @@ export const SMART_SET_PRICE: Record<SmartSetExam, SmartSetPrice> = {
     ],
     source: "https://www.joho-gakushu.jp/smartinfo/k_pipl/",
   },
+  // 2026-12-16: 受験料が 2027年3月の第49回から 1級14,300円・2級12,100円になり、同時申込は
+  //   1級 28,600円・2級 26,400円(講座ページで確認、式とも合う)。第49回は3級が中止で、講座ページにも3級の金額は無い。
   mynumber: {
     courseOnly: [{ yen: 17600 }],
     withExam: [
-      { grade: "1級", yen: 25300 },
-      { grade: "2級", yen: 23100 },
-      { grade: "3級", yen: 22000 },
+      { grade: "1級", yen: 28600 },
+      { grade: "2級", yen: 26400 },
     ],
     source: "https://www.joho-gakushu.jp/smartinfo/k_nns/",
+    checked: "2026年12月",
   },
   isec: {
     courseOnly: [{ yen: 17600 }],

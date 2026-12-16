@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import MynumberCourseAd from "@/components/MynumberCourseAd";
 import { MYNUMBER_TOP_AD } from "@/lib/mynumber-ad-content";
 import { pageMetadata } from "@/lib/page-metadata";
-import { MYNUMBER_EXAMS } from "@/lib/exam-dates";
+import { MYNUMBER_EXAMS, MYNUMBER3_EXAMS, nextApplyDeadline, formatYmdJa } from "@/lib/exam-dates";
 import ExamCountdown from "@/components/ExamCountdown";
 import Moshi2TopLink from "@/components/Moshi2TopLink";
 import ExamVoicesSection from "@/components/ExamVoicesSection";
@@ -30,6 +30,11 @@ const fields = [
 ];
 
 export default async function MynumberPage() {
+  // 1・2級の受付中の回が第49回(3級は中止)のときだけ、中止の案内を出す
+  const upperOpen = (() => {
+    const e = nextApplyDeadline(MYNUMBER_EXAMS);
+    return e && e.date === "2027-03-14" && e.applyEnd ? e : null;
+  })();
   const allQuestions = await getAllMynumberQuestions();
   const allColumns = await getAllColumns();
   const mynumberColumns = allColumns.filter((c) => c.slug.startsWith("mynumber-"));
@@ -121,9 +126,24 @@ export default async function MynumberPage() {
       {/* 前回チェックした講座(再訪者の再クリック導線。記録が無ければ何も出ない) */}
       <RecentCourseReminder exam="mynumber" placement="return_top" className="mb-8" />
 
-      {/* カウントダウン: 申込期間中は「申込締切まで」を優先表示 */}
+      {/* 2026-12-16: 第49回(2027-03-14)は3級だけ中止(協会 /nns/ の案内)。3級の回が無いあいだは
+          カウントダウンが消えるので、代わりに中止と1・2級の案内を出す。1・2級の受付中の回が第49回のときだけ出す */}
+      {upperOpen && (
+        <section className="card p-5 mb-8 text-sm leading-relaxed" style={{ borderLeft: "3px solid var(--c-pii)" }} aria-label="2027年3月の3級は中止">
+          <p className="font-bold text-[color:var(--c-ink)]">2027年3月14日の第49回では、3級の試験は中止です</p>
+          <p className="text-[color:var(--c-text-sub)] mt-1">
+            協会の案内によるものです（2026年12月16日に協会の公式ページで確認）。1級・2級は実施され、申込は{formatYmdJa(upperOpen.applyEnd!)}までです。3級を受ける予定だった方は、同じ出題項目をより深く問う
+            <SiteLink href="/mynumber2/" className="underline hover:no-underline">2級の練習問題</SiteLink>
+            も確かめてみてください（
+            <SiteLink href="/mynumber1/" className="underline hover:no-underline">1級</SiteLink>
+            もあります）。3級の次の回は、協会の発表があり次第このページに載せます。
+          </p>
+        </section>
+      )}
+
+      {/* カウントダウン: 申込期間中は「申込締切まで」を優先表示。3級の日程(MYNUMBER3_EXAMS)が尽きると出ない */}
       <ExamCountdown
-        exams={MYNUMBER_EXAMS}
+        exams={MYNUMBER3_EXAMS}
         accent="var(--c-pii)"
         accentSoft="var(--c-pii-soft)"
         apply={{
@@ -154,9 +174,9 @@ export default async function MynumberPage() {
         <div className="card p-5 text-sm text-[color:var(--c-text-sub)] space-y-2">
           <p><span className="font-bold text-[color:var(--c-ink)]">試験形式</span>　マークシート 50問・75分</p>
           <p><span className="font-bold text-[color:var(--c-ink)]">合格基準</span>　70%以上</p>
-          {/* 1級・2級の受験料は 2026-10-24 の照合(Cowork・協会ページ)で足した。3級は従来どおり */}
-          <p><span className="font-bold text-[color:var(--c-ink)]">受験料</span>　3級 7,700円（1級 11,000円・2級 8,800円）／CBT会場 +1,500円／オンラインIBT +3,000円（いずれも税込）</p>
-          <p><span className="font-bold text-[color:var(--c-ink)]">試験日</span>　年4回（6月・9月・12月・3月頃）　<SiteLink href="/column/mynumber-nittei/" className="underline hover:no-underline">詳しい日程・申込方法 →</SiteLink></p>
+          {/* 受験料は 2026-12-16 に協会の /nns/ と日程一覧で確認(令和9年3月開催分から改定。3級は第49回中止で金額の掲載なし) */}
+          <p><span className="font-bold text-[color:var(--c-ink)]">受験料</span>　1級 14,300円・2級 12,100円（2027年3月の回から）／CBT会場 +1,500円／オンラインIBT +3,000円（いずれも税込）。3級は2027年3月の回では実施されません（これまでの3級は7,700円）</p>
+          <p><span className="font-bold text-[color:var(--c-ink)]">試験日</span>　2027年は3月14日・7月18日・11月28日（3月の回は3級中止）　<SiteLink href="/column/mynumber-nittei/" className="underline hover:no-underline">詳しい日程・申込方法 →</SiteLink></p>
           <p><span className="font-bold text-[color:var(--c-ink)]">実施機関</span>　全日本情報学習振興協会</p>
         </div>
         <OfficialSiteLink exam="mynumber" />

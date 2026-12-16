@@ -197,7 +197,7 @@ export default async function WlcPage() {
             <span className="font-bold text-[color:var(--c-ink)]">合格基準</span>　協会の案内に記載なし
           </p>
           <p>
-            <span className="font-bold text-[color:var(--c-ink)]">受験料</span>　一般 11,000円／学割 8,800円（税込）。CBTは会場費1,500円、オンラインIBTはカメラ送料3,000円が別途。次回（2027年7月）の回から一般14,300円に改定
+            <span className="font-bold text-[color:var(--c-ink)]">受験料</span>　一般 14,300円（税込）。次回（第11回・2027年7月18日）からの額で、第10回までは一般11,000円・学割8,800円でした（改定後の学割の額は協会の案内に記載なし）。CBTは会場費1,500円、オンラインIBTはカメラ送料3,000円が別途
           </p>
           <p>
             <span className="font-bold text-[color:var(--c-ink)]">試験日</span>　年3回。

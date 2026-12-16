@@ -22,7 +22,7 @@ export default function SmartSetNote({ exam }: { exam: SmartSetExam }) {
       </span>
       <br />
       講座のみ <Prices rows={formatPrices(p.courseOnly)} />／講座＋試験 <Prices rows={formatPrices(p.withExam)} />
-      （税込・{SMART_SET_CHECKED}時点の協会公式ページの表示）
+      （税込・{p.checked ?? SMART_SET_CHECKED}時点の協会公式ページの表示）
     </p>
   );
 }

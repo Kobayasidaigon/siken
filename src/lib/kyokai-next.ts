@@ -30,7 +30,9 @@ const T = {
   pii: { slug: "pii", name: "個人情報保護士", path: "/pii/" },
   wlc: { slug: "wlc", name: "ワークライフ・コーディネーター", path: "/wlc/" },
   dxp: { slug: "dxp", name: "DXパスポート", path: "/dxp/" },
-  mynumber: { slug: "mynumber", name: "マイナンバー実務検定", path: "/mynumber/" },
+  // 2026-12-16: 行き先を3級(/mynumber/)から2級(/mynumber2/)に替えた。2027年3月の第49回は3級だけ中止で、
+  // 3級のページには申込める回が無い(協会 /nns/)。2級は3級と同じ出題項目で、第49回も実施される。
+  mynumber: { slug: "mynumber2", name: "マイナンバー実務検定2級", path: "/mynumber2/" },
   jitsumu: { slug: "jitsumu", name: "個人情報保護実務検定", path: "/jitsumu/" },
   isec: { slug: "isec", name: "情報・サイバーセキュリティ管理士", path: "/isec/" },
   dxa: { slug: "dxa", name: "DX推進アドバイザー", path: "/dxa/" },
@@ -96,7 +98,11 @@ export const KYOKAI_NEXT: Partial<Record<ExamSlug, KyokaiNextTarget[]>> = {
   // 2026-12-12 追加: 東商以外の資格。協会の試験の申込(SMART 試験申込10%)を、締切前に案内する。
   // 協会の試験どうしは、出題範囲が重なるもの(個人情報・マイナンバー、DX・AI、法務・労務)を組む。
   pii: to("mynumber", "jitsumu", "isec"),
-  mynumber: to("pii", "jitsumu"),
+  // 3級のページから: 2027年3月は3級が中止なので、同じ出題項目の2級を先頭に出す(2026-12-16)
+  mynumber: [
+    { ...T.mynumber, reason: "3級と同じ出題項目を、実務での利活用と制限までより深く問う級です。2027年3月の回も実施されます。" },
+    ...to("pii", "jitsumu"),
+  ],
   mynumber2: to("pii", "jitsumu"),
   mynumber1: to("pii", "jitsumu"),
   jitsumu: to("pii", "mynumber", "isec"),

@@ -5,7 +5,7 @@
  * 配置: fukushi3 の資格トップ・問題ページ(答え合わせ後)。
  *
  * 掲載面の制限は2級と同じ（lib/ucan-policy.ts）: 数値を伴う合格率・合格者数を書いた面には出さない。
- * ユーキャンは A8 提携の申請中で、いまは計測なしの直リンク（Fukushi2CourseAd.tsx の TODO と同じ）。
+ * 2026-12-11: ユーキャンの A8 提携が承認され、リンクは a8mat 付きの商品リンクになった（affiliate-links.ts の fukushi3）。
 
  *
  * 2026-11-22: アフィリ提携が無い(直リンクで売上ゼロ)ため、枠の主役をシカクモン Studio のカードに替えた
@@ -31,6 +31,7 @@ export default function Fukushi3CourseAd({ placement = "course_ad", showCourseLi
       exam="fukushi3"
       placement={placement}
       showCourseLink={showCourseLink}
+      adLabel
       courseHref={EXAM_AFFILIATE["fukushi3"].href}
       courseLabel={EXAM_AFFILIATE["fukushi3"].label}
       courseLead="2級まで続けて通信講座で学びたい方は"

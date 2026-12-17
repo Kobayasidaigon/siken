@@ -1,4 +1,5 @@
 import SiteLink from "@/components/SiteLink";
+import { canShowUcanAd } from "@/lib/ucan-policy";
 import { getAllTouhanSlugs, getTouhanQuestion, getTouhanQuestionsByField } from "@/lib/touhan-questions";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -108,7 +109,7 @@ export default async function TouhanQuestionPage({ params }: { params: Promise<{
         explanationHtml={q.content}
         exam="touhan"
         questionSlug={slug}
-        courseAd={<TouhanCourseAd />}
+        courseAd={<TouhanCourseAd showUcan={canShowUcanAd({ content: `${q.questionText}\n${q.content}` })} />}
       />
 
       <nav className="mt-8 flex justify-between items-center pt-4 border-t border-[color:var(--c-border)]">

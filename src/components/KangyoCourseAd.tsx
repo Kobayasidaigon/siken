@@ -7,14 +7,17 @@
 
 import AffiliateLink from "@/components/AffiliateLink";
 import { EXAM_AFFILIATE } from "@/lib/affiliate-links";
+import UcanCourseLink from "@/components/UcanCourseLink";
 import FreeLeadCTA from "@/components/FreeLeadCTA";
 
 interface Props {
   headline?: string;
   body?: string;
+  /** ユーキャンのリンクを横に出すか。合格率の数値を書いた面では false(lib/ucan-policy.ts の canShowUcanAd) */
+  showUcan?: boolean;
 }
 
-export default function KangyoCourseAd({ headline, body }: Props = {}) {
+export default function KangyoCourseAd({ headline, body, showUcan = true }: Props = {}) {
   const finalHeadline = headline ?? "独学に不安があれば";
   const finalBody = body ?? "管理業務主任者の対策講座として、アガルートのマンション管理士・管理業務主任者講座があります。2026年4月施行の改正区分所有法は独学だと情報が追いつきにくく、会計の仕訳も独学では詰まりやすい分野です。";
 
@@ -38,6 +41,7 @@ export default function KangyoCourseAd({ headline, body }: Props = {}) {
         >
           {EXAM_AFFILIATE["kangyo"].label} →
         </AffiliateLink>
+        <UcanCourseLink exam="kangyo" show={showUcan} />
       </div>
       <img
         width={1}

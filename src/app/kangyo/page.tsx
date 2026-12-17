@@ -157,7 +157,8 @@ export default async function KangyoPage() {
           どちらも条件を満たさなければ何も出ない */}
       <ExamVoicesSection exam="kangyo" />
 
-      <KangyoCourseAd />
+      {/* ユーキャンは合格率の数値を書いた面に出せない(lib/ucan-policy.ts)。このページは合格率を載せているので出さない */}
+      <KangyoCourseAd showUcan={false} />
 
       {/* 内容が近い協会の試験へ。申込受付中なら締切と申込リンクも出す(2026-12-12。lib/kyokai-next.ts) */}
       <KyokaiNextExams exam="kangyo" placement="top" className="mb-12" />

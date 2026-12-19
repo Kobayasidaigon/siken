@@ -15,7 +15,7 @@
 
 ## 測るもの(GA4)
 
-イベント: `daily5_start` / `daily5_complete`(パラメータは `docs/ga4-events.md`)。結果画面の Studio・講座・本番レベルのリンクは placement=`daily5_result`。
+イベント: `daily5_start` / `daily5_complete`(パラメータは `docs/ga4-events.md`)。結果画面の Studio・本番レベルのリンクは placement=`daily5_result`(結果画面に講座の広告は出さない。2026-12-19 ユーザーの判断)。
 
 **先に GA4 の管理画面で、イベント範囲のカスタムディメンション `streak`・`gap_days`・`retry` を登録する**(登録前のデータは遡って見られない)。
 

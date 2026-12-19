@@ -13,13 +13,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 import SiteLink from "@/components/SiteLink";
-import AffiliateLink from "@/components/AffiliateLink";
-import FreeLeadCTA from "@/components/FreeLeadCTA";
 import StudioLink from "@/components/StudioLink";
-import { ResultNextSteps, StepRow } from "@/components/ResultNextSteps";
-import { EXAM_AFFILIATE, RESULT_CTA_HEADLINE } from "@/lib/affiliate-links";
-import { decideCtaPriority } from "@/lib/cta-priority";
-import { isStudioFirst, studioMoshiHref } from "@/lib/studio-cta";
+import { studioMoshiHref } from "@/lib/studio-cta";
 import { recordResult } from "@/lib/study-progress";
 import {
   currentStreak,
@@ -309,51 +304,71 @@ export default function Daily5({ exam, examName, slotCount, questionPathPrefix, 
   }
 
   /* ===================== 結果 ===================== */
+  // 2026-12-19 ユーザー「下の方が広告過ぎ」「もう少し寄り添ってあげる感じに」を受けて作り直した。
+  // 点数に合わせた声かけ → 間違えた問題の見直し(正解と解説をその場で開ける) → 明日の案内、の順にし、
+  // 講座の広告は出さない。もっと解きたい人向けの案内は最後に小さく2つだけ(本番レベル問題集と Studio)。
   const correct = questions.filter((q, i) => answers[i] === q.correctAnswer).length;
-  const wrongFields = questions.filter((q, i) => answers[i] !== q.correctAnswer).map((q) => q.field);
-  const weakField = wrongFields[0];
+  const wrong = questions.filter((q, i) => answers[i] !== q.correctAnswer);
+  const weakField = wrong[0]?.field;
   return (
     <section id="daily5" aria-labelledby="daily5-title" className="card p-5 sm:p-6 mb-10 scroll-mt-20" style={{ borderTop: "4px solid var(--c-accent)" }}>
-      <h2 id="daily5-title" className="text-base font-bold font-serif text-[color:var(--c-ink)] mb-3">今日の5問の結果</h2>
-      <p className="text-3xl font-bold text-center mb-1" style={{ color: "var(--c-accent-ink)" }}>
+      <h2 id="daily5-title" className="text-base font-bold font-serif text-[color:var(--c-ink)] mb-4">今日の5問、おつかれさまでした</h2>
+      <p className="text-3xl font-bold text-center mb-2" style={{ color: "var(--c-accent-ink)" }}>
         {correct} <span className="text-base font-normal">/ {questions.length}問 正解</span>
       </p>
+      <p className="text-sm leading-relaxed text-[color:var(--c-text)] mb-3">{cheer(correct, questions.length)}</p>
       {summary && (
-        <p className="text-sm text-center mb-4 text-[color:var(--c-text)]">
-          {summary.first ? (
-            summary.streak > 1 ? (
-              <>
-                <span aria-hidden="true">🔥 </span>
-                {summary.streak}日連続！ 次の5問は明日の0時に出ます。
-              </>
-            ) : (
-              "記録しました。次の5問は明日の0時に出ます。明日も解くと連続日数が伸びます。"
-            )
-          ) : (
-            "2回目なので、記録は1回目の成績のままです。"
-          )}
+        <p className="text-sm leading-relaxed mb-5 px-3 py-2 rounded-lg" style={{ background: "var(--c-accent-soft)", color: "var(--c-accent-ink)" }}>
+          {summary.first
+            ? summary.streak > 1
+              ? `${summary.streak}日続けて解けています。毎日少しずつが、いちばん力になります。次の5問は明日の0時に出ます。`
+              : "今日の記録をつけました。次の5問は明日の0時に出ます。明日も来てもらえると、連続日数が伸びていきます。"
+            : "今日2回目の挑戦です。記録は1回目の成績のままにしています。"}
         </p>
       )}
 
-      <ol className="space-y-1.5 mb-5">
-        {questions.map((q, i) => {
-          const ok = answers[i] === q.correctAnswer;
-          return (
-            <li key={q.slug} className="text-sm flex items-start gap-2">
-              <span className={`font-bold shrink-0 ${ok ? "text-green-700" : "text-red-600"}`} aria-label={ok ? "正解" : "不正解"}>
-                {ok ? "○" : "×"}
-              </span>
-              <SiteLink href={`${questionPathPrefix}${q.slug}/`} className="flex-1 text-[color:var(--c-text)] underline-offset-2 hover:underline line-clamp-2">
-                {q.questionText}
-              </SiteLink>
-            </li>
-          );
-        })}
-      </ol>
+      {wrong.length > 0 && (
+        <div className="mb-5">
+          <h3 className="text-sm font-bold text-[color:var(--c-ink)] mb-2">間違えた問題を、もう一度だけ見ておきましょう</h3>
+          <ul className="space-y-2">
+            {wrong.map((q) => (
+              <li key={q.slug} className="rounded-lg border border-[color:var(--c-border)] p-3">
+                <p className="text-xs text-[color:var(--c-text-sub)] mb-1">{q.field}</p>
+                <p className="text-sm text-[color:var(--c-ink)] leading-relaxed mb-2">{q.questionText}</p>
+                <p className="text-sm text-green-800 leading-relaxed mb-1">
+                  <span className="font-bold">正解 {q.correctAnswer}.</span> {q.choices[q.correctAnswer - 1]}
+                </p>
+                <details className="text-sm">
+                  <summary className="cursor-pointer text-xs underline text-[color:var(--c-accent-ink)]">解説をもう一度読む</summary>
+                  <div className="prose prose-sm max-w-none mt-2" dangerouslySetInnerHTML={{ __html: q.content }} />
+                </details>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
-      <Daily5NextSteps exam={exam} weakField={weakField} honbanHref={honbanHref} />
+      {correct > 0 && (
+        <div className="mb-5">
+          <h3 className="text-sm font-bold text-[color:var(--c-ink)] mb-2">正解した問題</h3>
+          <ul className="space-y-1">
+            {questions
+              .filter((q, i) => answers[i] === q.correctAnswer)
+              .map((q) => (
+                <li key={q.slug} className="text-sm flex items-start gap-2">
+                  <span className="font-bold shrink-0 text-green-700" aria-label="正解">○</span>
+                  <SiteLink href={`${questionPathPrefix}${q.slug}/`} className="flex-1 text-[color:var(--c-text-sub)] no-underline hover:underline line-clamp-1">
+                    {q.questionText}
+                  </SiteLink>
+                </li>
+              ))}
+          </ul>
+        </div>
+      )}
 
-      <div className="flex justify-center">
+      <Daily5More exam={exam} weakField={weakField} honbanHref={honbanHref} />
+
+      <div className="flex justify-center mt-5">
         <button
           type="button"
           onClick={() => {
@@ -369,69 +384,48 @@ export default function Daily5({ exam, examName, slotCount, questionPathPrefix, 
   );
 }
 
-/**
- * 結果の下の「次のステップ」。一問一答の結果(IchimonDrill の IchimonNextSteps)と同じ考え方:
- * 提携の無い資格(STUDIO_FIRST_EXAMS)は Studio だけ、それ以外は講座と Studio(申込締切が近い時期だけ講座が先)。
- * Studio は模試の結果と同じくトップへ送り、間違えた分野を ?theme= で運ぶ(lib/studio-cta.ts の studioMoshiHref)。
- * 計測は placement=daily5_result(studio_click / affiliate_click / next_step_click)。
- */
-function Daily5NextSteps({ exam, weakField, honbanHref }: { exam: Daily5Exam; weakField?: string; honbanHref?: string }) {
-  const aff = EXAM_AFFILIATE[exam];
-  const studioRow = (
-    <StepRow key="studio" label="演習を増やす">
-      <p className="text-xs text-[color:var(--c-text-sub)] flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span>{weakField ? `${weakField}の問題をもっと解くなら` : "明日まで待たずにもっと解くなら"}</span>
-        <StudioLink
-          href={studioMoshiHref(exam, weakField, "daily5_result")}
-          placement="daily5_result"
-          exam={exam}
-          className="text-indigo-700 hover:underline font-bold"
-        >
-          シカクモン Studio で1問試してみる(登録不要) →
-        </StudioLink>
-      </p>
-    </StepRow>
-  );
-  const honbanRow = honbanHref ? (
-    <StepRow key="honban" label="STEP 3" title="本番レベルで仕上げる">
-      <p className="text-xs">
-        <a
-          href={honbanHref}
-          onClick={() => track("next_step_click", { exam, placement: "daily5_result", to: "honban" })}
-          className="font-bold no-underline hover:underline"
-          style={{ color: "var(--c-accent)" }}
-        >
-          本番レベル問題集（基礎編より難しい問題）→
-        </a>
-      </p>
-    </StepRow>
-  ) : null;
+/** 点数に合わせた声かけ。できなかった日ほど、責めずに「見直せば十分」と伝える */
+function cheer(correct: number, size: number): string {
+  if (correct === size) return "全問正解です。しっかり身についていますね。この調子で明日も続けましょう。";
+  if (correct >= size - 1) return "あと1問でした。間違えた1問だけ見直せば、今日の分は十分です。";
+  if (correct >= Math.ceil(size / 2)) return "半分以上できています。間違えた問題は、正解と解説を読み直すだけでも記憶に残りやすくなります。";
+  if (correct > 0) return "今日は難しい問題が多かったかもしれません。間違えた問題は下にまとめたので、解説を一度読んでおけば大丈夫です。";
+  return "今日は難しかったですね。でも、間違えた問題こそ覚えるチャンスです。下の正解と解説を一度読んでおきましょう。";
+}
 
-  if (isStudioFirst(exam) || !aff) {
-    return (
-      <ResultNextSteps>
-        {studioRow}
-        {honbanRow}
-      </ResultNextSteps>
-    );
-  }
-  const courseRow = (
-    <StepRow key="course" label="弱点を補う">
-      <p className="text-xs text-[color:var(--c-text-sub)] flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span className="tracking-wider border border-[color:var(--c-border)] px-1.5 py-0.5 rounded text-[10px]">広告</span>
-        <span>{RESULT_CTA_HEADLINE[exam]}</span>
-        <FreeLeadCTA exam={exam} placement="daily5_result" />
-        <AffiliateLink href={aff.href} course={aff.course} placement="daily5_result" className="text-blue-700 hover:underline font-medium">
-          {aff.label} →
-        </AffiliateLink>
-      </p>
-    </StepRow>
-  );
-  const applyFirst = decideCtaPriority(exam).primary === "apply";
+/**
+ * 結果のいちばん下に小さく置く「もっと解きたいとき」の案内。2026-12-19 に広告(講座)を外し、この2つだけにした。
+ * 計測: 本番レベルは next_step_click(placement=daily5_result, to=honban)、Studio は studio_click(placement=daily5_result)。
+ * Studio は模試の結果と同じくトップへ送り、間違えた分野を ?theme= で運ぶ(lib/studio-cta.ts の studioMoshiHref)。
+ */
+function Daily5More({ exam, weakField, honbanHref }: { exam: Daily5Exam; weakField?: string; honbanHref?: string }) {
   return (
-    <ResultNextSteps>
-      {applyFirst ? [courseRow, studioRow] : [studioRow, courseRow]}
-      {honbanRow}
-    </ResultNextSteps>
+    <div className="border-t border-[color:var(--c-border)] pt-4">
+      <p className="text-xs text-[color:var(--c-text-sub)] mb-2">明日まで待たずに、もう少し解きたいときは</p>
+      <ul className="text-sm space-y-1.5">
+        {honbanHref && (
+          <li>
+            <a
+              href={honbanHref}
+              onClick={() => track("next_step_click", { exam, placement: "daily5_result", to: "honban" })}
+              className="no-underline hover:underline"
+              style={{ color: "var(--c-accent-ink)" }}
+            >
+              本番レベル問題集（基礎編より少し難しい問題）→
+            </a>
+          </li>
+        )}
+        <li>
+          <StudioLink
+            href={studioMoshiHref(exam, weakField, "daily5_result")}
+            placement="daily5_result"
+            exam={exam}
+            className="no-underline hover:underline text-indigo-700"
+          >
+            {weakField ? `${weakField}の問題を AI で作って解く（シカクモン Studio・登録不要）→` : "AI が作る問題で続きを解く（シカクモン Studio・登録不要）→"}
+          </StudioLink>
+        </li>
+      </ul>
+    </div>
   );
 }

@@ -178,7 +178,7 @@ export default async function CcmPage() {
             　合計70%以上
           </p>
           <p>
-            <span className="font-bold text-[color:var(--c-ink)]">受験料</span>　11,000円（税込）／学生 8,800円（税込）
+            <span className="font-bold text-[color:var(--c-ink)]">受験料</span>　11,000円（税込）／学生 8,800円（税込）。2027年4月開催分（第31回）から一般14,300円に改定（改定後の学割の額は協会の案内に記載なし）
           </p>
           <p>
             <span className="font-bold text-[color:var(--c-ink)]">実施機関</span>

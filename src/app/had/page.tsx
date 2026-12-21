@@ -180,7 +180,7 @@ export default async function HadPage() {
             　70%以上（問題の難易度により調整される場合がある）
           </p>
           <p>
-            <span className="font-bold text-[color:var(--c-ink)]">受験料</span>　11,000円（税込）／学生 8,800円（税込）
+            <span className="font-bold text-[color:var(--c-ink)]">受験料</span>　11,000円（税込）／学生 8,800円（税込）。2027年5月開催分（第15回）から一般14,300円に改定（改定後の学割の額は協会の案内に記載なし）
           </p>
           <p>
             <span className="font-bold text-[color:var(--c-ink)]">試験日</span>　年3〜4回（2027年は1月31日・5月23日・9月19日）

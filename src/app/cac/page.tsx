@@ -176,7 +176,7 @@ export default async function CacPage() {
         </div>
       </section>
 
-      {/* 2026-10-31 に協会の公式ページ(https://www.joho-gakushu.or.jp/cac/)と試験日程の一覧(schedule/2026.php)で確認 */}
+      {/* 2026-10-31 に協会の公式ページ(https://www.joho-gakushu.or.jp/cac/)と試験日程の一覧(schedule/2026.php)で確認。第18回の日程は 2026-12-16 に再確認 */}
       <section className="mb-12">
         <h2 className="text-base font-bold text-[color:var(--c-ink)] mb-4 font-serif">試験の概要</h2>
         <div className="card p-5 text-sm text-[color:var(--c-text-sub)] space-y-2">
@@ -193,7 +193,7 @@ export default async function CacPage() {
             <span className="font-bold text-[color:var(--c-ink)]">受験料</span>　一般 16,500円／学割 13,200円（税込）。CBTは会場費1,500円、オンラインIBTはカメラ送料3,000円が別途
           </p>
           <p>
-            <span className="font-bold text-[color:var(--c-ink)]">試験日</span>　年2回程度。
+            <span className="font-bold text-[color:var(--c-ink)]">試験日</span>　年2回程度。次は第18回 2027年6月27日（申込は2027年1月19日〜5月13日）。
             <SiteLink href="/column/cac-nittei/" className="underline hover:no-underline">
               詳しい日程・申込方法
             </SiteLink>

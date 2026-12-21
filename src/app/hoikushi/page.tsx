@@ -177,7 +177,7 @@ export default async function HoikushiPage() {
             <span className="font-bold text-[color:var(--c-ink)]">受験手数料</span>　12,700円（オンライン申請では事務手数料が別に必要）
           </p>
           <p>
-            <span className="font-bold text-[color:var(--c-ink)]">試験日</span>　令和8年後期は2026年10月24日・25日（申請は終了）。次の令和9年前期は2027年4月17日・18日で、申請案内は令和8年12月下旬ごろに公表予定
+            <span className="font-bold text-[color:var(--c-ink)]">試験日</span>　令和8年後期は2026年10月24日・25日（申請は終了）。次の令和9年前期は2027年4月17日・18日で、受験申請は2027年1月7日10時〜1月27日17時（2026年12月16日確認）
           </p>
           <p>
             <span className="font-bold text-[color:var(--c-ink)]">筆記の後</span>　筆記の全科目に合格した人が実技（音楽・造形・言語から2分野）に進む。実技は当サイトの対象外

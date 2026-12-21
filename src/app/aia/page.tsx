@@ -177,7 +177,7 @@ export default async function AiaPage() {
             <span className="font-bold text-[color:var(--c-ink)]">合格基準</span>　70%以上（107点以上）。問題の難易度により調整される場合がある。課題別の最低点の記載なし
           </p>
           <p>
-            <span className="font-bold text-[color:var(--c-ink)]">受験料</span>　11,000円（学割8,800円・税込）。CBTは会場費1,500円、オンラインIBTはカメラ送料3,000円が別途。2027年4月開催分（第15回）から14,300円に改定
+            <span className="font-bold text-[color:var(--c-ink)]">受験料</span>　一般 14,300円／22歳以下割引 11,440円（税込）。2027年4月開催分（第15回）からの額で、第14回までは11,000円でした。CBTは会場費1,500円、オンラインIBTはカメラ送料3,000円が別途
           </p>
           <p>
             <span className="font-bold text-[color:var(--c-ink)]">試験日</span>　年2回。第14回は2026年10月18日に実施済み。次は第15回 2027年4月18日（申込は2026年11月2日〜2027年3月11日）
@@ -186,7 +186,7 @@ export default async function AiaPage() {
             <span className="font-bold text-[color:var(--c-ink)]">受験者数・合格率</span>　協会の公式ページに掲載なし
           </p>
           <p className="text-xs pt-2">
-            ※出典: 全日本情報学習振興協会のAI活用アドバイザー認定試験ページ（2026年10月19日確認）。協会のSMART講座ページには「5課題・90分」の旧記載が残っていますが、現行の試験は7課題・105分です。最新の日程・受験料は公式サイトで必ず確認してください。
+            ※出典: 全日本情報学習振興協会のAI活用アドバイザー認定試験ページ（2026年10月19日確認、受験料は2026年12月16日確認）。協会のSMART講座ページには「5課題・90分」の旧記載が残っていますが、現行の試験は7課題・105分です。最新の日程・受験料は公式サイトで必ず確認してください。
           </p>
         </div>
         <OfficialSiteLink exam="aia" />

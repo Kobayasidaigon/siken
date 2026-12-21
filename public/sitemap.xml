@@ -1117,6 +1117,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://shikakumon.com/calendar/2027-12/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://shikakumon.com/hajimete/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -1172,7 +1178,7 @@
   </url>
   <url>
     <loc>https://shikakumon.com/column/aia-nittei/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1334,7 +1340,7 @@
   </url>
   <url>
     <loc>https://shikakumon.com/column/cac-nittei/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1382,7 +1388,7 @@
   </url>
   <url>
     <loc>https://shikakumon.com/column/ccm-nittei/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1772,7 +1778,7 @@
   </url>
   <url>
     <loc>https://shikakumon.com/column/had-nittei/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1796,7 +1802,7 @@
   </url>
   <url>
     <loc>https://shikakumon.com/column/hoikushi-nittei/</loc>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

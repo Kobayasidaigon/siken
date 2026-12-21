@@ -1,4 +1,5 @@
 import SiteLink from "@/components/SiteLink";
+import Daily5Section from "@/components/Daily5Section";
 import KyokaiNextExams from "@/components/KyokaiNextExams";
 import { getAllFukushi2Questions, getFukushi2QuestionsByField } from "@/lib/fukushi2-questions";
 import RecentCourseReminder from "@/components/RecentCourseReminder";
@@ -73,6 +74,10 @@ export default async function Fukushi2Page() {
         {/* 勉強の順番が初めての人にも分かるよう、ボタンを3つの段に分けた(2026-12-12)。
             それまでは7つのボタンが同じ見た目で並び、「基礎編→本番レベル」の順番が読み取れなかった。
             リンク先と文言は変えていない(並びと段の見出しだけ) */}
+        {/* 今日の5問は上の段の下にあり、スマホの最初の画面に入らないので入口を置く(2026-12-19) */}
+        <a href="#daily5" className="inline-flex items-center gap-1 mt-4 px-3 py-1.5 rounded-full text-xs font-bold no-underline bg-white border" style={{ borderColor: "var(--c-accent)", color: "var(--c-accent-ink)" }}>
+          <span aria-hidden="true">📚</span>今日の5問（約2分）↓
+        </a>
         <div className="mt-6 space-y-5">
           <div>
             <p className="text-xs font-bold mb-2" style={{ color: "var(--c-fukushi-ink)" }}>
@@ -139,6 +144,9 @@ export default async function Fukushi2Page() {
       </section>
 
       {/* 前回チェックした講座(再訪者の再クリック導線。記録が無ければ何も出ない) */}
+      {/* 今日の5問(2026-12-19。毎日0時に入れ替わる5問で再訪を増やす。lib/daily5.ts) */}
+      <Daily5Section exam="fukushi2" honbanHref="/fukushi2/honban/" />
+
       <RecentCourseReminder exam="fukushi2" placement="return_top" className="mb-8" />
 
       {/* カウントダウン: 申込期間中は「申込締切まで」を優先表示(東商IBT/CBTは期間制) */}

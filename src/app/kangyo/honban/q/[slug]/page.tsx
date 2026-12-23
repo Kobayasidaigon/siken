@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { canShowUcanAd } from "@/lib/ucan-policy";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getHonbanQuestion, getHonbanSlugs } from "@/lib/honban-questions";
@@ -28,5 +29,5 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const q = await getHonbanQuestion(CERT, slug);
   if (!q) notFound();
-  return <HonbanQuestionPage certId={CERT} q={q} courseAd={<KangyoCourseAd />} />;
+  return <HonbanQuestionPage certId={CERT} q={q} courseAd={<KangyoCourseAd showUcan={canShowUcanAd({ content: `${q.questionText}\n${q.content}` })} />} />;
 }
